@@ -4,11 +4,19 @@
   "website": "https://encypass.github.io/",
   "author": "Hoàng Đợi",
   "latest": {
-    "version": "v1.0.5",
-    "release_date": "2026-10-26",
-    "summary": "Tối ưu hóa hiệu suất hệ thống, cải thiện tốc độ phản hồi và sửa một số lỗi nhỏ giúp ứng dụng hoạt động mượt mà, ổn định hơn."
+    "version": "v1.0.6",
+    "release_date": "2026-11-16",
+    "summary": "Thanh đếm ngược thời gian chạy mượt mà hơn và tối ưu bộ nhớ giúp ứng dụng nhẹ, ổn định hơn trên mọi thiết bị."
   },
   "changelog": [
+    {
+      "version": "v1.0.6",
+      "release_date": "2026-11-16",
+      "changes": [
+        "Thanh thời gian siêu mượt: Hiệu ứng đếm ngược giờ đây chạy trơn tru tuyệt đối, khắc phục hoàn toàn tình trạng giật lag kể cả trên điện thoại đời cũ.",
+        "Tiết kiệm RAM và Pin: Tự động dọn dẹp các tác vụ ngầm khi bạn ẩn hoặc đóng mã 2FA, giúp ứng dụng nhẹ hơn và không bị đơ khi sử dụng lâu."
+      ]
+    },
     {
       "version": "v1.0.5",
       "release_date": "2026-10-26",

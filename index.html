@@ -22,7 +22,7 @@
   <meta property="og:image" content="https://encyauth.github.io/icons/icon-512.png">
 
   <meta name="theme-color" content="#0d9488">
-  <meta name="version" content="v1.0.5">
+  <meta name="version" content="v1.0.6">
 
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -89,7 +89,7 @@
       <img src="/icons/icon-192.png" alt="EncyAuth Logo" class="w-full h-full block rounded-[24%] drop-shadow-md">
     </div>
     <div class="font-black text-[20px] mt-3 tracking-wide">EncyAuth</div>
-    <div class="opacity-80 mt-1.5 text-sm">Phiên bản: <b id="splashVersion">v1.0.5</b></div>
+    <div class="opacity-80 mt-1.5 text-sm">Phiên bản: <b id="splashVersion">v1.0.6</b></div>
   </div>
 
   <!-- Main App Wrapper -->
@@ -528,7 +528,7 @@
     import { getStorage, ref, uploadString, getDownloadURL, listAll, deleteObject, getMetadata } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
     const APP_CONFIG = {
-      meta: { version: 'v1.0.5', appName: 'EncyAuth' },
+      meta: { version: 'v1.0.6', appName: 'EncyAuth' },
       crypto: { iterations: 800000, saltLen: 16, ivLen: 12 },
       security: { idleLockTimeout: 3 * 60 * 1000, maxMasterFail: 5, masterLockDuration: 3 * 60 * 1000 },
       constants: { checkKey: "_verify_auth", checkValue: "EncyAuth" }
@@ -615,6 +615,7 @@
 
       Object.keys(autoHideTimers).forEach(key => {
         if (autoHideTimers[key]?.interval) clearInterval(autoHideTimers[key].interval);
+        if (autoHideTimers[key]?.frameId) cancelAnimationFrame(autoHideTimers[key].frameId);
         delete autoHideTimers[key];
       });
 
@@ -652,7 +653,86 @@
     const $ = s => document.querySelector(s);
     
     function escapeHtml(s){ 
-      return String(s??'').replace(/&/g,'&lt;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); 
+      return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); 
+    }
+
+    function sanitizeOtpInput(raw, finalize = false) {
+      if (!raw) return '';
+      // Loại bỏ ký tự điều khiển, ký tự ẩn (zero-width, BOM, NBSP)
+      let str = String(raw).replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200D\u2060\uFEFF]/g, '');
+
+      // Kiểm tra xem có phải otpauth:// URI không
+      const uriMatch = str.match(/otpauth:\/\//i);
+      if (!uriMatch) {
+        if (finalize) {
+          return str.toUpperCase().replace(/[^A-Z2-7]/g, '');
+        }
+        // Khi đang nhập thủ công: loại bỏ khoảng trắng và dấu gạch ngang nhưng giữ dấu : và / để người dùng có thể gõ otpauth://
+        return str.toUpperCase().replace(/[\s-]/g, '');
+      }
+
+      // Cắt bỏ ký tự rác đứng trước "otpauth://" và dấu ngoặc/khoảng trắng thừa ở cuối
+      str = str.slice(uriMatch.index).replace(/[\s"'<>\]\)\}]+$/, '');
+
+      // Chuẩn hóa scheme và loại OTP (otpauth://totp/ hoặc otpauth://hotp/)
+      str = str.replace(/^otpauth:\/\/(totp|hotp)\//i, (_, type) => `otpauth://${type.toLowerCase()}/`);
+      if (/^otpauth:\/\//i.test(str) && !/^otpauth:\/\/(totp|hotp)\//i.test(str)) {
+        str = str.replace(/^otpauth:\/\//i, 'otpauth://');
+      }
+
+      // Giải mã thực thể HTML &amp; -> & nếu dán từ nguồn web/email
+      str = str.replace(/&amp;/gi, '&');
+
+      // Loại bỏ các ký tự không hợp lệ trong URI (< > " ' ` { } | \ ^ [ ])
+      str = str.replace(/[<>"'`{}\\|^\[\]]/g, '');
+
+      const qIdx = str.indexOf('?');
+      if (qIdx === -1) {
+        return str.replace(/\s+/g, '%20');
+      }
+
+      const basePart = str.slice(0, qIdx).trim().replace(/\s+/g, '%20');
+      const queryPart = str.slice(qIdx + 1);
+      const hasTrailingAmp = !finalize && queryPart.endsWith('&');
+
+      const rawParams = queryPart.split('&');
+      const cleanParams = [];
+
+      for (const param of rawParams) {
+        if (!param) continue;
+        const eqIdx = param.indexOf('=');
+        if (eqIdx === -1) {
+          const cleanKey = param.replace(/[^a-zA-Z0-9._~-]/g, '');
+          if (cleanKey) cleanParams.push(cleanKey);
+          continue;
+        }
+
+        const key = param.slice(0, eqIdx).trim().toLowerCase().replace(/[^a-z0-9._~-]/g, '');
+        let val = param.slice(eqIdx + 1);
+        if (!key) continue;
+
+        if (key === 'secret') {
+          try { val = decodeURIComponent(val.replace(/\+/g, '')); } catch (e) {}
+          val = val.toUpperCase().replace(/[^A-Z2-7]/g, '');
+          cleanParams.push(`secret=${val}`);
+        } else if (key === 'digits' || key === 'period' || key === 'counter') {
+          val = val.replace(/\D/g, '');
+          cleanParams.push(`${key}=${val}`);
+        } else if (key === 'algorithm') {
+          val = val.toUpperCase().replace(/[^A-Z0-9-]/g, '');
+          cleanParams.push(`algorithm=${val}`);
+        } else {
+          val = val.trim().replace(/\s+/g, '%20').replace(/[^a-zA-Z0-9.%_~-]/g, '');
+          cleanParams.push(`${key}=${val}`);
+        }
+      }
+
+      if (finalize && cleanParams.length === 0) {
+        return basePart;
+      }
+
+      const joined = cleanParams.join('&') + (hasTrailingAmp ? '&' : '');
+      return `${basePart}?${joined}`;
     }
     
     function removeDiacritics(str) {
@@ -1512,13 +1592,13 @@
       
       totpBox.innerHTML = `
         <div style="position: relative;">
-          <input id="totp-${record_id}" class="ro !text-teal-600 !text-2xl !font-black !tracking-[0.2em]" style="width: 100%; padding-right: 44px; box-sizing: border-box; background: #f0fdfa; color: #0d9488; text-align: center; transition: all 0.3s;" readonly>
+          <input id="totp-${record_id}" class="ro !text-teal-600 !text-2xl !font-black !tracking-[0.2em]" style="width: 100%; padding-right: 44px; box-sizing: border-box; background: #f0fdfa; color: #0d9488; text-align: center; outline: none;" readonly>
           <button class="action-copy-totp flex items-center justify-center text-teal-600 hover:text-teal-800 transition-colors" data-id="${record_id}" title="Sao chép mã" style="position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border-radius: 8px; border: none; background: transparent; cursor: pointer; outline: none;">
             <i data-lucide="copy" style="width: 18px; height: 18px; pointer-events: none;"></i>
           </button>
         </div>
         <div style="width: 100%; height: 4px; background: #e2e8f0; border-radius: 9999px; margin-top: 6px; overflow: hidden; position: relative;">
-          <div id="totp-bar-${record_id}" style="width: 100%; height: 100%; background: #0d9488; border-radius: 9999px; transition: width 1s linear, background-color 0.3s;"></div>
+          <div id="totp-bar-${record_id}" style="height: 100%; border-radius: 9999px;"></div>
         </div>
       `;
       lucide.createIcons({root: totpBox});
@@ -1526,26 +1606,31 @@
       const totpInp = document.getElementById(`totp-${record_id}`);
       const progressBar = document.getElementById(`totp-bar-${record_id}`);
 
-      const generateCode = () => {
+      let currentCode = "";
+      const updateTOTP = () => {
         try {
-          let totp = decSecret.startsWith('otpauth://') ? OTPAuth.URI.parse(decSecret) : new OTPAuth.TOTP({ secret: decSecret.replace(/\s/g,'') });
-          let code = totp.generate();
-          totpInp.value = code.slice(0,3) + " " + code.slice(3);
-
+          const cleanSecret = sanitizeOtpInput(decSecret, true);
+          let totp = /^otpauth:\/\//i.test(cleanSecret) ? OTPAuth.URI.parse(cleanSecret) : new OTPAuth.TOTP({ secret: cleanSecret });
+          
           let period = totp.period || 30;
-          let epoch = Math.floor(Date.now() / 1000);
-          let remTime = period - (epoch % period);
-          let percentage = (remTime / period) * 100;
+          let nowMs = Date.now();
+          let epoch = Math.floor(nowMs / 1000);
+          
+          let code = totp.generate();
+          if (code !== currentCode) {
+            currentCode = code;
+            totpInp.value = code.slice(0,3) + " " + code.slice(3);
+          }
+
+          let periodMs = period * 1000;
+          let msPassed = nowMs % periodMs;
+          let percentage = 100 - ((msPassed / periodMs) * 100);
+          let remSeconds = period - (epoch % period);
           
           if (progressBar) {
-            if (remTime === period) {
-              progressBar.style.transition = 'none';
-            } else {
-              progressBar.style.transition = 'width 1s linear, background-color 0.3s';
-            }
             progressBar.style.width = `${percentage}%`;
             
-            if (remTime <= 5) {
+            if (remSeconds <= 5) {
               progressBar.style.backgroundColor = '#f43f5e';
               totpInp.style.color = '#f43f5e';
             } else {
@@ -1553,14 +1638,16 @@
               totpInp.style.color = '#0d9488';
             }
           }
+
+          autoHideTimers[`totp_refresh_${record_id}`].frameId = requestAnimationFrame(updateTOTP);
         } catch(e) { 
           totpInp.value = "LỖI MÃ"; 
         }
       };
       
-      generateCode();
-      if (autoHideTimers[`totp_refresh_${record_id}`]) clearInterval(autoHideTimers[`totp_refresh_${record_id}`].interval);
-      autoHideTimers[`totp_refresh_${record_id}`] = { interval: setInterval(generateCode, 1000) };
+      if (autoHideTimers[`totp_refresh_${record_id}`]?.frameId) cancelAnimationFrame(autoHideTimers[`totp_refresh_${record_id}`].frameId);
+      autoHideTimers[`totp_refresh_${record_id}`] = {};
+      autoHideTimers[`totp_refresh_${record_id}`].frameId = requestAnimationFrame(updateTOTP);
       
       let rem = initialRem; 
       btn.disabled = false; 
@@ -1747,6 +1834,7 @@
         if (inactivityTimer) clearTimeout(inactivityTimer);
         Object.keys(autoHideTimers).forEach(id => {
           if (autoHideTimers[id]?.interval) clearInterval(autoHideTimers[id].interval);
+          if (autoHideTimers[id]?.frameId) cancelAnimationFrame(autoHideTimers[id].frameId);
           delete autoHideTimers[id];
         }); 
         autoHideTimers = {};
@@ -1910,6 +1998,7 @@
 
       Object.keys(autoHideTimers).forEach(id => { 
         if (autoHideTimers[id]?.interval) clearInterval(autoHideTimers[id].interval);
+        if (autoHideTimers[id]?.frameId) cancelAnimationFrame(autoHideTimers[id].frameId);
         delete autoHideTimers[id]; 
       }); 
       visible = {};
@@ -1973,9 +2062,8 @@
           bindTotpUI(id, activeSecrets[id].secret, activeSecrets[id].rem);
         } else {
           if (autoHideTimers[id]?.interval) clearInterval(autoHideTimers[id].interval);
+          if (autoHideTimers[`totp_refresh_${id}`]?.frameId) cancelAnimationFrame(autoHideTimers[`totp_refresh_${id}`].frameId);
           delete autoHideTimers[id];
-          
-          if (autoHideTimers[`totp_refresh_${id}`]?.interval) clearInterval(autoHideTimers[`totp_refresh_${id}`].interval);
           delete autoHideTimers[`totp_refresh_${id}`];
           
           visible[id] = false;
@@ -2030,7 +2118,7 @@
         if (autoHideTimers[record_id]?.interval) clearInterval(autoHideTimers[record_id].interval);
         delete autoHideTimers[record_id];
         
-        if (autoHideTimers[`totp_refresh_${record_id}`]?.interval) clearInterval(autoHideTimers[`totp_refresh_${record_id}`].interval);
+        if (autoHideTimers[`totp_refresh_${record_id}`]?.frameId) cancelAnimationFrame(autoHideTimers[`totp_refresh_${record_id}`].frameId);
         delete autoHideTimers[`totp_refresh_${record_id}`];
         
         visible[record_id] = false;
@@ -2123,7 +2211,8 @@
           return showAlert('Giải mã thất bại. Dữ liệu có thể đã bị hỏng.', { title: 'Lỗi dữ liệu', type:'error' });
         }
         
-        let totp = decSecret.startsWith('otpauth://') ? OTPAuth.URI.parse(decSecret) : new OTPAuth.TOTP({ secret: decSecret.replace(/\s/g,'') });
+        const cleanSecret = sanitizeOtpInput(decSecret, true);
+        let totp = /^otpauth:\/\//i.test(cleanSecret) ? OTPAuth.URI.parse(cleanSecret) : new OTPAuth.TOTP({ secret: cleanSecret });
         const success = await safeCopyToClipboard(totp.generate());
         
         if (success) showCopySuccess(btn); 
@@ -2241,18 +2330,20 @@
 
     el.fSecret.addEventListener('input', () => {
       const val = el.fSecret.value;
+      const cleaned = sanitizeOtpInput(val, false);
       
-      if (val.length > 200) {
-        showInlineError(el.fSecret, el.errSecret, "Mã bí mật (hoặc URI) tối đa 200 ký tự (hiện tại: " + val.length + ")", false);
+      if (cleaned !== val) {
+        const start = el.fSecret.selectionStart;
+        const diff = val.length - cleaned.length;
+        el.fSecret.value = cleaned;
+        try {
+          const nextPos = Math.max(0, (start ?? cleaned.length) - diff);
+          el.fSecret.setSelectionRange(nextPos, nextPos);
+        } catch(e){}
       }
       
-      if (val && !val.toLowerCase().startsWith('otpauth://')) {
-        const cleaned = val.toUpperCase().replace(/[\s-]/g, '');
-        if (cleaned !== val) {
-          const start = el.fSecret.selectionStart;
-          el.fSecret.value = cleaned;
-          try { el.fSecret.setSelectionRange(start, start); } catch(e){}
-        }
+      if (cleaned.length > 200) {
+        showInlineError(el.fSecret, el.errSecret, "Mã bí mật (hoặc URI) tối đa 200 ký tự (hiện tại: " + cleaned.length + ")", false);
       }
     });
 
@@ -2264,7 +2355,10 @@
       lucide.createIcons({root: el.btnSaveEdit});
 
       try {
-        const d = el.fDisplay.value.trim(), s = el.fSecret.value.trim(), m = el.fMaster.value;
+        const d = el.fDisplay.value.trim();
+        const s = sanitizeOtpInput(el.fSecret.value, true);
+        if (el.fSecret.value !== s) el.fSecret.value = s;
+        const m = el.fMaster.value;
         let verify = vaultData.find(e => e[CHECK_KEY]); 
         let isUnlocked = !!(verify && activeDEKKey);
         
@@ -2294,15 +2388,14 @@
         
         let preparedSecret = '';
         if (s && editingId === null && isValid) {
-          let rawSecret = s.trim();
-          preparedSecret = rawSecret.toLowerCase().startsWith('otpauth://') 
-            ? rawSecret 
-            : rawSecret.toUpperCase().replace(/[^A-Z2-7]/g, '');
+          preparedSecret = s;
               
           try {
-            if (preparedSecret.toLowerCase().startsWith('otpauth://')) {
-              OTPAuth.URI.parse(preparedSecret);
+            if (/^otpauth:\/\//i.test(preparedSecret)) {
+              const parsed = OTPAuth.URI.parse(preparedSecret);
+              if (!parsed.secret || !parsed.secret.base32) throw new Error('Empty secret');
             } else {
+              if (!preparedSecret) throw new Error('Empty secret');
               new OTPAuth.TOTP({ secret: preparedSecret });
             }
           } catch (err) {
@@ -2477,7 +2570,7 @@
         toggleLoader(true, 'delete', 'Đang xóa...');
         try {
           if (autoHideTimers[record_id]?.interval) clearInterval(autoHideTimers[record_id].interval);
-          if (autoHideTimers[`totp_refresh_${record_id}`]?.interval) clearInterval(autoHideTimers[`totp_refresh_${record_id}`].interval);
+          if (autoHideTimers[`totp_refresh_${record_id}`]?.frameId) cancelAnimationFrame(autoHideTimers[`totp_refresh_${record_id}`].frameId);
           
           const delTask = deleteDoc(doc(db, "authenticator", record_id)).catch(err => console.warn("Chờ đồng bộ nền:", err));
           if (navigator.onLine) await Promise.race([delTask, new Promise(resolve => setTimeout(resolve, 3000))]);
@@ -2581,12 +2674,11 @@
           });
         });
 
-        activeDEKKey = null; 
-        if (typeof updateLockUI === 'function') updateLockUI();
+        lockVault(true); 
         
         toggleLoader(false, 'ck'); 
         openCK(false); 
-        await showAlert('Đổi mật khẩu thành công. LƯU Ý: Mật khẩu này được sử dụng chung cho toàn bộ Kho dữ liệu, hãy ghi nhớ thật kỹ.', {type:'success', title: 'Đổi khóa thành công'});
+        await showAlert('Đổi mật khẩu thành công. Kho dữ liệu đã được khóa. LƯU Ý: Mật khẩu này được sử dụng chung cho toàn bộ Kho dữ liệu, hãy ghi nhớ thật kỹ.', {type:'success', title: 'Đổi khóa thành công'});
       } catch(e) { 
         toggleLoader(false, 'ck'); 
         await showAlert(getFriendlyErrorMessage(e), { title: 'Đổi mật khẩu thất bại', type:'error' }); 
@@ -2829,8 +2921,8 @@
             });
           }
           await batch.commit(); 
-          activeDEKKey = null; 
-          if (typeof updateLockUI === 'function') updateLockUI();
+          
+          lockVault(true);
           
           toggleLoader(false, 'import');
           showToast('Đã khôi phục dữ liệu thành công', 'success');
@@ -2897,8 +2989,8 @@
           itemDiv.innerHTML = `
             <div class="flex items-center gap-3 overflow-hidden">
               <div>
-                <div class="truncate text-[14px] font-bold text-slate-700">${displayTitle}</div>
-                <div class="text-[11px] text-slate-400 font-medium tracking-wide">${version} - Có ${totalAcc} bản ghi</div>
+                <div class="truncate text-[14px] font-bold text-slate-700">${escapeHtml(displayTitle)}</div>
+                <div class="text-[11px] text-slate-400 font-medium tracking-wide">${escapeHtml(version)} - Có ${escapeHtml(totalAcc)} bản ghi</div>
               </div>
             </div>
             <div class="flex items-center gap-1">
@@ -2975,8 +3067,8 @@
                 });
               }
               await batch.commit();
-              activeDEKKey = null; 
-              if (typeof updateLockUI === 'function') updateLockUI();
+              
+              lockVault(true);
               
               toggleLoader(false, 'import_cloud');
               elCloud.modal.classList.remove('open');
@@ -3055,8 +3147,7 @@
         batch.delete(doc(db, "auth_system", "verify")); 
         await batch.commit(); 
         
-        activeDEKKey = null; 
-        if (typeof updateLockUI === 'function') updateLockUI(); 
+        lockVault(true); 
         
         toggleLoader(false, 'reset'); 
         showToast('Đã xóa toàn bộ dữ liệu khỏi hệ thống', 'success');
