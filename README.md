@@ -9,7 +9,7 @@
 - 🔐 **Mã hóa Zero-Knowledge (AES-GCM 256-bit & DEK):** Dữ liệu được mã hóa trên thiết bị thông qua Khóa bảo vệ dữ liệu (DEK) và Mật khẩu chính, chống dò mật khẩu bằng cơ chế khóa tạm thời khi nhập sai nhiều lần.
 - 📶 **Hoạt động ngoại tuyến (Offline-first):** Xem mã TOTP, thêm, sửa hoặc xóa tài khoản khi mất mạng; thay đổi tự động đồng bộ khi có kết nối trở lại.
 - ☁️ **Sao lưu & đồng bộ đám mây:** Lưu trữ bản mã hóa và quản lý danh sách sao lưu trên Firebase, hỗ trợ tải file JSON hoặc khôi phục qua nhiều thiết bị.
-- 🌍 **Hỗ trợ đa ngôn ngữ (12 ngôn ngữ):** Chuyển đổi giao diện trực tiếp qua modal ngôn ngữ, mặc định Tiếng Việt (`vi`) cùng 11 gói ngôn ngữ khác (`en`, `ja`, `th`, `ko`, `fr`, `da`, `zh`, `km`, `lo`, `hi`, `ru`).
+- 🌍 **Hỗ trợ đa ngôn ngữ (12 ngôn ngữ):** Chuyển đổi giao diện trực tiếp qua modal ngôn ngữ, gồm Tiếng Việt (mặc định), English (US), Tiếng Nhật (日本語), Tiếng Thái (ไทย), Tiếng Hàn (한국어), Tiếng Pháp (Français), Tiếng Đan Mạch (Dansk), Tiếng Trung giản thể (简体中文), Tiếng Khmer (ខ្មែរ), Tiếng Lào (ລາວ), Tiếng Hindi (हिन्दी) và Tiếng Nga (Русский).
 - 📱 **Cài đặt PWA đa nền tảng:** Thêm trực tiếp vào màn hình chính trên Android, iOS và Desktop với bộ đếm ngược mượt mà và tự dọn tác vụ ngầm để tiết kiệm RAM, pin.
 - 🛠 **Công cụ quản lý linh hoạt:** Hỗ trợ mã TOTP chu kỳ động, tìm kiếm không dấu, sao chép nhanh mã 2FA, đổi Mật khẩu chính và xuất/nhập bản sao lưu JSON kèm thông tin phiên bản, thời điểm tạo và số lượng tài khoản.
 
@@ -27,4 +27,4 @@
 
 ## 👨‍💻 Tác giả
 
-Phát triển bởi **Hoàng Đợi**.
+Phát triển bởi **[Hoàng Đợi](https://encypass.web.app/author)**.
