@@ -1,0 +1,89 @@
+{
+  "defaultLocale": "vi",
+  "locales": [
+    {
+      "code": "vi",
+      "name": "Vietnamese",
+      "nativeName": "Tiếng Việt",
+      "flag": "🇻🇳",
+      "file": null
+    },
+    {
+      "code": "en",
+      "name": "English",
+      "nativeName": "English (US)",
+      "flag": "🇺🇸",
+      "file": "/locales/en.json"
+    },
+    {
+      "code": "ja",
+      "name": "Japanese",
+      "nativeName": "日本語",
+      "flag": "🇯🇵",
+      "file": "/locales/ja.json"
+    },
+    {
+      "code": "th",
+      "name": "Thai",
+      "nativeName": "ไทย",
+      "flag": "🇹🇭",
+      "file": "/locales/th.json"
+    },
+    {
+      "code": "ko",
+      "name": "Korean",
+      "nativeName": "한국어",
+      "flag": "🇰🇷",
+      "file": "/locales/ko.json"
+    },
+    {
+      "code": "fr",
+      "name": "French",
+      "nativeName": "Français",
+      "flag": "🇫🇷",
+      "file": "/locales/fr.json"
+    },
+    {
+      "code": "da",
+      "name": "Danish",
+      "nativeName": "Dansk",
+      "flag": "🇩🇰",
+      "file": "/locales/da.json"
+    },
+    {
+      "code": "zh",
+      "name": "Chinese",
+      "nativeName": "简体中文",
+      "flag": "🇨🇳",
+      "file": "/locales/zh.json"
+    },
+    {
+      "code": "km",
+      "name": "Khmer",
+      "nativeName": "ខ្មែរ",
+      "flag": "🇰🇭",
+      "file": "/locales/km.json"
+    },
+    {
+      "code": "lo",
+      "name": "Lao",
+      "nativeName": "ລາວ",
+      "flag": "🇱🇦",
+      "file": "/locales/lo.json"
+    },
+    {
+      "code": "hi",
+      "name": "Hindi",
+      "nativeName": "हिन्दी",
+      "flag": "🇮🇳",
+      "file": "/locales/hi.json"
+    },
+    {
+      "code": "ru",
+      "name": "Russian",
+      "nativeName": "Русский",
+      "flag": "🇷🇺",
+      "file": "/locales/ru.json"
+    }
+  ]
+}
