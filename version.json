@@ -4,11 +4,20 @@
   "website": "https://encypass.github.io/",
   "author": "Hoàng Đợi",
   "latest": {
-    "version": "v1.0.6",
-    "release_date": "2026-11-16",
-    "summary": "Thanh đếm ngược thời gian chạy mượt mà hơn và tối ưu bộ nhớ giúp ứng dụng nhẹ, ổn định hơn trên mọi thiết bị."
+    "version": "v1.0.7",
+    "release_date": "2026-12-03",
+    "summary": "Hỗ trợ đa ngôn ngữ (12 ngôn ngữ), tăng cường các lớp bảo mật cốt lõi và tối ưu trải nghiệm thao tác để ứng dụng phản hồi nhanh, an toàn hơn."
   },
   "changelog": [
+    {
+      "version": "v1.0.7",
+      "release_date": "2026-12-03",
+      "changes": [
+        "Hỗ trợ đa ngôn ngữ: Tích hợp 12 ngôn ngữ gồm Tiếng Việt (mặc định), English (US), 日本語, ไทย, 한국어, Français, Dansk, 简体中文, ខ្មែរ, ລາວ, हिन्दी và Русский.",
+        "Tăng cường bảo mật: Củng cố an toàn dữ liệu và các cơ chế bảo vệ phiên làm việc nhằm giảm thiểu rủi ro truy cập trái phép.",
+        "Tối ưu trải nghiệm: Tinh chỉnh luồng thao tác và giao diện phản hồi giúp sử dụng mượt mà, trực quan hơn trong quá trình quản lý mã 2FA."
+      ]
+    },
     {
       "version": "v1.0.6",
       "release_date": "2026-11-16",

@@ -1,8 +1,22 @@
-/* sw.js - 1.0.6 (EncyAuth) */
-const APP_VERSION = '1.0.6';
+/* sw.js - 1.0.7 (EncyAuth) */
+const APP_VERSION = '1.0.7';
 const CACHE_STATIC = `static-encyauth-${APP_VERSION}`;
 const BASE = '/';
 const VERSION_FILE = BASE + 'version.json';
+
+const LOCALE_ASSETS = [
+  BASE + 'locales/en.json',
+  BASE + 'locales/ja.json',
+  BASE + 'locales/th.json',
+  BASE + 'locales/ko.json',
+  BASE + 'locales/fr.json',
+  BASE + 'locales/da.json',
+  BASE + 'locales/zh.json',
+  BASE + 'locales/km.json',
+  BASE + 'locales/lo.json',
+  BASE + 'locales/hi.json',
+  BASE + 'locales/ru.json'
+];
 
 const CRITICAL_ASSETS = [
   // CORE APP
@@ -26,9 +40,7 @@ const CRITICAL_ASSETS = [
   BASE + 'icons/icon-1024.png',
   BASE + 'icons/maskable-192.png',
   BASE + 'icons/maskable-512.png',
-  BASE + 'icons/add.png',
-  BASE + 'icons/search.png',
-  BASE + 'icons/backup.png'
+  ...LOCALE_ASSETS
 ];
 
 console.log(`[SW EncyAuth ${APP_VERSION}] 🚀 Khởi động - OFFLINE 100% GUARANTEED`);
@@ -154,7 +166,7 @@ async function checkForUpdates(clientVersion) {
 
     const versionToCheck = clientVersion || APP_VERSION;
     const cmp = compareVersions(latestVersion, versionToCheck);
-    
+
     if (cmp > 0) {
       await broadcastMessage({ type: 'UPDATE_AVAILABLE', version: latestVersion, currentVersion: versionToCheck });
     } else {
@@ -188,7 +200,8 @@ self.addEventListener('activate', (event) => {
       BASE + 'libs/lucide.min.js',
       BASE + 'libs/otpauth.umd.min.js',
       BASE + 'icons/icon-192.png',
-      BASE + 'icons/icon-512.png'
+      BASE + 'icons/icon-512.png',
+      ...LOCALE_ASSETS
     ];
     const missing = critical.filter(a => !items.some(i => i.url.endsWith(a)));
     if (missing.length) {
