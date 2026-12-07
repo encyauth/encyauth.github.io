@@ -4,11 +4,20 @@
   "website": "https://encypass.github.io/",
   "author": "Hoàng Đợi",
   "latest": {
-    "version": "v1.0.7",
-    "release_date": "2026-12-03",
-    "summary": "Hỗ trợ đa ngôn ngữ (12 ngôn ngữ), tăng cường các lớp bảo mật cốt lõi và tối ưu trải nghiệm thao tác để ứng dụng phản hồi nhanh, an toàn hơn."
+    "version": "v1.0.8",
+    "release_date": "2026-12-08",
+    "summary": "Nâng cấp các lớp bảo mật cốt lõi, tối ưu hiệu suất giải mã và hiển thị, đồng thời chính thức phát hành mã nguồn mở theo giấy phép MIT."
   },
   "changelog": [
+    {
+      "version": "v1.0.8",
+      "release_date": "2026-12-08",
+      "changes": [
+        "Nâng cấp bảo mật: Củng cố cơ chế bảo vệ phiên làm việc, kiểm soát chặt chẽ dữ liệu nhạy cảm và tăng cường an toàn tổng thể cho kho mã xác thực.",
+        "Tối ưu hiệu suất: Cải thiện tốc độ giải mã khóa, rút ngắn thời gian hiển thị danh sách tài khoản và giảm thiểu độ trễ khi khởi chạy ứng dụng.",
+        "Chia sẻ mã nguồn mở (Giấy phép MIT): Công khai toàn bộ mã nguồn dự án theo giấy phép MIT, cho phép cộng đồng tự do kiểm tra bảo mật, đóng góp và tự triển khai."
+      ]
+    },
     {
       "version": "v1.0.7",
       "release_date": "2026-12-03",

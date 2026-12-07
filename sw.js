@@ -1,10 +1,11 @@
-/* sw.js - 1.0.7 (EncyAuth) */
-const APP_VERSION = '1.0.7';
+/* sw.js - Phiên bản 1.0.8 (EncyAuth) */
+const APP_VERSION = '1.0.8';
 const CACHE_STATIC = `static-encyauth-${APP_VERSION}`;
 const BASE = '/';
 const VERSION_FILE = BASE + 'version.json';
 
 const LOCALE_ASSETS = [
+  BASE + 'locales/languages.json',
   BASE + 'locales/en.json',
   BASE + 'locales/ja.json',
   BASE + 'locales/th.json',
@@ -19,7 +20,7 @@ const LOCALE_ASSETS = [
 ];
 
 const CRITICAL_ASSETS = [
-  // CORE APP
+  // TÀI NGUYÊN CỐT LÕI CỦA ỨNG DỤNG
   BASE + 'index.html',
   BASE + 'manifest.json',
   BASE + 'version.json',
@@ -43,9 +44,49 @@ const CRITICAL_ASSETS = [
   ...LOCALE_ASSETS
 ];
 
+// DANH SÁCH ĐƯỜNG DẪN NGOẠI LỆ (KHÔNG CAN THIỆP BỞI SERVICE WORKER)
+const EXCLUDED_PATHS = [
+  BASE + 'sitemap.xml',
+  BASE + 'robots.txt',
+  BASE + 'libs/style.css',
+  BASE + 'icons/author.jpg',
+  BASE + 'deployment-guide',
+  BASE + 'deployment-guide.html',
+  BASE + 'deploy-termux',
+  BASE + 'deploy-termux.html',
+  BASE + 'policy',
+  BASE + 'policy.html',
+  BASE + 'about',
+  BASE + 'about.html',
+  BASE + 'author',
+  BASE + 'author.html',
+  BASE + 'changelog',
+  BASE + 'changelog.html',
+  BASE + 'faq',
+  BASE + 'faq.html',
+  BASE + '404',
+  BASE + '404.html'
+];
+
 console.log(`[SW EncyAuth ${APP_VERSION}] 🚀 Khởi động - OFFLINE 100% GUARANTEED`);
 
-// ========== TIỆN ÍCH GỬI MESSAGE ==========
+// ========== TIỆN ÍCH KIỂM TRA ĐƯỜNG DẪN NGOẠI LỆ & PHẢN HỒI ==========
+function isExcludedPath(pathname) {
+  const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  return EXCLUDED_PATHS.includes(normalized);
+}
+
+async function cleanResponse(response) {
+  if (!response || !response.redirected) return response;
+  const body = await response.blob();
+  return new Response(body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers: response.headers
+  });
+}
+
+// ========== TIỆN ÍCH GỬI THÔNG ĐIỆP ==========
 async function broadcastMessage(payload) {
   try {
     const clientsList = await self.clients.matchAll({ includeUncontrolled: true });
@@ -55,30 +96,26 @@ async function broadcastMessage(payload) {
   } catch {}
 }
 
-// ========== CACHE VỚI RETRY ==========
+// ========== LƯU BỘ NHỚ ĐỆM KÈM THỬ LẠI ==========
 async function cacheWithRetry(cache, url, maxRetries = 3) {
   for (let attempt = 1; attempt <= maxRetries; attempt++) {
     try {
-      await cache.add(url);
-      return true;
-    } catch (error) {
-      if (attempt === maxRetries) {
-        try {
-          const response = await fetch(url, { cache: 'no-store' });
-          if (response.ok) {
-            await cache.put(url, response.clone());
-            return true;
-          }
-        } catch {}
-        return false;
+      const response = await fetch(url, { cache: 'no-store' });
+      if (response.ok) {
+        const cleaned = await cleanResponse(response);
+        await cache.put(url, cleaned);
+        return true;
       }
+      throw new Error(`HTTP ${response.status}`);
+    } catch (error) {
+      if (attempt === maxRetries) return false;
       await new Promise(r => setTimeout(r, 800 * attempt));
     }
   }
   return false;
 }
 
-// ========== VERIFY ==========
+// ========== XÁC MINH TÀI NGUYÊN ==========
 async function verifyCriticalAssets(cache) {
   const cachedItems = await cache.keys();
   const must = [
@@ -105,7 +142,12 @@ self.addEventListener('install', (event) => {
     const results = { success: [], failed: [] };
 
     const indexSuccess = await cacheWithRetry(cache, BASE + 'index.html', 3);
-    if (!indexSuccess) console.error('[SW EncyAuth] 💥 CRITICAL FAIL: Không thể cache index.html');
+    if (indexSuccess) {
+      results.success.push(BASE + 'index.html');
+    } else {
+      results.failed.push(BASE + 'index.html');
+      console.error('[SW EncyAuth] 💥 CRITICAL FAIL: Không thể cache index.html');
+    }
 
     for (const url of CRITICAL_ASSETS.filter(a => a !== BASE + 'index.html')) {
       const ok = await cacheWithRetry(cache, url, 2);
@@ -124,7 +166,7 @@ self.addEventListener('install', (event) => {
   })());
 });
 
-// ========== CHECK UPDATE ==========
+// ========== KIỂM TRA CẬP NHẬT ==========
 async function checkForUpdates(clientVersion) {
   try {
     const res = await fetch(VERSION_FILE + '?t=' + Date.now(), { cache: 'no-cache' });
@@ -177,7 +219,7 @@ async function checkForUpdates(clientVersion) {
   }
 }
 
-// ========== ACTIVATE ==========
+// ========== KÍCH HOẠT ==========
 self.addEventListener('activate', (event) => {
   console.log('[SW EncyAuth] 🎯 Kích hoạt - DỌN CACHE CŨ...');
   event.waitUntil((async () => {
@@ -210,15 +252,20 @@ self.addEventListener('activate', (event) => {
   })());
 });
 
+// Bổ sung các tài nguyên quan trọng bị thiếu vào bộ nhớ đệm
 async function cacheMissingCritical(cache, missingAssets) {
   for (const a of missingAssets) {
     try {
       const res = await fetch(a, { cache: 'no-store' });
-      if (res.ok) await cache.put(a, res.clone());
+      if (res.ok) {
+        const cleaned = await cleanResponse(res);
+        await cache.put(a, cleaned);
+      }
     } catch {}
   }
 }
 
+// So sánh chuỗi phiên bản ngữ nghĩa (SemVer)
 function compareVersions(a, b) {
   const pa = String(a).replace(/^v/i, '').split('.').map(Number);
   const pb = String(b).replace(/^v/i, '').split('.').map(Number);
@@ -231,13 +278,17 @@ function compareVersions(a, b) {
   return 0;
 }
 
-// ========== FETCH (OFFLINE FIRST) ==========
+// ========== XỬ LÝ YÊU CẦU MẠNG (ƯU TIÊN NGOẠI TUYẾN) ==========
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
   if (!url.pathname.startsWith(BASE)) return;
+
+  // Bỏ qua các trang tài liệu, trang lỗi và tài nguyên tĩnh ngoài phạm vi ứng dụng đơn trang (SPA)
+  if (isExcludedPath(url.pathname)) return;
 
   if (url.pathname === (BASE + 'version.json')) {
     event.respondWith(handleVersionJsonRequest(req));
@@ -250,11 +301,10 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (url.origin === self.location.origin) {
-    event.respondWith(handleStaticRequest(req));
-  }
+  event.respondWith(handleStaticRequest(req));
 });
 
+// Xử lý yêu cầu điều hướng trang
 async function handleNavigationRequest() {
   try {
     const cache = await caches.open(CACHE_STATIC);
@@ -263,8 +313,11 @@ async function handleNavigationRequest() {
 
     try {
       const net = await fetch(BASE + 'index.html', { cache: 'no-store' });
-      if (net.ok) await cache.put(BASE + 'index.html', net.clone());
-      return net;
+      if (net.ok) {
+        const cleaned = await cleanResponse(net);
+        await cache.put(BASE + 'index.html', cleaned.clone());
+        return cleaned;
+      }
     } catch {}
 
     return createOfflinePage();
@@ -273,6 +326,7 @@ async function handleNavigationRequest() {
   }
 }
 
+// Xử lý yêu cầu kiểm tra tệp version.json (ưu tiên mạng, dự phòng bộ nhớ đệm)
 async function handleVersionJsonRequest(request) {
   const cache = await caches.open(CACHE_STATIC);
   try {
@@ -292,6 +346,7 @@ async function handleVersionJsonRequest(request) {
   );
 }
 
+// Xử lý yêu cầu tài nguyên tĩnh (ưu tiên bộ nhớ đệm, tự động lưu mới từ mạng)
 async function handleStaticRequest(request) {
   const cache = await caches.open(CACHE_STATIC);
   const cached = await cache.match(request, { ignoreSearch: true });
@@ -299,13 +354,18 @@ async function handleStaticRequest(request) {
 
   try {
     const net = await fetch(request, { cache: 'no-store' });
-    if (net.ok) await cache.put(request, net.clone());
+    if (net.ok) {
+      const cleaned = await cleanResponse(net);
+      await cache.put(request, cleaned.clone());
+      return cleaned;
+    }
     return net;
   } catch {
     return new Response('Offline & not cached', { status: 404 });
   }
 }
 
+// Tạo trang thông báo dự phòng khi ngoại tuyến lần đầu
 function createOfflinePage() {
   return new Response(
 `<!DOCTYPE html>
@@ -326,7 +386,7 @@ button{background:#0d9488;color:#fff;border:none;padding:12px 24px;border-radius
   );
 }
 
-// ========== MESSAGE ==========
+// ========== NHẬN THÔNG ĐIỆP TỪ TRANG ==========
 self.addEventListener('message', (event) => {
   const { type, clientVersion } = event.data || {};
   if (type === 'SKIP_WAITING') self.skipWaiting();

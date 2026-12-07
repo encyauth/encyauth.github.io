@@ -1,0 +1,2312 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <!-- 1. Meta cơ bản & Chuẩn SEO -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hướng dẫn triển khai EncyAuth (Self-Hosted) | Tài liệu kỹ thuật</title>
+  <meta name="description" content="Hướng dẫn từng bước tự triển khai trình xác thực 2 bước 2FA / TOTP mã nguồn mở Zero-Knowledge EncyAuth lên Firebase Hosting, Security Rules, OAuth 2.0 và cập nhật PWA trên máy tính.">
+  <meta name="author" content="Hoàng Đợi">
+
+  <!-- 2. Chỉ mục, Canonical, Hreflang & Manifest -->
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link id="canonical-link" rel="canonical" href="https://encyauth.github.io/deployment-guide.html">
+  <link rel="alternate" hreflang="vi" href="https://encyauth.github.io/deployment-guide.html">
+  <link rel="alternate" hreflang="en" href="https://encyauth.github.io/deployment-guide.html?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://encyauth.github.io/deployment-guide.html">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="alternate" type="application/json" title="EncyAuth Version JSON" href="https://encyauth.github.io/version.json">
+
+  <!-- 3. Biểu tượng & Giao diện trình duyệt -->
+  <meta name="theme-color" content="#0d9488">
+  <meta name="color-scheme" content="light">
+  <meta name="application-name" content="EncyAuth Docs">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png">
+
+  <!-- 4. Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="EncyAuth">
+  <meta id="og-title" property="og:title" content="Hướng dẫn triển khai EncyAuth (Self-Hosted) | Tài liệu kỹ thuật">
+  <meta id="og-description" property="og:description" content="Hướng dẫn từng bước tự triển khai trình xác thực 2 bước 2FA / TOTP mã nguồn mở Zero-Knowledge EncyAuth (MIT) lên Firebase Hosting, Security Rules và OAuth 2.0 trên máy tính.">
+  <meta id="og-url" property="og:url" content="https://encyauth.github.io/deployment-guide.html">
+  <meta property="og:image" content="https://encyauth.github.io/images/deployment-termux-thumbnail.webp">
+  <meta property="og:image:secure_url" content="https://encyauth.github.io/images/deployment-termux-thumbnail.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1672">
+  <meta property="og:image:height" content="941">
+  <meta id="og-image-alt" property="og:image:alt" content="EncyAuth — Hướng dẫn triển khai trình xác thực 2FA / TOTP mã nguồn mở Zero-Knowledge lên Firebase trên máy tính">
+  <meta property="article:author" content="Hoàng Đợi">
+  <meta property="article:published_time" content="2026-11-13T00:00:00+07:00">
+  <meta property="article:modified_time" content="2026-12-08T00:00:00+07:00">
+  <meta property="article:section" content="Technical Documentation">
+  <meta property="article:tag" content="EncyAuth">
+  <meta property="article:tag" content="2FA TOTP">
+  <meta property="article:tag" content="Zero-Knowledge">
+  <meta property="article:tag" content="Open-Source MIT">
+  <meta property="article:tag" content="Firebase Hosting">
+
+  <!-- 5. Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta id="twitter-title" name="twitter:title" content="Hướng dẫn triển khai EncyAuth (Self-Hosted) | Tài liệu kỹ thuật">
+  <meta id="twitter-description" name="twitter:description" content="Tài liệu hướng dẫn từng bước tự triển khai trình xác thực 2 bước 2FA / TOTP mã nguồn mở Zero-Knowledge EncyAuth (MIT) lên Firebase Hosting từ máy tính.">
+  <meta name="twitter:image" content="https://encyauth.github.io/images/deployment-termux-thumbnail.webp">
+  <meta id="twitter-image-alt" name="twitter:image:alt" content="EncyAuth — Hướng dẫn triển khai trình xác thực 2FA / TOTP mã nguồn mở Zero-Knowledge lên Firebase trên máy tính">
+
+  <!-- 6. Khởi tạo ngôn ngữ & Đồng bộ Canonical trong <head> -->
+  <script>
+    (function () {
+      var BASE_URL = 'https://encyauth.github.io/deployment-guide.html';
+      var lang = 'vi';
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var hasLangParam = params.has('lang');
+        var qLang = (params.get('lang') || '').trim().toLowerCase();
+
+        if (hasLangParam) {
+          lang = qLang === 'vi' ? 'vi' : 'en';
+          if (lang === 'en' && qLang !== 'en') {
+            params.set('lang', 'en');
+            var newQuery = params.toString();
+            window.history.replaceState({}, '', window.location.pathname + (newQuery ? '?' + newQuery : '') + window.location.hash);
+          }
+          localStorage.setItem('encyauth_docs_lang', lang);
+        } else {
+          var savedLang = localStorage.getItem('encyauth_docs_lang');
+          lang = savedLang === 'en' ? 'en' : 'vi';
+        }
+      } catch (e) {
+        lang = 'vi';
+      }
+
+      document.documentElement.lang = lang;
+
+      var canonicalEl = document.getElementById('canonical-link');
+      if (canonicalEl) {
+        canonicalEl.href = lang === 'en' ? BASE_URL + '?lang=en' : BASE_URL;
+      }
+    })();
+  </script>
+
+  <!-- 7. Dữ liệu có cấu trúc Schema.org (JSON-LD Graph: WebSite + Person + ImageObject + TechArticle + BreadcrumbList) -->
+  <script id="jsonld-schema" type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://encyauth.github.io/#website",
+        "url": "https://encyauth.github.io/",
+        "name": "EncyAuth",
+        "inLanguage": ["vi-VN", "en-US"],
+        "publisher": {
+          "@id": "https://encyauth.github.io/author.html#person"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://encyauth.github.io/author.html#person",
+        "name": "Hoàng Đợi",
+        "url": "https://encyauth.github.io/author.html"
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://encyauth.github.io/deployment-guide.html#primaryimage",
+        "url": "https://encyauth.github.io/images/deployment-termux-thumbnail.webp",
+        "contentUrl": "https://encyauth.github.io/images/deployment-termux-thumbnail.webp",
+        "encodingFormat": "image/webp",
+        "width": 1672,
+        "height": 941,
+        "caption": "Hướng dẫn triển khai EncyAuth (Self-Hosted) | Tài liệu kỹ thuật"
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://encyauth.github.io/deployment-guide.html#article",
+        "headline": "Hướng dẫn triển khai mã nguồn EncyAuth (Self-Hosted)",
+        "alternativeHeadline": "EncyAuth Open-Source Self-Hosted Deployment Guide on Firebase Hosting",
+        "description": "Tài liệu hướng dẫn từng bước cách tự triển khai trình xác thực 2 bước 2FA / TOTP mã nguồn mở Zero-Knowledge EncyAuth (giấy phép MIT) lên hạ tầng Firebase riêng từ máy tính.",
+        "image": {
+          "@id": "https://encyauth.github.io/deployment-guide.html#primaryimage"
+        },
+        "inLanguage": "vi-VN",
+        "license": "https://opensource.org/license/mit",
+        "isAccessibleForFree": true,
+        "datePublished": "2026-12-08T00:00:00+07:00",
+        "dateModified": "2026-12-08T00:00:00+07:00",
+        "isPartOf": {
+          "@id": "https://encyauth.github.io/#website"
+        },
+        "author": {
+          "@id": "https://encyauth.github.io/author.html#person"
+        },
+        "publisher": {
+          "@id": "https://encyauth.github.io/author.html#person"
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://encyauth.github.io/deployment-guide.html",
+          "primaryImageOfPage": {
+            "@id": "https://encyauth.github.io/deployment-guide.html#primaryimage"
+          }
+        },
+        "breadcrumb": {
+          "@id": "https://encyauth.github.io/deployment-guide.html#breadcrumb"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://encyauth.github.io/deployment-guide.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "EncyAuth",
+            "item": "https://encyauth.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Hướng dẫn triển khai EncyAuth",
+            "item": "https://encyauth.github.io/deployment-guide.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="/libs/style.css">
+</head>
+<body>
+
+  <header class="hero" id="top">
+    <div class="hero-topbar">
+      <div class="lang-switcher" role="group" aria-label="Chuyển đổi ngôn ngữ">
+        <button type="button" class="lang-btn" data-set-lang="vi">🇻🇳 Tiếng Việt</button>
+        <button type="button" class="lang-btn" data-set-lang="en">🇬🇧 English</button>
+      </div>
+    </div>
+
+    <div class="hero-badge">
+      <span data-lang="vi">Tài liệu kỹ thuật • 2FA / TOTP Zero-Knowledge • Giấy phép MIT</span>
+      <span data-lang="en" hidden>Technical Documentation • Zero-Knowledge 2FA / TOTP • MIT License</span>
+    </div>
+    <h1 id="page-heading">Hướng dẫn triển khai mã nguồn EncyAuth</h1>
+    <p>
+      <span data-lang="vi">Tự triển khai hệ thống xác thực 2 bước (2FA / TOTP) Zero-Knowledge lên hạ tầng Firebase riêng của bạn từ máy tính (Windows / macOS / Linux).</span>
+      <span data-lang="en" hidden>Self-host your Zero-Knowledge two-factor authentication (2FA / TOTP) system on your own Firebase backend from a desktop computer (Windows / macOS / Linux).</span>
+    </p>
+    <div class="hero-meta">
+      <span data-lang="vi">Giấy phép: <strong>MIT</strong> • Nền tảng: <strong>Máy tính (PC)</strong> • Cập nhật: <time datetime="2026-12-08T00:00:00+07:00">08/12/2026</time></span>
+      <span data-lang="en" hidden>License: <strong>MIT</strong> • Platform: <strong>Desktop PC</strong> • Updated: <time datetime="2026-12-08T00:00:00+07:00">December 8, 2026</time></span>
+    </div>
+  </header>
+
+  <!-- Thanh điều hướng nhanh ghim cố định trên Mobile -->
+  <nav class="mobile-nav" aria-label="Điều hướng nhanh">
+    <div class="mobile-nav-top">
+      <span class="mobile-nav-title">
+        <span data-lang="vi">Mục lục triển khai</span>
+        <span data-lang="en" hidden>Deployment Guide</span>
+      </span>
+      <div class="mobile-nav-actions">
+        <div class="mobile-lang-switcher" role="group" aria-label="Chuyển đổi ngôn ngữ">
+          <button type="button" class="lang-btn" data-set-lang="vi">VI</button>
+          <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+        </div>
+        <span class="mobile-progress-pill">
+          <span data-lang="vi">Xong:</span>
+          <span data-lang="en" hidden>Done:</span>
+          <strong id="mobile-progress-text">0/13</strong>
+        </span>
+      </div>
+    </div>
+    <div class="mobile-pills" id="mobile-pills">
+      <a href="#buoc-1"><span data-lang="vi">1. Tải mã nguồn</span><span data-lang="en" hidden>1. Download</span></a>
+      <a href="#buoc-2"><span data-lang="vi">2. Firebase</span><span data-lang="en" hidden>2. Firebase</span></a>
+      <a href="#buoc-3"><span data-lang="vi">3. API &amp; OAuth</span><span data-lang="en" hidden>3. API &amp; OAuth</span></a>
+      <a href="#buoc-4"><span data-lang="vi">4. Security Rules</span><span data-lang="en" hidden>4. Security Rules</span></a>
+      <a href="#buoc-5"><span data-lang="vi">5. Cấu hình</span><span data-lang="en" hidden>5. Configure</span></a>
+      <a href="#buoc-6"><span data-lang="vi">6. Hosting &amp; Update</span><span data-lang="en" hidden>6. Hosting &amp; Update</span></a>
+      <a href="#buoc-7"><span data-lang="vi">7. Admin</span><span data-lang="en" hidden>7. Admin</span></a>
+      <a href="#checklist"><span data-lang="vi">✓ Kiểm tra</span><span data-lang="en" hidden>✓ Checklist</span></a>
+      <a href="#ho-tro"><span data-lang="vi">✉ Hỗ trợ</span><span data-lang="en" hidden>✉ Support</span></a>
+    </div>
+    <div class="mobile-progress-track">
+      <div class="mobile-progress-fill" id="mobile-progress-fill"></div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Mục lục điều hướng (Desktop) -->
+    <aside class="sidebar">
+      <nav aria-label="Mục lục triển khai">
+        <h2>
+          <span data-lang="vi">Mục lục triển khai</span>
+          <span data-lang="en" hidden>Deployment Contents</span>
+        </h2>
+        <ul class="toc" id="desktop-toc">
+          <li><a href="#buoc-1"><span data-lang="vi">1. Tải &amp; Cấu trúc mã nguồn</span><span data-lang="en" hidden>1. Download &amp; Structure</span></a></li>
+          <li><a href="#buoc-2"><span data-lang="vi">2. Tạo dự án Firebase</span><span data-lang="en" hidden>2. Create Firebase Project</span></a></li>
+          <li><a href="#buoc-3"><span data-lang="vi">3. Cấu hình API Keys &amp; OAuth 2.0</span><span data-lang="en" hidden>3. API Keys &amp; OAuth 2.0</span></a></li>
+          <li><a href="#buoc-4"><span data-lang="vi">4. Thiết lập Security Rules</span><span data-lang="en" hidden>4. Configure Security Rules</span></a></li>
+          <li><a href="#buoc-5"><span data-lang="vi">5. Cập nhật cấu hình mã nguồn</span><span data-lang="en" hidden>5. Update Source Configuration</span></a></li>
+          <li><a href="#buoc-6"><span data-lang="vi">6. Triển khai Hosting &amp; Update</span><span data-lang="en" hidden>6. Hosting &amp; Updates</span></a></li>
+          <li><a href="#buoc-7"><span data-lang="vi">7. Kích hoạt Admin &amp; Sử dụng</span><span data-lang="en" hidden>7. Activate Admin &amp; Usage</span></a></li>
+          <li><a href="#checklist"><span data-lang="vi">✓ Danh sách kiểm tra</span><span data-lang="en" hidden>✓ Deployment Checklist</span></a></li>
+          <li><a href="#ho-tro"><span data-lang="vi">✉ Liên hệ hỗ trợ</span><span data-lang="en" hidden>✉ Technical Support</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="progress-box">
+        <div class="progress-label">
+          <span>
+            <span data-lang="vi">Tiến độ hoàn thành</span>
+            <span data-lang="en" hidden>Completion Progress</span>
+          </span>
+          <span id="progress-text">0/13</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <a href="/deploy-termux.html" class="sidebar-ext-link" data-lang="vi">
+          <span>Triển khai trên Android (Termux)</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/deploy-termux.html?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
+          <span>Deploy on Android (Termux)</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/" class="sidebar-ext-link" data-lang="vi">
+          <span>Mở ứng dụng EncyAuth</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
+          <span>Open EncyAuth App</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="https://github.com/encyauth/encyauth.github.io/releases" target="_blank" rel="noopener noreferrer" class="sidebar-ext-link" data-lang="vi">
+          <span>Tải mã nguồn (GitHub)</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a href="https://github.com/encyauth/encyauth.github.io/releases" target="_blank" rel="noopener noreferrer" class="sidebar-ext-link" data-lang="en" hidden>
+          <span>GitHub Releases (MIT)</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a href="/about.html" class="sidebar-ext-link" data-lang="vi">
+          <span>Giới thiệu EncyAuth</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/about.html?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
+          <span>About EncyAuth</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/changelog.html" class="sidebar-ext-link" data-lang="vi">
+          <span>Lịch sử phát triển</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/changelog.html?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
+          <span>Development History</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/policy.html" class="sidebar-ext-link" data-lang="vi">
+          <span>Chính sách &amp; Điều khoản</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/policy.html?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
+          <span>Policy &amp; Terms</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/faq.html" class="sidebar-ext-link" data-lang="vi">
+          <span>Câu hỏi thường gặp</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/faq.html?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
+          <span>Frequently Asked Questions</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/author.html" class="sidebar-ext-link" data-lang="vi">
+          <span>Tác giả Hoàng Đợi</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/author.html?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
+          <span>Author Hoàng Đợi</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Nội dung chính -->
+    <main class="content">
+      <article class="doc-article">
+
+        <!-- Lưu ý điều hướng cho người dùng triển khai trên điện thoại Android -->
+        <div class="callout info">
+          <div data-lang="vi">
+            <span class="callout-title">Bạn không có máy tính và muốn triển khai ngay trên điện thoại Android?</span>
+            Tài liệu này hướng dẫn thao tác trên máy tính. Nếu muốn tự triển khai trực tiếp trên điện thoại Android, vui lòng xem <a href="/deploy-termux.html">Hướng dẫn triển khai EncyAuth bằng Termux →</a>
+          </div>
+          <div data-lang="en" hidden>
+            <span class="callout-title">No PC available? Deploy directly from your Android phone!</span>
+            This guide covers desktop deployment. If you want to deploy directly from an Android phone, please switch to the <a href="/deploy-termux.html?lang=en">Deploy EncyAuth Using Termux Guide →</a>
+          </div>
+        </div>
+
+        <!-- Ảnh bìa hướng dẫn triển khai EncyAuth -->
+        <figure class="article-cover">
+          <img
+            id="deployment-hero-image"
+            src="/images/deployment-termux-thumbnail.webp"
+            alt="EncyAuth — Hướng dẫn triển khai trình xác thực 2FA / TOTP mã nguồn mở Zero-Knowledge lên Firebase trên máy tính"
+            width="1672"
+            height="941"
+            fetchpriority="high"
+            decoding="sync">
+          <figcaption>
+            <span data-lang="vi">Tài liệu triển khai EncyAuth (Self-Hosted) — Tự dựng hệ thống xác thực 2 bước (2FA / TOTP) Zero-Knowledge trên Firebase Hosting, Firestore và Cloud Storage.</span>
+            <span data-lang="en" hidden>EncyAuth Self-Hosted Deployment Guide — Set up your own Zero-Knowledge two-factor authentication (2FA / TOTP) system on Firebase Hosting, Firestore, and Cloud Storage.</span>
+          </figcaption>
+        </figure>
+
+        <!-- BƯỚC 1 -->
+        <section class="card" id="buoc-1" aria-labelledby="heading-1">
+          <div class="step-header">
+            <div class="step-num" aria-hidden="true">1</div>
+            <h2 id="heading-1">
+              <span data-lang="vi">Tải mã nguồn &amp; Kiểm tra cấu trúc thư mục</span>
+              <span data-lang="en" hidden>Download Source &amp; Verify Directory Structure</span>
+            </h2>
+          </div>
+
+          <h3>
+            <span data-lang="vi">1.1. Tải gói mã nguồn mở (MIT) từ GitHub Releases</span>
+            <span data-lang="en" hidden>1.1. Download Open-Source Package (MIT) from GitHub Releases</span>
+          </h3>
+          <ol>
+            <li>
+              <span data-lang="vi">Mở trang phát hành chính thức của EncyAuth tại <a href="https://github.com/encyauth/encyauth.github.io/releases" target="_blank" rel="noopener noreferrer">github.com/encyauth/encyauth.github.io/releases</a>.</span>
+              <span data-lang="en" hidden>Open the official EncyAuth releases page at <a href="https://github.com/encyauth/encyauth.github.io/releases" target="_blank" rel="noopener noreferrer">github.com/encyauth/encyauth.github.io/releases</a>.</span>
+            </li>
+            <li>
+              <span data-lang="vi">Tại bản phát hành mới nhất (nhãn <strong>Latest</strong>), mở mục <strong>Assets</strong> và tải tệp <code>Source code (zip)</code> về máy tính.</span>
+              <span data-lang="en" hidden>Under the newest release (tagged <strong>Latest</strong>), expand <strong>Assets</strong> and download <code>Source code (zip)</code> to your computer.</span>
+            </li>
+            <li>
+              <span data-lang="vi">Tạo thư mục dự án (ví dụ: <code>encyauth-project/</code>), giải nén tệp vừa tải và đưa toàn bộ tệp web vào thư mục con <code>public/</code> để chuẩn bị xuất bản lên Firebase Hosting.</span>
+              <span data-lang="en" hidden>Create a project folder (e.g., <code>encyauth-project/</code>), extract the downloaded archive, and place all web files inside a <code>public/</code> subdirectory ready for Firebase Hosting.</span>
+            </li>
+          </ol>
+
+          <h3>
+            <span data-lang="vi">1.2. Kiểm tra cấu trúc thư mục mã nguồn</span>
+            <span data-lang="en" hidden>1.2. Verify Source Directory Structure</span>
+          </h3>
+          <p data-lang="vi">Do EncyAuth áp dụng chính sách bảo mật <strong>Content-Security-Policy (CSP)</strong> chặn script từ bên ngoài, toàn bộ thư viện giao diện, biểu tượng và các tệp gói ngôn ngữ đều nằm nội bộ trong thư mục <code>public/</code>:</p>
+          <p data-lang="en" hidden>Because EncyAuth enforces a strict <strong>Content-Security-Policy (CSP)</strong> blocking external scripts, all UI stylesheets, icon libraries, and locale packs reside locally inside <code>public/</code>:</p>
+
+          <div class="code-wrap">
+            <div class="code-top">
+              <span data-lang="vi">Cấu trúc thư mục chuẩn</span>
+              <span data-lang="en" hidden>Standard Directory Layout</span>
+            </div>
+            <pre data-lang="vi">encyauth-project/
+├── firebase.json             # Cấu hình Firebase Hosting &amp; Cache PWA (tạo ở Bước 6)
+└── public/                   # Thư mục gốc xuất bản lên web
+    ├── index.html            # Mã nguồn ứng dụng chính (2FA / TOTP)
+    ├── about.html            # Trang giới thiệu tổng quan EncyAuth
+    ├── author.html           # Trang giới thiệu tác giả Hoàng Đợi
+    ├── changelog.html        # Trang lịch sử cập nhật phiên bản
+    ├── deployment-guide.html # Tài liệu triển khai (Máy tính)
+    ├── deploy-termux.html    # Tài liệu triển khai bằng Termux (Android)
+    ├── policy.html           # Chính sách bảo mật &amp; Điều khoản sử dụng
+    ├── faq.html              # Trung tâm câu hỏi thường gặp (FAQ)
+    ├── 404.html              # Trang báo lỗi không tìm thấy đường dẫn
+    ├── manifest.json         # Cấu hình cài đặt ứng dụng (PWA)
+    ├── sw.js                 # Service Worker hỗ trợ chạy ngoại tuyến
+    ├── version.json          # Thông tin phiên bản để kiểm tra cập nhật
+    ├── robots.txt            # Chỉ dẫn thu thập dữ liệu cho công cụ tìm kiếm
+    ├── sitemap.xml           # Sơ đồ trang web chuẩn SEO
+    ├── locales/              # Thư mục chứa các gói ngôn ngữ
+    │   ├── languages.json    # Danh sách khai báo các ngôn ngữ hỗ trợ
+    │   └── *.json            # Các tệp từ điển dịch thuật theo mã ngôn ngữ
+    ├── libs/
+    │   ├── style.css         # CSS dùng chung cho các trang tài liệu
+    │   ├── tailwind.min.css  # Thư viện CSS cục bộ
+    │   └── lucide.min.js     # Thư viện biểu tượng cục bộ
+    └── icons/
+        ├── icon-32.png
+        ├── icon-180.png
+        ├── icon-192.png
+        └── icon-512.png</pre>
+            <pre data-lang="en" hidden>encyauth-project/
+├── firebase.json             # Firebase Hosting &amp; PWA Cache config (created in Step 6)
+└── public/                   # Web deployment root directory
+    ├── index.html            # Main application source file (2FA / TOTP)
+    ├── about.html            # EncyAuth overview &amp; about page
+    ├── author.html           # Author Hoàng Đợi profile page
+    ├── changelog.html        # Version release changelog page
+    ├── deployment-guide.html # Deployment guide (Desktop PC)
+    ├── deploy-termux.html    # Deployment guide via Termux (Android)
+    ├── policy.html           # Privacy Policy &amp; Terms of Service
+    ├── faq.html              # Frequently Asked Questions (FAQ)
+    ├── 404.html              # Custom 404 Not Found error page
+    ├── manifest.json         # Progressive Web App (PWA) manifest
+    ├── sw.js                 # Service Worker for offline support
+    ├── version.json          # Release metadata for update checks
+    ├── robots.txt            # Search engine crawler directives
+    ├── sitemap.xml           # SEO XML sitemap
+    ├── locales/              # Locale translation packs
+    │   ├── languages.json    # Manifest of supported languages
+    │   └── *.json            # Translation dictionaries per language code
+    ├── libs/
+    │   ├── style.css         # Shared stylesheet for documentation pages
+    │   ├── tailwind.min.css  # Local Tailwind CSS bundle
+    │   └── lucide.min.js     # Local Lucide Icons bundle
+    └── icons/
+        ├── icon-32.png
+        ├── icon-180.png
+        ├── icon-192.png
+        └── icon-512.png</pre>
+          </div>
+
+          <div class="callout info">
+            <div data-lang="vi">
+              <span class="callout-title">Yêu cầu bắt buộc về HTTPS &amp; đồng hồ UTC:</span>
+              Ứng dụng sử dụng <strong>Web Crypto API</strong> (PBKDF2 800.000 vòng lặp &amp; AES-GCM 256-bit) và kiểm tra <code>window.isSecureContext</code> nên chỉ chạy được trên môi trường <strong>HTTPS</strong> hoặc <code>localhost</code>. Ngoài ra, mã TOTP phụ thuộc vào thời gian chuẩn UTC của thiết bị.
+            </div>
+            <div data-lang="en" hidden>
+              <span class="callout-title">Mandatory HTTPS &amp; UTC Clock Requirement:</span>
+              The app relies on the <strong>Web Crypto API</strong> (PBKDF2 with 800,000 iterations &amp; 256-bit AES-GCM) and verifies <code>window.isSecureContext</code>, so it only runs over <strong>HTTPS</strong> or <code>localhost</code>. Accurate device UTC time is also required for TOTP generation.
+            </div>
+          </div>
+        </section>
+
+        <!-- BƯỚC 2 -->
+        <section class="card" id="buoc-2" aria-labelledby="heading-2">
+          <div class="step-header">
+            <div class="step-num" aria-hidden="true">2</div>
+            <h2 id="heading-2">
+              <span data-lang="vi">Tạo dự án và bật dịch vụ trên Firebase Console</span>
+              <span data-lang="en" hidden>Create Project &amp; Enable Services on Firebase Console</span>
+            </h2>
+          </div>
+
+          <p data-lang="vi">Truy cập <a href="https://console.firebase.google.com/" target="_blank" rel="noopener noreferrer">Firebase Console</a> và nhấn <strong>Add project</strong> để tạo dự án mới. Gói miễn phí <em>Spark</em> đáp ứng đầy đủ Authentication, Firestore và Hosting; riêng tính năng sao lưu đám mây <em>Cloud Storage</em> (Mục 2.4) yêu cầu nâng cấp lên gói <em>Blaze</em>.</p>
+          <p data-lang="en" hidden>Visit the <a href="https://console.firebase.google.com/" target="_blank" rel="noopener noreferrer">Firebase Console</a> and click <strong>Add project</strong>. The free <em>Spark</em> plan covers Authentication, Firestore, and Hosting; enabling <em>Cloud Storage</em> (Section 2.4) requires upgrading to the <em>Blaze</em> plan.</p>
+
+          <div class="callout info">
+            <div data-lang="vi">
+              <span class="callout-title">Mẹo đặt tên miền phụ (Subdomain) đẹp &amp; dễ nhớ:</span>
+              Khi nhập <em>Project name</em>, nếu tên đã trùng trên hệ thống Firebase, Google sẽ tự gắn thêm chuỗi ký tự ngẫu nhiên vào <strong>Project ID</strong> (ví dụ: <code>encyauth-xxxx</code>), tạo thành đường dẫn <code>https://encyauth-xxxx.web.app</code> và <strong>không thể đổi lại</strong> sau khi tạo.<br>
+              Để chọn tên miền gọn đẹp, hãy nhấn <strong>biểu tượng cây bút (Edit)</strong> ngay bên dưới ô <em>Project name</em> trước khi bấm <em>Continue</em> và nhập một <strong>Project ID</strong> riêng (chỉ gồm chữ thường không dấu, số và dấu gạch ngang, ví dụ: <code>encyauth-vn</code>).
+            </div>
+            <div data-lang="en" hidden>
+              <span class="callout-title">Tip for Choosing a Clean Subdomain:</span>
+              When entering your <em>Project name</em>, if the name is already taken on Firebase, Google appends a random suffix to your <strong>Project ID</strong> (e.g., <code>encyauth-xxxx</code>), creating <code>https://encyauth-xxxx.web.app</code>—which <strong>cannot be changed</strong> after creation.<br>
+              For a clean subdomain, click the <strong>pencil icon (Edit)</strong> right below the <em>Project name</em> input before clicking <em>Continue</em>, and set a custom <strong>Project ID</strong> (lowercase letters, numbers, and hyphens only, e.g., <code>encyauth-2fa</code>).
+            </div>
+          </div>
+
+          <h3>
+            <span data-lang="vi">2.1. Lấy thông tin kết nối Web App</span>
+            <span data-lang="en" hidden>2.1. Get Web App Configuration</span>
+          </h3>
+          <ol>
+            <li>
+              <span data-lang="vi">Vào <strong>Project Settings</strong> (biểu tượng bánh răng) → mục <strong>Your apps</strong> → chọn biểu tượng Web (<code>&lt;/&gt;</code>).</span>
+              <span data-lang="en" hidden>Go to <strong>Project Settings</strong> (gear icon) → <strong>Your apps</strong> → click the Web icon (<code>&lt;/&gt;</code>).</span>
+            </li>
+            <li>
+              <span data-lang="vi">Nhập tên ứng dụng (ví dụ: <code>EncyAuth Web</code>) → nhấn <strong>Register app</strong>.</span>
+              <span data-lang="en" hidden>Enter an app nickname (e.g., <code>EncyAuth Web</code>) → click <strong>Register app</strong>.</span>
+            </li>
+            <li>
+              <span data-lang="vi">Sao chép đoạn mã <code>firebaseConfig</code> để sử dụng ở Bước 5.</span>
+              <span data-lang="en" hidden>Copy the <code>firebaseConfig</code> object for Step 5.</span>
+            </li>
+          </ol>
+
+          <h3>
+            <span data-lang="vi">2.2. Bật đăng nhập bằng Google (Authentication)</span>
+            <span data-lang="en" hidden>2.2. Enable Google Sign-In (Authentication)</span>
+          </h3>
+          <ol>
+            <li>
+              <span data-lang="vi">Mở menu <strong>Security → Authentication → Get started</strong>.</span>
+              <span data-lang="en" hidden>Navigate to <strong>Security → Authentication → Get started</strong>.</span>
+            </li>
+            <li>
+              <span data-lang="vi">Tại tab <strong>Sign-in method</strong>, chọn <strong>Google</strong> → bật công tắc <strong>Enable</strong> → chọn email hỗ trợ → nhấn <strong>Save</strong>.</span>
+              <span data-lang="en" hidden>In the <strong>Sign-in method</strong> tab, select <strong>Google</strong> → toggle <strong>Enable</strong> → choose a support email → click <strong>Save</strong>.</span>
+            </li>
+            <li>
+              <span data-lang="vi">Chuyển sang tab <strong>Settings → Authorized domains</strong>, kiểm tra đã có sẵn <code>localhost</code> và tên miền dự án của bạn (ví dụ: <code>ten-du-an.web.app</code>).</span>
+              <span data-lang="en" hidden>Switch to <strong>Settings → Authorized domains</strong> and verify that <code>localhost</code> and your hosting domain (e.g., <code>your-project-id.web.app</code>) are listed.</span>
+            </li>
+          </ol>
+
+          <h3>
+            <span data-lang="vi">2.3. Tạo cơ sở dữ liệu Cloud Firestore</span>
+            <span data-lang="en" hidden>2.3. Create Cloud Firestore Database</span>
+          </h3>
+          <ol>
+            <li>
+              <span data-lang="vi">Mở menu <strong>Databases &amp; Storage → Firestore → Create database</strong>.</span>
+              <span data-lang="en" hidden>Go to <strong>Databases &amp; Storage → Firestore → Create database</strong>.</span>
+            </li>
+            <li>
+              <span data-lang="vi">Chọn vùng máy chủ gần nhất (ví dụ: <code>asia-southeast1</code> - Singapore) và chọn chế độ <strong>Start in production mode</strong>.</span>
+              <span data-lang="en" hidden>Select the nearest server location (e.g., <code>asia-southeast1</code> - Singapore) and choose <strong>Start in production mode</strong>.</span>
+            </li>
+          </ol>
+
+          <h3>
+            <span data-lang="vi">2.4. Bật Cloud Storage để sao lưu đám mây (Yêu cầu gói Blaze)</span>
+            <span data-lang="en" hidden>2.4. Enable Cloud Storage for Cloud Backups (Blaze Plan Required)</span>
+          </h3>
+          <ol>
+            <li>
+              <span data-lang="vi"><strong>Nâng cấp lên gói Blaze:</strong> Nhấn nút <strong>Upgrade</strong> ở góc dưới bên trái Firebase Console → chọn <strong>Blaze (Pay as you go)</strong> → liên kết tài khoản thanh toán Google Cloud (thẻ Visa/Mastercard) và hoàn tất xác nhận.</span>
+              <span data-lang="en" hidden><strong>Upgrade to the Blaze Plan:</strong> Click <strong>Upgrade</strong> in the bottom-left corner of the Firebase Console → select <strong>Blaze (Pay as you go)</strong> → link a Google Cloud Billing account (credit/debit card) and confirm.</span>
+            </li>
+            <li>
+              <span data-lang="vi">Mở menu <strong>Databases &amp; Storage → Storage → Get started</strong> → chọn <strong>Start in production mode</strong> → chọn khu vực lưu trữ (<em>Location</em>) và nhấn <strong>Done</strong> để tạo bucket mặc định (<code>YOUR-PROJECT-ID.firebasestorage.app</code>).</span>
+              <span data-lang="en" hidden>Go to <strong>Databases &amp; Storage → Storage → Get started</strong> → choose <strong>Start in production mode</strong> → select your storage <em>Location</em> and click <strong>Done</strong> to create your default bucket (<code>YOUR-PROJECT-ID.firebasestorage.app</code>).</span>
+            </li>
+            <li>
+              <span data-lang="vi">Các tệp sao lưu JSON mã hóa từ tính năng sao lưu đám mây trong ứng dụng sẽ được lưu tại đường dẫn <code>auth_backups/shared/</code>.</span>
+              <span data-lang="en" hidden>Encrypted JSON snapshots created via in-app cloud backup are stored under <code>auth_backups/shared/</code> here.</span>
+            </li>
+          </ol>
+
+          <div class="callout warn">
+            <div data-lang="vi">
+              <span class="callout-title">Thông tin cần biết về gói Blaze &amp; chi phí lưu trữ:</span>
+              <ul>
+                <li><strong>Điều kiện kích hoạt:</strong> Firebase yêu cầu nâng cấp lên gói <strong>Blaze (Pay as you go)</strong> mới cho phép khởi tạo bucket Cloud Storage mới.</li>
+                <li><strong>Không có phí duy trì cố định (thực tế gần như $0/tháng):</strong> Bạn chỉ trả tiền khi dùng vượt hạn mức miễn phí. Nếu chọn vùng máy chủ Mỹ (<code>us-central1</code>, <code>us-east1</code>, <code>us-west1</code>), bạn được miễn phí <strong>5 GB</strong> lưu trữ/tháng và 1 GB/ngày tải về (gói <em>Always Free</em>). Tại châu Á (<code>asia-southeast1</code>), phí lưu trữ chỉ khoảng <strong>~$0,02 – $0,026 / GB / tháng</strong>. Mỗi tệp sao lưu EncyAuth chỉ nặng vài chục KB (giới hạn tối đa 3 MB), nên chi phí cá nhân thực tế gần như bằng <strong>$0</strong>.</li>
+                <li><strong>Đặt cảnh báo ngân sách:</strong> Vào <em>Google Cloud Console → Billing → Budgets &amp; alerts</em> và đặt ngưỡng cảnh báo thấp (ví dụ: <code>$1</code>/tháng) để nhận email thông báo ngay nếu có phát sinh bất thường.</li>
+                <li><strong>Có thể bỏ qua:</strong> Nếu chưa muốn liên kết thẻ thanh toán, bạn hãy <strong>bỏ qua Bước 2.4 và Mục 4.2</strong>. Ứng dụng vẫn chạy hoàn toàn miễn phí trên gói Spark với tính năng đồng bộ khóa 2FA mã hóa qua Firestore và xuất/nhập tệp sao lưu JSON trực tiếp trên máy tính.</li>
+              </ul>
+            </div>
+            <div data-lang="en" hidden>
+              <span class="callout-title">Key Notes on Blaze Plan &amp; Billing:</span>
+              <ul>
+                <li><strong>Activation Requirement:</strong> Firebase requires upgrading to the pay-as-you-go <strong>Blaze plan</strong> before creating a new Cloud Storage bucket.</li>
+                <li><strong>No Fixed Monthly Fee (Virtually $0/month):</strong> Blaze bills strictly for usage exceeding free quotas. US regions (<code>us-central1</code>, <code>us-east1</code>, <code>us-west1</code>) include <strong>5 GB-months</strong> of storage and 1 GB/day egress for free under Google Cloud's <em>Always Free</em> tier. In Asia (<code>asia-southeast1</code>), storage costs roughly <strong>~$0.02–$0.026 per GB/month</strong>. Since EncyAuth JSON backups are only a few dozen KB each (capped at 3 MB), personal usage stays effectively at <strong>$0/month</strong>.</li>
+                <li><strong>Set a Budget Alert:</strong> Open <em>Google Cloud Console → Billing → Budgets &amp; alerts</em> and set a low monthly alert (e.g., <code>$1</code>) to receive email notifications if unexpected usage occurs.</li>
+                <li><strong>Optional Skip (Stay Free on Spark):</strong> If you prefer not to link a payment card, simply <strong>skip Step 2.4 and Section 4.2</strong>—the app continues running completely free on the Spark plan with encrypted Firestore 2FA sync and manual local JSON backup/restore.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- BƯỚC 3: API KEYS & OAUTH 2.0 -->
+        <section class="card" id="buoc-3" aria-labelledby="heading-3">
+          <div class="step-header">
+            <div class="step-num" aria-hidden="true">3</div>
+            <h2 id="heading-3">
+              <span data-lang="vi">Giới hạn bảo mật API Keys &amp; Cấu hình OAuth 2.0</span>
+              <span data-lang="en" hidden>Restrict API Keys &amp; Configure OAuth 2.0</span>
+            </h2>
+          </div>
+
+          <p data-lang="vi">Hệ thống tự động tạo khóa API và thông tin xác thực trên Google Cloud sau Bước 2. Bạn cần giới hạn phạm vi hoạt động của các khóa này để chống lạm dụng hạn ngạch và tránh lỗi chặn đăng nhập Google.</p>
+          <p data-lang="en" hidden>Google Cloud automatically provisions an API key and OAuth credentials after Step 2. Restricting their scope prevents quota abuse and avoids Google Sign-In blocks.</p>
+
+          <p data-lang="vi">Mở <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener noreferrer">Google Cloud Console → APIs &amp; Services → Credentials</a> và chọn đúng tên dự án Firebase ở thanh trên cùng.</p>
+          <p data-lang="en" hidden>Open <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener noreferrer">Google Cloud Console → APIs &amp; Services → Credentials</a> and select your Firebase project from the top bar.</p>
+
+          <h3>
+            <span data-lang="vi">3.1. Giới hạn phạm vi cho Browser API Key</span>
+            <span data-lang="en" hidden>3.1. Restrict Browser API Key Scope</span>
+          </h3>
+          <ol>
+            <li>
+              <span data-lang="vi">Trong mục <strong>API Keys</strong>, nhấp vào khóa <strong>Browser key (auto created by Firebase)</strong> (trùng với <code>apiKey</code> trong <code>firebaseConfig</code>).</span>
+              <span data-lang="en" hidden>Under <strong>API Keys</strong>, click <strong>Browser key (auto created by Firebase)</strong> (matching <code>apiKey</code> in your <code>firebaseConfig</code>).</span>
+            </li>
+            <li>
+              <span data-lang="vi">Tại mục <strong>Application restrictions</strong>, chọn <strong>Websites</strong> → nhấn <strong>Add</strong> và thêm các đường dẫn được phép gọi API:</span>
+              <span data-lang="en" hidden>Under <strong>Application restrictions</strong>, select <strong>Websites</strong> → click <strong>Add</strong> and add your authorized referrer URLs:</span>
+              <div class="code-wrap">
+                <div class="code-top">
+                  <span data-lang="vi">Website referrers hợp lệ</span>
+                  <span data-lang="en" hidden>Authorized Website Referrers</span>
+                  <button type="button" class="copy-btn" data-copy="code-referrers">Sao chép</button>
+                </div>
+                <pre id="code-referrers">https://YOUR-PROJECT-ID.web.app/*
+https://YOUR-PROJECT-ID.firebaseapp.com/*
+http://localhost/*</pre>
+              </div>
+            </li>
+            <li>
+              <span data-lang="vi">Tại mục <strong>API restrictions</strong>, chọn <strong>Restrict key</strong> → mở <em>Select APIs</em> và tích chọn đúng <strong>4 dịch vụ</strong> sau:</span>
+              <span data-lang="en" hidden>Under <strong>API restrictions</strong>, choose <strong>Restrict key</strong> → open <em>Select APIs</em> and select only these <strong>4 APIs</strong>:</span>
+              <ul>
+                <li>
+                  <code>Identity Toolkit API</code>
+                  <span data-lang="vi"> (Xác thực đăng nhập Firebase Authentication)</span>
+                  <span data-lang="en" hidden> (Firebase Authentication sign-in verification)</span>
+                </li>
+                <li>
+                  <code>Token Service API</code>
+                  <span data-lang="vi"> (Quản lý phiên &amp; làm mới mã xác thực)</span>
+                  <span data-lang="en" hidden> (Session management &amp; token refresh)</span>
+                </li>
+                <li>
+                  <code>Cloud Firestore API</code>
+                  <span data-lang="vi"> (Cơ sở dữ liệu lưu khóa bí mật 2FA mã hóa)</span>
+                  <span data-lang="en" hidden> (Encrypted 2FA vault database)</span>
+                </li>
+                <li>
+                  <code>Cloud Storage for Firebase API</code>
+                  <span data-lang="vi"> (Kho lưu trữ tệp sao lưu JSON)</span>
+                  <span data-lang="en" hidden> (JSON backup file storage)</span>
+                </li>
+              </ul>
+            </li>
+            <li>
+              <span data-lang="vi">Nhấn <strong>Save</strong> (cấu hình mất khoảng 1–5 phút để có hiệu lực).</span>
+              <span data-lang="en" hidden>Click <strong>Save</strong> (changes take roughly 1–5 minutes to propagate).</span>
+            </li>
+          </ol>
+
+          <h3>
+            <span data-lang="vi">3.2. Cấu hình OAuth 2.0 Client IDs</span>
+            <span data-lang="en" hidden>3.2. Configure OAuth 2.0 Client IDs</span>
+          </h3>
+          <ol>
+            <li>
+              <span data-lang="vi">Quay lại trang <strong>Credentials</strong>, kéo xuống mục <strong>OAuth 2.0 Client IDs</strong> và mở <strong>Web client (auto created by Google Service)</strong>.</span>
+              <span data-lang="en" hidden>Return to <strong>Credentials</strong>, scroll to <strong>OAuth 2.0 Client IDs</strong>, and open <strong>Web client (auto created by Google Service)</strong>.</span>
+            </li>
+            <li>
+              <span data-lang="vi">Thêm đầy đủ các tên miền sau vào <strong>Authorized JavaScript origins</strong>:</span>
+              <span data-lang="en" hidden>Add all domains below under <strong>Authorized JavaScript origins</strong>:</span>
+              <div class="code-wrap">
+                <div class="code-top">
+                  <span>Authorized JavaScript origins</span>
+                  <button type="button" class="copy-btn" data-copy="code-js-origins">Sao chép</button>
+                </div>
+                <pre id="code-js-origins">https://YOUR-PROJECT-ID.web.app
+https://YOUR-PROJECT-ID.firebaseapp.com
+http://localhost</pre>
+              </div>
+            </li>
+            <li>
+              <span data-lang="vi">Thêm đầy đủ các đường dẫn xác thực sau vào <strong>Authorized redirect URIs</strong>:</span>
+              <span data-lang="en" hidden>Add the auth callback URLs below under <strong>Authorized redirect URIs</strong>:</span>
+              <div class="code-wrap">
+                <div class="code-top">
+                  <span>Authorized redirect URIs</span>
+                  <button type="button" class="copy-btn" data-copy="code-redirect-uris">Sao chép</button>
+                </div>
+                <pre id="code-redirect-uris">https://YOUR-PROJECT-ID.firebaseapp.com/__/auth/handler
+https://YOUR-PROJECT-ID.web.app/__/auth/handler</pre>
+              </div>
+            </li>
+            <li>
+              <span data-lang="vi">Nhấn <strong>Save</strong> để lưu thay đổi.</span>
+              <span data-lang="en" hidden>Click <strong>Save</strong>.</span>
+            </li>
+          </ol>
+
+          <h3>
+            <span data-lang="vi">3.3. Xuất bản màn hình đồng ý OAuth (OAuth Consent Screen)</span>
+            <span data-lang="en" hidden>3.3. Publish the OAuth Consent Screen</span>
+          </h3>
+          <p data-lang="vi">Vào menu <strong>APIs &amp; Services → OAuth consent screen</strong> (hoặc mục <strong>Google Auth Platform → Audience</strong>):</p>
+          <p data-lang="en" hidden>Go to <strong>APIs &amp; Services → OAuth consent screen</strong> (or <strong>Google Auth Platform → Audience</strong>):</p>
+          <ul>
+            <li>
+              <span data-lang="vi">Kiểm tra đã điền đủ tên ứng dụng (<code>EncyAuth</code>), email hỗ trợ và đường dẫn chính sách bảo mật (<code>https://YOUR-PROJECT-ID.web.app/policy.html</code>).</span>
+              <span data-lang="en" hidden>Verify that the app name (<code>EncyAuth</code>), support email, and privacy policy URL (<code>https://YOUR-PROJECT-ID.web.app/policy.html</code>) are configured.</span>
+            </li>
+            <li>
+              <span data-lang="vi">Tại mục trạng thái xuất bản (<em>Publishing status</em>), nhấn <strong>Publish App</strong> để chuyển sang <strong>In production</strong>. Nếu để ở chế độ <em>Testing</em>, các tài khoản Google chưa được thêm thủ công vào <em>Test users</em> sẽ bị chặn đăng nhập (lỗi <code>403: access_denied</code>).</span>
+              <span data-lang="en" hidden>Under <em>Publishing status</em>, click <strong>Publish App</strong> to switch to <strong>In production</strong>. Leaving it in <em>Testing</em> mode blocks sign-ins (<code>403: access_denied</code>) for any account not manually listed under <em>Test users</em>.</span>
+            </li>
+          </ul>
+
+          <div class="callout warn">
+            <div data-lang="vi">
+              <span class="callout-title">Khắc phục nhanh lỗi đăng nhập Google:</span>
+              Nếu gặp lỗi <code>redirect_uri_mismatch</code> hoặc <code>auth/unauthorized-domain</code>, hãy đối chiếu lại tên miền trong <strong>Authorized redirect URIs</strong> (Mục 3.2) với giá trị <code>authDomain</code> trong <code>firebaseConfig</code>.
+            </div>
+            <div data-lang="en" hidden>
+              <span class="callout-title">Quick Troubleshooting for Google Sign-In Errors:</span>
+              If you encounter <code>redirect_uri_mismatch</code> or <code>auth/unauthorized-domain</code>, verify that the domains in <strong>Authorized redirect URIs</strong> (Section 3.2) match the <code>authDomain</code> in your <code>firebaseConfig</code>.
+            </div>
+          </div>
+        </section>
+
+        <!-- BƯỚC 4 -->
+        <section class="card" id="buoc-4" aria-labelledby="heading-4">
+          <div class="step-header">
+            <div class="step-num" aria-hidden="true">4</div>
+            <h2 id="heading-4">
+              <span data-lang="vi">Thiết lập Security Rules (Bắt buộc)</span>
+              <span data-lang="en" hidden>Set Up Security Rules (Required)</span>
+            </h2>
+          </div>
+
+          <p data-lang="vi">Để phân quyền <code>ADMIN</code> / <code>MEMBER</code>, kiểm tra cấu trúc dữ liệu mã hóa và chống dò mật khẩu brute-force từ phía máy chủ, hãy dán hai bộ quy tắc dưới đây vào Firebase Console.</p>
+          <p data-lang="en" hidden>To enforce <code>ADMIN</code> / <code>MEMBER</code> roles, validate encrypted payload schemas, and block server-side brute-force attempts, publish both rule sets below in the Firebase Console.</p>
+
+          <h3>4.1. Firestore Security Rules</h3>
+          <p data-lang="vi">Vào menu <strong>Databases &amp; Storage → Firestore → tab Rules</strong>, dán đè toàn bộ đoạn mã sau và nhấn <strong>Publish</strong>:</p>
+          <p data-lang="en" hidden>Go to <strong>Databases &amp; Storage → Firestore → Rules tab</strong>, replace the existing rules with the code below, and click <strong>Publish</strong>:</p>
+          <div class="code-wrap">
+            <div class="code-top">
+              <span>firestore.rules</span>
+              <button type="button" class="copy-btn" data-copy="code-firestore">Sao chép</button>
+            </div>
+            <pre id="code-firestore" data-lang="vi" class="scrollable-code">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ----------------------------------------------------------------------
+    // CÁC HÀM KIỂM TRA (FUNCTIONS)
+    // ----------------------------------------------------------------------
+
+    function isAuthorizedUser() {
+      let email = request.auth.token.email;
+      let userDocPath = /databases/$(database)/documents/users_list/$(email);
+      return request.auth != null
+             &amp;&amp; email != null
+             &amp;&amp; exists(userDocPath)
+             &amp;&amp; (get(userDocPath).data.status == "true" || get(userDocPath).data.status == true);
+    }
+
+    function isAdmin() {
+      let email = request.auth.token.email;
+      let userDocPath = /databases/$(database)/documents/users_list/$(email);
+      return isAuthorizedUser()
+             &amp;&amp; get(userDocPath).data.role == "ADMIN";
+    }
+
+    function isNotLockedEncyAuth() {
+      let secPath = /databases/$(database)/documents/auth_security/$(request.auth.uid);
+      return !exists(secPath) || get(secPath).data.get('lockUntil', 0) &lt; request.time.toMillis();
+    }
+
+    function isValidSecurityState() {
+      return request.resource.data.failCount is int
+             &amp;&amp; request.resource.data.failCount &gt;= 0
+             &amp;&amp; request.resource.data.lockUntil is int
+             &amp;&amp; (
+               request.resource.data.failCount &lt; 5
+               || request.resource.data.lockUntil &gt; request.time.toMillis()
+             );
+    }
+
+    function isValidVerifyPayload() {
+      return request.resource.data.value is string
+             &amp;&amp; request.resource.data.value.size() &gt; 0
+             &amp;&amp; request.resource.data.value.size() &lt;= 1500
+             &amp;&amp; request.resource.data.encrypted_dek is string
+             &amp;&amp; request.resource.data.encrypted_dek.size() &gt; 0
+             &amp;&amp; request.resource.data.encrypted_dek.size() &lt;= 1500;
+    }
+
+    // ----------------------------------------------------------------------
+    // PHÂN QUYỀN TRUY CẬP &amp; XÁC THỰC DỮ LIỆU (ACCESS &amp; VALIDATION RULES)
+    // ----------------------------------------------------------------------
+
+    match /users_list/{email} {
+      allow read: if request.auth != null &amp;&amp; (request.auth.token.email == email || isAdmin());
+
+      allow create: if request.auth != null
+                    &amp;&amp; request.auth.token.email == email
+                    &amp;&amp; request.resource.data.status == false
+                    &amp;&amp; request.resource.data.role == 'MEMBER';
+
+      allow update, delete: if isAdmin();
+    }
+
+    // --- CHỐNG BRUTE-FORCE &amp; CHỐNG GIẢ MẠO TRẠNG THÁI KHÓA ---
+    match /auth_security/{userId} {
+      allow read: if isAuthorizedUser() &amp;&amp; request.auth.uid == userId;
+      allow write: if isAuthorizedUser() &amp;&amp; request.auth.uid == userId
+                   &amp;&amp; isValidSecurityState()
+                   &amp;&amp; (
+                     !exists(/databases/$(database)/documents/auth_security/$(userId))
+                     || (request.resource.data.failCount &gt; resource.data.failCount)
+                     || (
+                       request.resource.data.failCount == 0
+                       &amp;&amp; resource.data.get('lockUntil', 0) &lt; request.time.toMillis()
+                     )
+                   );
+    }
+
+    // --- KIỂM TRA ĐỘ DÀI &amp; CẤU TRÚC DỮ LIỆU 2FA / TOTP ---
+    match /authenticator/{docId} {
+      allow read: if isAuthorizedUser() &amp;&amp; isNotLockedEncyAuth();
+
+      allow create, update: if isAuthorizedUser() &amp;&amp; isNotLockedEncyAuth()
+                            &amp;&amp; request.resource.data.display is string &amp;&amp; request.resource.data.display.size() &gt; 0 &amp;&amp; request.resource.data.display.size() &lt;= 1500
+                            &amp;&amp; request.resource.data.secret is string &amp;&amp; request.resource.data.secret.size() &gt; 0 &amp;&amp; request.resource.data.secret.size() &lt;= 1500;
+
+      allow delete: if isAuthorizedUser() &amp;&amp; isNotLockedEncyAuth() &amp;&amp; isAdmin();
+    }
+
+    match /auth_system/{docId} {
+      allow read: if isAuthorizedUser() &amp;&amp; isNotLockedEncyAuth();
+      allow create, update: if isAuthorizedUser() &amp;&amp; isNotLockedEncyAuth() &amp;&amp; isAdmin() &amp;&amp; isValidVerifyPayload();
+      allow delete: if isAuthorizedUser() &amp;&amp; isNotLockedEncyAuth() &amp;&amp; isAdmin();
+    }
+  }
+}</pre>
+            <pre id="code-firestore-en" data-lang="en" hidden class="scrollable-code">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ----------------------------------------------------------------------
+    // HELPER FUNCTIONS
+    // ----------------------------------------------------------------------
+
+    function isAuthorizedUser() {
+      let email = request.auth.token.email;
+      let userDocPath = /databases/$(database)/documents/users_list/$(email);
+      return request.auth != null
+             &amp;&amp; email != null
+             &amp;&amp; exists(userDocPath)
+             &amp;&amp; (get(userDocPath).data.status == "true" || get(userDocPath).data.status == true);
+    }
+
+    function isAdmin() {
+      let email = request.auth.token.email;
+      let userDocPath = /databases/$(database)/documents/users_list/$(email);
+      return isAuthorizedUser()
+             &amp;&amp; get(userDocPath).data.role == "ADMIN";
+    }
+
+    function isNotLockedEncyAuth() {
+      let secPath = /databases/$(database)/documents/auth_security/$(request.auth.uid);
+      return !exists(secPath) || get(secPath).data.get('lockUntil', 0) &lt; request.time.toMillis();
+    }
+
+    function isValidSecurityState() {
+      return request.resource.data.failCount is int
+             &amp;&amp; request.resource.data.failCount &gt;= 0
+             &amp;&amp; request.resource.data.lockUntil is int
+             &amp;&amp; (
+               request.resource.data.failCount &lt; 5
+               || request.resource.data.lockUntil &gt; request.time.toMillis()
+             );
+    }
+
+    function isValidVerifyPayload() {
+      return request.resource.data.value is string
+             &amp;&amp; request.resource.data.value.size() &gt; 0
+             &amp;&amp; request.resource.data.value.size() &lt;= 1500
+             &amp;&amp; request.resource.data.encrypted_dek is string
+             &amp;&amp; request.resource.data.encrypted_dek.size() &gt; 0
+             &amp;&amp; request.resource.data.encrypted_dek.size() &lt;= 1500;
+    }
+
+    // ----------------------------------------------------------------------
+    // ACCESS &amp; VALIDATION RULES
+    // ----------------------------------------------------------------------
+
+    match /users_list/{email} {
+      allow read: if request.auth != null &amp;&amp; (request.auth.token.email == email || isAdmin());
+
+      allow create: if request.auth != null
+                    &amp;&amp; request.auth.token.email == email
+                    &amp;&amp; request.resource.data.status == false
+                    &amp;&amp; request.resource.data.role == 'MEMBER';
+
+      allow update, delete: if isAdmin();
+    }
+
+    // --- BRUTE-FORCE &amp; LOCKOUT STATE INTEGRITY ---
+    match /auth_security/{userId} {
+      allow read: if isAuthorizedUser() &amp;&amp; request.auth.uid == userId;
+      allow write: if isAuthorizedUser() &amp;&amp; request.auth.uid == userId
+                   &amp;&amp; isValidSecurityState()
+                   &amp;&amp; (
+                     !exists(/databases/$(database)/documents/auth_security/$(userId))
+                     || (request.resource.data.failCount &gt; resource.data.failCount)
+                     || (
+                       request.resource.data.failCount == 0
+                       &amp;&amp; resource.data.get('lockUntil', 0) &lt; request.time.toMillis()
+                     )
+                   );
+    }
+
+    // --- 2FA / TOTP DATA SCHEMA &amp; LENGTH VALIDATION ---
+    match /authenticator/{docId} {
+      allow read: if isAuthorizedUser() &amp;&amp; isNotLockedEncyAuth();
+
+      allow create, update: if isAuthorizedUser() &amp;&amp; isNotLockedEncyAuth()
+                            &amp;&amp; request.resource.data.display is string &amp;&amp; request.resource.data.display.size() &gt; 0 &amp;&amp; request.resource.data.display.size() &lt;= 1500
+                            &amp;&amp; request.resource.data.secret is string &amp;&amp; request.resource.data.secret.size() &gt; 0 &amp;&amp; request.resource.data.secret.size() &lt;= 1500;
+
+      allow delete: if isAuthorizedUser() &amp;&amp; isNotLockedEncyAuth() &amp;&amp; isAdmin();
+    }
+
+    match /auth_system/{docId} {
+      allow read: if isAuthorizedUser() &amp;&amp; isNotLockedEncyAuth();
+      allow create, update: if isAuthorizedUser() &amp;&amp; isNotLockedEncyAuth() &amp;&amp; isAdmin() &amp;&amp; isValidVerifyPayload();
+      allow delete: if isAuthorizedUser() &amp;&amp; isNotLockedEncyAuth() &amp;&amp; isAdmin();
+    }
+  }
+}</pre>
+          </div>
+
+          <h3>4.2. Storage Security Rules</h3>
+          <p data-lang="vi">Vào menu <strong>Storage → tab Rules</strong>, dán đè đoạn mã sau và nhấn <strong>Publish</strong> (bỏ qua nếu không bật Cloud Storage ở Bước 2.4):</p>
+          <p data-lang="en" hidden>Go to <strong>Storage → Rules tab</strong>, replace the existing rules with the code below, and click <strong>Publish</strong> (skip if you did not enable Cloud Storage in Step 2.4):</p>
+          <div class="code-wrap">
+            <div class="code-top">
+              <span>storage.rules</span>
+              <button type="button" class="copy-btn" data-copy="code-storage">Sao chép</button>
+            </div>
+            <pre id="code-storage" data-lang="vi">rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isAuthorizedUser() {
+      let email = request.auth != null ? request.auth.token.email : null;
+      let userPath = /databases/(default)/documents/users_list/$(email);
+      return request.auth != null
+             &amp;&amp; email != null
+             &amp;&amp; firestore.exists(userPath)
+             &amp;&amp; (firestore.get(userPath).data.status == "true" || firestore.get(userPath).data.status == true);
+    }
+
+    function isAdmin() {
+      let email = request.auth != null ? request.auth.token.email : null;
+      let userPath = /databases/(default)/documents/users_list/$(email);
+      return isAuthorizedUser()
+             &amp;&amp; firestore.exists(userPath)
+             &amp;&amp; firestore.get(userPath).data.role == "ADMIN";
+    }
+
+    function isValidBackupFile(fileName) {
+      return resource == null
+             &amp;&amp; request.resource.size &lt;= 3 * 1024 * 1024
+             &amp;&amp; fileName.matches('^EncyAuth_.*\\.json$')
+             &amp;&amp; request.resource.contentType == 'application/json';
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    match /auth_backups/shared/{fileName} {
+      allow read, delete: if isAdmin();
+      allow create: if isAdmin() &amp;&amp; isValidBackupFile(fileName);
+    }
+  }
+}</pre>
+            <pre id="code-storage-en" data-lang="en" hidden>rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isAuthorizedUser() {
+      let email = request.auth != null ? request.auth.token.email : null;
+      let userPath = /databases/(default)/documents/users_list/$(email);
+      return request.auth != null
+             &amp;&amp; email != null
+             &amp;&amp; firestore.exists(userPath)
+             &amp;&amp; (firestore.get(userPath).data.status == "true" || firestore.get(userPath).data.status == true);
+    }
+
+    function isAdmin() {
+      let email = request.auth != null ? request.auth.token.email : null;
+      let userPath = /databases/(default)/documents/users_list/$(email);
+      return isAuthorizedUser()
+             &amp;&amp; firestore.exists(userPath)
+             &amp;&amp; firestore.get(userPath).data.role == "ADMIN";
+    }
+
+    function isValidBackupFile(fileName) {
+      return resource == null
+             &amp;&amp; request.resource.size &lt;= 3 * 1024 * 1024
+             &amp;&amp; fileName.matches('^EncyAuth_.*\\.json$')
+             &amp;&amp; request.resource.contentType == 'application/json';
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    match /auth_backups/shared/{fileName} {
+      allow read, delete: if isAdmin();
+      allow create: if isAdmin() &amp;&amp; isValidBackupFile(fileName);
+    }
+  }
+}</pre>
+          </div>
+        </section>
+
+        <!-- BƯỚC 5 -->
+        <section class="card" id="buoc-5" aria-labelledby="heading-5">
+          <div class="step-header">
+            <div class="step-num" aria-hidden="true">5</div>
+            <h2 id="heading-5">
+              <span data-lang="vi">Cập nhật cấu hình mã nguồn</span>
+              <span data-lang="en" hidden>Update Source Configuration</span>
+            </h2>
+          </div>
+
+          <p data-lang="vi">Mở thư mục <code>encyauth-project/public/</code> bằng trình soạn thảo mã nguồn (VS Code, Notepad++, Sublime Text...) và cập nhật các thông số dự án của bạn:</p>
+          <p data-lang="en" hidden>Open <code>encyauth-project/public/</code> in your code editor (VS Code, Notepad++, Sublime Text, etc.) and update your Firebase project details:</p>
+
+          <h3>
+            <span data-lang="vi">5.1. Thay thế đối tượng <code>firebaseConfig</code> trong <code>public/index.html</code></span>
+            <span data-lang="en" hidden>5.1. Replace <code>firebaseConfig</code> in <code>public/index.html</code></span>
+          </h3>
+          <p data-lang="vi">Mở <code>public/index.html</code>, tìm biến <code>const firebaseConfig = { ... }</code> trong thẻ <code>&lt;script type="module"&gt;</code> và thay bằng cấu hình bạn đã sao chép ở Bước 2.1:</p>
+          <p data-lang="en" hidden>Open <code>public/index.html</code>, locate <code>const firebaseConfig = { ... }</code> inside the <code>&lt;script type="module"&gt;</code> block, and replace it with the config copied in Step 2.1:</p>
+          <div class="code-wrap">
+            <div class="code-top">
+              <span>public/index.html (firebaseConfig)</span>
+              <button type="button" class="copy-btn" data-copy="code-config">Sao chép</button>
+            </div>
+            <pre id="code-config">const firebaseConfig = {
+  apiKey: "YOUR_FIREBASE_API_KEY",
+  authDomain: "YOUR-PROJECT-ID.firebaseapp.com",
+  projectId: "YOUR-PROJECT-ID",
+  storageBucket: "YOUR-PROJECT-ID.firebasestorage.app",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};</pre>
+          </div>
+
+          <h3>
+            <span data-lang="vi">5.2. Cập nhật tên miền trong thẻ <code>Content-Security-Policy</code></span>
+            <span data-lang="en" hidden>5.2. Update Domain in the <code>Content-Security-Policy</code> Tag</span>
+          </h3>
+          <p data-lang="vi">Vẫn trong <code>public/index.html</code>, tìm từ khóa <code>frame-src</code> trong thẻ <code>&lt;meta http-equiv="Content-Security-Policy" ...&gt;</code> ở đầu trang và đổi <code>https://encyauth.firebaseapp.com</code> thành <code>https://YOUR-PROJECT-ID.firebaseapp.com</code> (trùng với <code>authDomain</code>):</p>
+          <p data-lang="en" hidden>Still inside <code>public/index.html</code>, search for <code>frame-src</code> inside the <code>&lt;meta http-equiv="Content-Security-Policy" ...&gt;</code> tag near the top and change <code>https://encyauth.firebaseapp.com</code> to <code>https://YOUR-PROJECT-ID.firebaseapp.com</code> (matching your <code>authDomain</code>):</p>
+          <div class="code-wrap">
+            <div class="code-top"><span>public/index.html (CSP meta tag)</span></div>
+            <pre>frame-src 'self' https://YOUR-PROJECT-ID.firebaseapp.com https://accounts.google.com;</pre>
+          </div>
+          <div class="callout warn">
+            <div data-lang="vi">
+              <span class="callout-title">Lưu ý quan trọng:</span>
+              Nếu quên sửa <code>frame-src</code> trong CSP, cửa sổ bật lên khi bấm <strong>Đăng nhập bằng Google</strong> sẽ bị trình duyệt chặn.
+            </div>
+            <div data-lang="en" hidden>
+              <span class="callout-title">Important Note:</span>
+              If you forget to update <code>frame-src</code> in the CSP tag, the browser will block the popup window when clicking <strong>Sign in with Google</strong>.
+            </div>
+          </div>
+
+          <h3>
+            <span data-lang="vi">5.3. Cập nhật địa chỉ trang web trong <code>public/version.json</code></span>
+            <span data-lang="en" hidden>5.3. Update Website URL in <code>public/version.json</code></span>
+          </h3>
+          <p data-lang="vi">Mở <code>public/version.json</code>, kiểm tra giá trị <code>latest.version</code> khớp với phiên bản trong <code>index.html</code> và sửa trường <code>"website"</code> thành tên miền dự án của bạn (<code>https://YOUR-PROJECT-ID.web.app/</code>):</p>
+          <p data-lang="en" hidden>Open <code>public/version.json</code>, verify that <code>latest.version</code> matches the version in <code>index.html</code>, and update <code>"website"</code> to your project URL (<code>https://YOUR-PROJECT-ID.web.app/</code>):</p>
+          <div class="code-wrap">
+            <div class="code-top">
+              <span>public/version.json</span>
+              <button type="button" class="copy-btn" data-copy="code-version-snippet">Sao chép</button>
+            </div>
+            <pre id="code-version-snippet" data-lang="vi">{
+  "app": "EncyAuth | Trình xác thực 2 bước (2FA / TOTP)",
+  "id": "encyauth-pwa",
+  "website": "https://YOUR-PROJECT-ID.web.app/",
+  "author": "Hoàng Đợi",
+  "latest": {
+    "version": "vX.Y.Z",
+    "release_date": "YYYY-MM-DD",
+    "summary": "Giữ nguyên thông tin bản phát hành hiện tại từ gói mã nguồn."
+  }
+  // ... giữ nguyên mảng changelog bên dưới
+}</pre>
+            <pre id="code-version-snippet-en" data-lang="en" hidden>{
+  "app": "EncyAuth | 2FA / TOTP Authenticator",
+  "id": "encyauth-pwa",
+  "website": "https://YOUR-PROJECT-ID.web.app/",
+  "author": "Hoàng Đợi",
+  "latest": {
+    "version": "vX.Y.Z",
+    "release_date": "YYYY-MM-DD",
+    "summary": "Keep the current release metadata from your downloaded source package."
+  }
+  // ... keep changelog array below
+}</pre>
+          </div>
+        </section>
+
+        <!-- BƯỚC 6: TRIỂN KHAI LÊN FIREBASE HOSTING & CẬP NHẬT PHIÊN BẢN -->
+        <section class="card" id="buoc-6" aria-labelledby="heading-6">
+          <div class="step-header">
+            <div class="step-num" aria-hidden="true">6</div>
+            <h2 id="heading-6">
+              <span data-lang="vi">Triển khai lên Firebase Hosting &amp; Cập nhật phiên bản</span>
+              <span data-lang="en" hidden>Deploy to Firebase Hosting &amp; Version Updates</span>
+            </h2>
+          </div>
+
+          <p data-lang="vi">Firebase Hosting cung cấp máy chủ CDN tốc độ cao kèm chứng chỉ bảo mật <strong>SSL/HTTPS miễn phí</strong> — điều kiện bắt buộc để trình duyệt kích hoạt Web Crypto API.</p>
+          <p data-lang="en" hidden>Firebase Hosting provides a global CDN with free, automatic <strong>SSL/HTTPS certificates</strong>—required for browsers to unlock the Web Crypto API.</p>
+
+          <h3>
+            <span data-lang="vi">6.1. Cài đặt Node.js, Firebase CLI &amp; Đăng nhập</span>
+            <span data-lang="en" hidden>6.1. Install Node.js, Firebase CLI &amp; Sign In</span>
+          </h3>
+          <ol>
+            <li>
+              <span data-lang="vi">Tải và cài đặt <strong>Node.js (bản LTS)</strong> từ trang chủ <a href="https://nodejs.org/" target="_blank" rel="noopener noreferrer">nodejs.org</a>.</span>
+              <span data-lang="en" hidden>Download and install <strong>Node.js (LTS version)</strong> from <a href="https://nodejs.org/" target="_blank" rel="noopener noreferrer">nodejs.org</a>.</span>
+            </li>
+            <li>
+              <span data-lang="vi">Mở cửa sổ dòng lệnh (<strong>Terminal</strong> trên macOS/Linux hoặc <strong>PowerShell / Command Prompt</strong> trên Windows) tại thư mục gốc dự án <code>encyauth-project/</code>.</span>
+              <span data-lang="en" hidden>Open your terminal (<strong>Terminal</strong> on macOS/Linux or <strong>PowerShell / Command Prompt</strong> on Windows) inside your project root folder <code>encyauth-project/</code>.</span>
+            </li>
+            <li>
+              <span data-lang="vi">Cài đặt công cụ <code>firebase-tools</code> và đăng nhập tài khoản Google quản lý Firebase:</span>
+              <span data-lang="en" hidden>Install <code>firebase-tools</code> globally and sign in with your Firebase Google account:</span>
+              <div class="code-wrap">
+                <div class="code-top">
+                  <span>Terminal / PowerShell</span>
+                  <button type="button" class="copy-btn" data-copy="code-cli-install">Sao chép</button>
+                </div>
+                <pre id="code-cli-install" data-lang="vi"># Kiểm tra phiên bản Node.js và npm
+node -v
+npm -v
+
+# Cài đặt Firebase CLI toàn cục
+npm install -g firebase-tools
+
+# Đăng nhập tài khoản Google (mở trình duyệt để xác nhận)
+firebase login</pre>
+                <pre id="code-cli-install-en" data-lang="en" hidden># Verify Node.js and npm
+node -v
+npm -v
+
+# Install Firebase CLI globally
+npm install -g firebase-tools
+
+# Sign in to Google (opens browser for confirmation)
+firebase login</pre>
+              </div>
+            </li>
+          </ol>
+
+          <div class="callout info">
+            <div data-lang="vi">
+              <span class="callout-title">Mẹo xử lý lỗi trên Windows PowerShell:</span>
+              Nếu PowerShell báo lỗi <code>running scripts is disabled on this system</code> khi chạy lệnh <code>firebase</code>, hãy chạy lệnh sau một lần duy nhất để cấp quyền thực thi script cho tài khoản hiện tại:<br>
+              <code>Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned</code>
+            </div>
+            <div data-lang="en" hidden>
+              <span class="callout-title">Windows PowerShell Execution Policy Tip:</span>
+              If PowerShell throws <code>running scripts is disabled on this system</code> when running <code>firebase</code>, run this command once to allow local scripts for your user account:<br>
+              <code>Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned</code>
+            </div>
+          </div>
+
+          <h3>
+            <span data-lang="vi">6.2. Khởi tạo cấu hình Hosting (<code>firebase init hosting</code>)</span>
+            <span data-lang="en" hidden>6.2. Initialize Hosting Configuration (<code>firebase init hosting</code>)</span>
+          </h3>
+          <p data-lang="vi">Chạy lệnh <code>firebase init hosting</code> ngay tại thư mục cha chứa thư mục <code>public/</code> và trả lời chính xác từng câu hỏi trên màn hình:</p>
+          <p data-lang="en" hidden>Run <code>firebase init hosting</code> in the parent folder containing <code>public/</code> and answer each prompt exactly as follows:</p>
+
+          <div class="code-wrap">
+            <div class="code-top">
+              <span>Terminal / PowerShell</span>
+              <button type="button" class="copy-btn" data-copy="code-cli-init">Sao chép</button>
+            </div>
+            <pre id="code-cli-init">firebase init hosting</pre>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">
+                    <span data-lang="vi">Câu hỏi của Firebase CLI</span>
+                    <span data-lang="en" hidden>Firebase CLI Prompt</span>
+                  </th>
+                  <th scope="col">
+                    <span data-lang="vi">Lựa chọn chính xác</span>
+                    <span data-lang="en" hidden>Recommended Answer</span>
+                  </th>
+                  <th scope="col">
+                    <span data-lang="vi">Giải thích</span>
+                    <span data-lang="en" hidden>Explanation</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Câu hỏi của Firebase CLI" data-label-vi="Câu hỏi của Firebase CLI" data-label-en="Firebase CLI Prompt"><code>Are you ready to proceed?</code></td>
+                  <td data-label="Lựa chọn chính xác" data-label-vi="Lựa chọn chính xác" data-label-en="Recommended Answer">
+                    <span data-lang="vi">Nhấn <strong>Y</strong> (Enter)</span>
+                    <span data-lang="en" hidden>Press <strong>Y</strong> (Enter)</span>
+                  </td>
+                  <td data-label="Giải thích" data-label-vi="Giải thích" data-label-en="Explanation">
+                    <span data-lang="vi">Xác nhận bắt đầu thiết lập</span>
+                    <span data-lang="en" hidden>Confirm setup initialization</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Câu hỏi của Firebase CLI" data-label-vi="Câu hỏi của Firebase CLI" data-label-en="Firebase CLI Prompt"><code>Please select an option:</code></td>
+                  <td data-label="Lựa chọn chính xác" data-label-vi="Lựa chọn chính xác" data-label-en="Recommended Answer"><strong>Use an existing project</strong></td>
+                  <td data-label="Giải thích" data-label-vi="Giải thích" data-label-en="Explanation">
+                    <span data-lang="vi">Chọn dự án Firebase đã tạo ở Bước 2</span>
+                    <span data-lang="en" hidden>Select the Firebase project created in Step 2</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Câu hỏi của Firebase CLI" data-label-vi="Câu hỏi của Firebase CLI" data-label-en="Firebase CLI Prompt"><code>What do you want to use as your public directory?</code></td>
+                  <td data-label="Lựa chọn chính xác" data-label-vi="Lựa chọn chính xác" data-label-en="Recommended Answer">
+                    <span data-lang="vi">Gõ <code>public</code> (Enter)</span>
+                    <span data-lang="en" hidden>Type <code>public</code> (Enter)</span>
+                  </td>
+                  <td data-label="Giải thích" data-label-vi="Giải thích" data-label-en="Explanation">
+                    <span data-lang="vi">Trỏ đúng vào thư mục chứa <code>index.html</code></span>
+                    <span data-lang="en" hidden>Point to the directory containing <code>index.html</code></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Câu hỏi của Firebase CLI" data-label-vi="Câu hỏi của Firebase CLI" data-label-en="Firebase CLI Prompt"><code>Configure as a single-page app (rewrite all urls to /index.html)?</code></td>
+                  <td data-label="Lựa chọn chính xác" data-label-vi="Lựa chọn chính xác" data-label-en="Recommended Answer">
+                    <span data-lang="vi">Nhấn <strong>N</strong> (No)</span>
+                    <span data-lang="en" hidden>Press <strong>N</strong> (No)</span>
+                  </td>
+                  <td data-label="Giải thích" data-label-vi="Giải thích" data-label-en="Explanation">
+                    <span data-lang="vi">Giữ nguyên định tuyến cho các trang tài liệu (<code>about.html</code>, <code>author.html</code>, <code>changelog.html</code>, <code>policy.html</code>, <code>faq.html</code>...) và <code>404.html</code></span>
+                    <span data-lang="en" hidden>Preserves direct routing for documentation pages (<code>about.html</code>, <code>author.html</code>, <code>changelog.html</code>, <code>policy.html</code>, <code>faq.html</code>, etc.) and <code>404.html</code></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Câu hỏi của Firebase CLI" data-label-vi="Câu hỏi của Firebase CLI" data-label-en="Firebase CLI Prompt"><code>Set up automatic builds and deploys with GitHub?</code></td>
+                  <td data-label="Lựa chọn chính xác" data-label-vi="Lựa chọn chính xác" data-label-en="Recommended Answer">
+                    <span data-lang="vi">Nhấn <strong>N</strong> (No)</span>
+                    <span data-lang="en" hidden>Press <strong>N</strong> (No)</span>
+                  </td>
+                  <td data-label="Giải thích" data-label-vi="Giải thích" data-label-en="Explanation">
+                    <span data-lang="vi">Triển khai thủ công trực tiếp từ máy tính</span>
+                    <span data-lang="en" hidden>Deploy manually from your local machine</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Câu hỏi của Firebase CLI" data-label-vi="Câu hỏi của Firebase CLI" data-label-en="Firebase CLI Prompt"><code>File public/index.html already exists. Overwrite?</code></td>
+                  <td data-label="Lựa chọn chính xác" data-label-vi="Lựa chọn chính xác" data-label-en="Recommended Answer">
+                    <span data-lang="vi">Nhấn <strong>N</strong> (<strong>BẮT BUỘC NO</strong>)</span>
+                    <span data-lang="en" hidden>Press <strong>N</strong> (<strong>MUST BE NO</strong>)</span>
+                  </td>
+                  <td data-label="Giải thích" data-label-vi="Giải thích" data-label-en="Explanation">
+                    <span data-lang="vi"><strong>Cảnh báo:</strong> Chọn Y sẽ ghi đè và làm mất mã nguồn EncyAuth!</span>
+                    <span data-lang="en" hidden><strong>Warning:</strong> Selecting Y overwrites and erases your EncyAuth <code>index.html</code>!</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>
+            <span data-lang="vi">6.3. Cấu hình tệp <code>firebase.json</code></span>
+            <span data-lang="en" hidden>6.3. Configure <code>firebase.json</code></span>
+          </h3>
+          <p data-lang="vi">Mở tệp <code>firebase.json</code> ở thư mục gốc dự án và thay toàn bộ nội dung bằng cấu hình chuẩn dưới đây (bật URL sạch <code>cleanUrls</code>, thêm header bảo mật và đảm bảo trình duyệt luôn tải mới các tệp PWA quan trọng):</p>
+          <p data-lang="en" hidden>Open <code>firebase.json</code> in your project root and replace its contents with the configuration below (enables <code>cleanUrls</code>, sets security headers, and enforces cache revalidation for core PWA files):</p>
+
+          <div class="code-wrap">
+            <div class="code-top">
+              <span>firebase.json</span>
+              <button type="button" class="copy-btn" data-copy="code-firebase-json">Sao chép</button>
+            </div>
+            <pre id="code-firebase-json" class="scrollable-code">{
+  "hosting": {
+    "public": "public",
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          },
+          {
+            "key": "X-Frame-Options",
+            "value": "DENY"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "strict-origin-when-cross-origin"
+          },
+          {
+            "key": "Permissions-Policy",
+            "value": "camera=(), microphone=(), geolocation=()"
+          }
+        ]
+      },
+      {
+        "source": "/{,index.html,404.html}",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "/{about,author,changelog,deployment-guide,deploy-termux,policy,faq}{,.html}",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "/locales/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "/libs/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "/images/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "/robots.txt",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "text/plain; charset=utf-8"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "/sitemap.xml",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/xml; charset=utf-8"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "/version.json",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json; charset=utf-8"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "/sw.js",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "text/javascript; charset=utf-8"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "/manifest.json",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/manifest+json; charset=utf-8"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ]
+      }
+    ]
+  }
+}</pre>
+          </div>
+
+          <h3>
+            <span data-lang="vi">6.4. Xuất bản ứng dụng lên Internet</span>
+            <span data-lang="en" hidden>6.4. Deploy the Application to the Web</span>
+          </h3>
+          <p data-lang="vi">Chạy lệnh xuất bản trong terminal:</p>
+          <p data-lang="en" hidden>Run the deployment command in your terminal:</p>
+          <div class="code-wrap">
+            <div class="code-top">
+              <span>Terminal / PowerShell</span>
+              <button type="button" class="copy-btn" data-copy="code-cli-deploy">Sao chép</button>
+            </div>
+            <pre id="code-cli-deploy" data-lang="vi">firebase deploy --only hosting</pre>
+            <pre id="code-cli-deploy-en" data-lang="en" hidden>firebase deploy --only hosting</pre>
+          </div>
+          <p data-lang="vi">Khi hoàn tất, terminal hiển thị thông báo <code>✔ Deploy complete!</code> kèm đường dẫn truy cập chính thức: <strong><code>https://YOUR-PROJECT-ID.web.app</code></strong> (cùng các trang <strong><code>about.html</code></strong>, <strong><code>author.html</code></strong>, <strong><code>changelog.html</code></strong>, <strong><code>deployment-guide.html</code></strong>, <strong><code>deploy-termux.html</code></strong>, <strong><code>policy.html</code></strong> và <strong><code>faq.html</code></strong>).</p>
+          <p data-lang="en" hidden>Once complete, the terminal displays <code>✔ Deploy complete!</code> along with your live URL: <strong><code>https://YOUR-PROJECT-ID.web.app</code></strong> (plus <strong><code>about.html</code></strong>, <strong><code>author.html</code></strong>, <strong><code>changelog.html</code></strong>, <strong><code>deployment-guide.html</code></strong>, <strong><code>deploy-termux.html</code></strong>, <strong><code>policy.html</code></strong>, and <strong><code>faq.html</code></strong>).</p>
+
+          <h3>
+            <span data-lang="vi">6.5. Quy trình đồng bộ phiên bản khi cập nhật mã nguồn (Bắt buộc)</span>
+            <span data-lang="en" hidden>6.5. Mandatory Version Sync Workflow for Code Updates</span>
+          </h3>
+          <p data-lang="vi">Vì EncyAuth sử dụng Service Worker để lưu bộ nhớ đệm ngoại tuyến (PWA), mỗi khi chỉnh sửa mã nguồn và muốn các thiết bị nhận bản cập nhật mới, bạn phải <strong>tăng đồng bộ số phiên bản ở cả 3 tệp</strong> dưới đây trước khi chạy lại lệnh <code>firebase deploy --only hosting</code>:</p>
+          <p data-lang="en" hidden>Because EncyAuth uses a Service Worker for offline PWA caching, whenever you edit the source code and want devices to receive the update, you must <strong>increment the version number across all 3 files</strong> below before re-running <code>firebase deploy --only hosting</code>:</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">
+                    <span data-lang="vi">Tệp cần sửa</span>
+                    <span data-lang="en" hidden>File to Edit</span>
+                  </th>
+                  <th scope="col">
+                    <span data-lang="vi">Vị trí cần thay đổi</span>
+                    <span data-lang="en" hidden>Target Location</span>
+                  </th>
+                  <th scope="col">
+                    <span data-lang="vi">Ví dụ nâng cấp lên bản mới</span>
+                    <span data-lang="en" hidden>Example Version Bump</span>
+                  </th>
+                  <th scope="col">
+                    <span data-lang="vi">Vai trò trong luồng cập nhật</span>
+                    <span data-lang="en" hidden>Role in Update Pipeline</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Tệp cần sửa" data-label-vi="Tệp cần sửa" data-label-en="File to Edit"><code>public/index.html</code></td>
+                  <td data-label="Vị trí cần thay đổi" data-label-vi="Vị trí cần thay đổi" data-label-en="Target Location"><code>APP_CONFIG.meta.version</code> (hoặc hằng số phiên bản ứng dụng)</td>
+                  <td data-label="Ví dụ nâng cấp lên bản mới" data-label-vi="Ví dụ nâng cấp lên bản mới" data-label-en="Example Version Bump"><code>vX.Y.Z</code></td>
+                  <td data-label="Vai trò trong luồng cập nhật" data-label-vi="Vai trò trong luồng cập nhật" data-label-en="Role in Update Pipeline">
+                    <span data-lang="vi">Định danh phiên bản đang chạy trên trình duyệt để so sánh khi kiểm tra cập nhật.</span>
+                    <span data-lang="en" hidden>Identifies the running client version to compare against remote releases.</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Tệp cần sửa" data-label-vi="Tệp cần sửa" data-label-en="File to Edit"><code>public/sw.js</code></td>
+                  <td data-label="Vị trí cần thay đổi" data-label-vi="Vị trí cần thay đổi" data-label-en="Target Location">
+                    <span data-lang="vi">Tên bộ nhớ đệm tĩnh (<code>CACHE_STATIC</code> / <code>encyauth-*</code>)</span>
+                    <span data-lang="en" hidden>Static cache key (<code>CACHE_STATIC</code> / <code>encyauth-*</code>)</span>
+                  </td>
+                  <td data-label="Ví dụ nâng cấp lên bản mới" data-label-vi="Ví dụ nâng cấp lên bản mới" data-label-en="Example Version Bump"><code>encyauth-X.Y.Z</code></td>
+                  <td data-label="Vai trò trong luồng cập nhật" data-label-vi="Vai trò trong luồng cập nhật" data-label-en="Role in Update Pipeline">
+                    <span data-lang="vi">Buộc Service Worker xóa cache cũ và tải tệp <code>index.html</code> mới từ máy chủ.</span>
+                    <span data-lang="en" hidden>Forces the Service Worker to purge stale caches and fetch the updated <code>index.html</code>.</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Tệp cần sửa" data-label-vi="Tệp cần sửa" data-label-en="File to Edit"><code>public/version.json</code></td>
+                  <td data-label="Vị trí cần thay đổi" data-label-vi="Vị trí cần thay đổi" data-label-en="Target Location">
+                    <span data-lang="vi"><code>latest.version</code> &amp; đầu mảng <code>changelog</code></span>
+                    <span data-lang="en" hidden><code>latest.version</code> &amp; top of <code>changelog</code></span>
+                  </td>
+                  <td data-label="Ví dụ nâng cấp lên bản mới" data-label-vi="Ví dụ nâng cấp lên bản mới" data-label-en="Example Version Bump"><code>"version": "vX.Y.Z"</code></td>
+                  <td data-label="Vai trò trong luồng cập nhật" data-label-vi="Vai trò trong luồng cập nhật" data-label-en="Role in Update Pipeline">
+                    <span data-lang="vi">Thông báo cho ứng dụng biết máy chủ có bản mới hơn để hiện nút làm mới.</span>
+                    <span data-lang="en" hidden>Notifies the app that a newer server version is available and prompts a refresh.</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="code-wrap">
+            <div class="code-top">
+              <span data-lang="vi">Mẫu đối chiếu đồng bộ 3 tệp khi phát hành bản cập nhật mới</span>
+              <span data-lang="en" hidden>3-File Version Sync Template for Releasing Updates</span>
+              <button type="button" class="copy-btn" data-copy="code-version-sync">Sao chép</button>
+            </div>
+            <pre id="code-version-sync" data-lang="vi">// 1. Trong public/index.html (cập nhật chuỗi phiên bản hiện tại)
+version: 'vX.Y.Z'
+
+// 2. Trong public/sw.js (cập nhật chuỗi phiên bản cache ở đầu tệp)
+const APP_VERSION = 'X.Y.Z';
+const CACHE_NAME = `encyauth-${APP_VERSION}`;
+
+// 3. Trong public/version.json (cập nhật latest &amp; thêm mục mới lên đầu changelog)
+{
+  "latest": {
+    "version": "vX.Y.Z",
+    "release_date": "YYYY-MM-DD",
+    "summary": "Tóm tắt ngắn gọn nội dung cập nhật."
+  },
+  "changelog": [
+    {
+      "version": "vX.Y.Z",
+      "release_date": "YYYY-MM-DD",
+      "changes": [
+        "Chi tiết tính năng mới hoặc lỗi đã khắc phục."
+      ]
+    }
+    // ... giữ các phiên bản cũ hơn ở phía dưới
+  ]
+}</pre>
+            <pre id="code-version-sync-en" data-lang="en" hidden>// 1. In public/index.html (update current app version string)
+version: 'vX.Y.Z'
+
+// 2. In public/sw.js (update cache version string at the top of the file)
+const APP_VERSION = 'X.Y.Z';
+const CACHE_NAME = `encyauth-${APP_VERSION}`;
+
+// 3. In public/version.json (update latest &amp; prepend entry to changelog)
+{
+  "latest": {
+    "version": "vX.Y.Z",
+    "release_date": "YYYY-MM-DD",
+    "summary": "Brief summary of the update."
+  },
+  "changelog": [
+    {
+      "version": "vX.Y.Z",
+      "release_date": "YYYY-MM-DD",
+      "changes": [
+        "Details of new features or bug fixes."
+      ]
+    }
+    // ... keep older versions below
+  ]
+}</pre>
+          </div>
+
+          <div class="callout warn">
+            <div data-lang="vi">
+              <span class="callout-title">Cảnh báo kẹt phiên bản cũ (Cache Stale):</span>
+              Nếu quên đổi tên cache trong <code>sw.js</code>, ứng dụng vẫn báo có bản cập nhật mới nhưng khi người dùng bấm làm mới, Service Worker sẽ tiếp tục trả về tệp <code>index.html</code> cũ từ bộ nhớ đệm.
+            </div>
+            <div data-lang="en" hidden>
+              <span class="callout-title">Stale Cache Warning:</span>
+              If you forget to bump the cache key in <code>sw.js</code>, the app will detect a new release, but clicking refresh will continue serving the cached old <code>index.html</code>.
+            </div>
+          </div>
+        </section>
+
+        <!-- BƯỚC 7 -->
+        <section class="card" id="buoc-7" aria-labelledby="heading-7">
+          <div class="step-header">
+            <div class="step-num" aria-hidden="true">7</div>
+            <h2 id="heading-7">
+              <span data-lang="vi">Kích hoạt tài khoản Quản trị viên &amp; Khởi tạo kho 2FA</span>
+              <span data-lang="en" hidden>Activate Admin Account &amp; Initialize 2FA Vault</span>
+            </h2>
+          </div>
+
+          <ol>
+            <li>
+              <span data-lang="vi">Mở đường dẫn <code>https://YOUR-PROJECT-ID.web.app</code> trên trình duyệt và nhấn <strong>Đăng nhập bằng Google</strong>.</span>
+              <span data-lang="en" hidden>Open <code>https://YOUR-PROJECT-ID.web.app</code> in your browser and click <strong>Sign in with Google</strong>.</span>
+            </li>
+            <li>
+              <span data-lang="vi">Hệ thống tự động tạo hồ sơ ở trạng thái <em>chờ phê duyệt</em> và hiển thị thông báo trên màn hình.</span>
+              <span data-lang="en" hidden>The app automatically creates a profile in <em>pending approval</em> state and displays a confirmation notice.</span>
+            </li>
+            <li>
+              <span data-lang="vi">Mở <strong>Firebase Console → Databases &amp; Storage → Firestore → collection <code>users_list</code></strong>, chọn document có tên là địa chỉ Email của bạn và sửa 2 trường sau (<strong>bắt buộc viết HOA chính xác</strong> <code>ADMIN</code>):</span>
+              <span data-lang="en" hidden>Open <strong>Firebase Console → Databases &amp; Storage → Firestore → <code>users_list</code> collection</strong>, select the document matching your email address, and update these 2 fields (<strong>must be exact uppercase</strong> <code>ADMIN</code>):</span>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">
+                        <span data-lang="vi">Tên trường (Field)</span>
+                        <span data-lang="en" hidden>Field Name</span>
+                      </th>
+                      <th scope="col">
+                        <span data-lang="vi">Kiểu dữ liệu (Type)</span>
+                        <span data-lang="en" hidden>Data Type</span>
+                      </th>
+                      <th scope="col">
+                        <span data-lang="vi">Giá trị cần đặt</span>
+                        <span data-lang="en" hidden>Target Value</span>
+                      </th>
+                      <th scope="col">
+                        <span data-lang="vi">Ý nghĩa</span>
+                        <span data-lang="en" hidden>Description</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-label="Tên trường (Field)" data-label-vi="Tên trường (Field)" data-label-en="Field Name"><code>role</code></td>
+                      <td data-label="Kiểu dữ liệu (Type)" data-label-vi="Kiểu dữ liệu (Type)" data-label-en="Data Type"><code>string</code></td>
+                      <td data-label="Giá trị cần đặt" data-label-vi="Giá trị cần đặt" data-label-en="Target Value"><code>ADMIN</code></td>
+                      <td data-label="Ý nghĩa" data-label-vi="Ý nghĩa" data-label-en="Description">
+                        <span data-lang="vi">Toàn quyền thêm, sửa, xóa tài khoản 2FA, sao lưu &amp; đổi khóa chính</span>
+                        <span data-lang="en" hidden>Full permissions to add, edit, delete 2FA entries, backup &amp; rotate Master Password</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td data-label="Tên trường (Field)" data-label-vi="Tên trường (Field)" data-label-en="Field Name"><code>status</code></td>
+                      <td data-label="Kiểu dữ liệu (Type)" data-label-vi="Kiểu dữ liệu (Type)" data-label-en="Data Type"><code>boolean</code></td>
+                      <td data-label="Giá trị cần đặt" data-label-vi="Giá trị cần đặt" data-label-en="Target Value"><code>true</code></td>
+                      <td data-label="Ý nghĩa" data-label-vi="Ý nghĩa" data-label-en="Description">
+                        <span data-lang="vi">Kích hoạt quyền truy cập ứng dụng</span>
+                        <span data-lang="en" hidden>Activates account access to the vault</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </li>
+            <li>
+              <span data-lang="vi">Tải lại trang web và đăng nhập lại bằng Google để vào giao diện chính.</span>
+              <span data-lang="en" hidden>Reload the web app and sign in again with Google to enter the main vault interface.</span>
+            </li>
+            <li>
+              <span data-lang="vi">Thêm tài khoản 2FA đầu tiên (nhập tên dịch vụ và khóa bí mật Base32 hoặc URI <code>otpauth://</code>), đồng thời thiết lập <strong>Mật khẩu chính (Master Password)</strong> cho toàn bộ kho dữ liệu (tối thiểu 12 ký tự gồm chữ hoa, chữ thường, số và ký tự đặc biệt).</span>
+              <span data-lang="en" hidden>Add your first 2FA entry (enter service label and Base32 secret key or <code>otpauth://</code> URI) and set your <strong>Master Password</strong> (at least 12 characters including uppercase, lowercase, numbers, and symbols).</span>
+            </li>
+            <li>
+              <span data-lang="vi"><strong>Cài đặt ứng dụng (PWA) vào thiết bị:</strong> Nhấn biểu tượng <em>Cài đặt (Install)</em> trên thanh địa chỉ trình duyệt máy tính (Chrome/Edge), hoặc chọn <em>Chia sẻ / Menu (⋮) → Thêm vào màn hình chính (Add to Home Screen)</em> trên điện thoại để sử dụng EncyAuth như ứng dụng độc lập và hỗ trợ sinh mã 2FA ngoại tuyến.</span>
+              <span data-lang="en" hidden><strong>Install the App (PWA) on Your Device:</strong> Click the <em>Install</em> icon in your desktop browser's address bar (Chrome/Edge), or tap <em>Share / Menu (⋮) → Add to Home Screen</em> on mobile to launch EncyAuth as a standalone offline-capable 2FA app.</span>
+            </li>
+          </ol>
+
+          <div class="callout danger">
+            <div data-lang="vi">
+              <span class="callout-title">Nguyên tắc Zero-Knowledge — Luôn lưu giữ dự phòng Mật khẩu chính &amp; khóa bí mật 2FA:</span>
+              Mật khẩu chính không bao giờ được gửi lên máy chủ. Toàn bộ khóa bí mật 2FA được mã hóa ngay trên trình duyệt bằng khóa DEK trước khi đồng bộ lên Firestore. Nếu quên Mật khẩu chính mà không có bản sao lưu hay khóa bí mật gốc, không ai (kể cả quản trị viên Firebase) có thể khôi phục dữ liệu của bạn.
+            </div>
+            <div data-lang="en" hidden>
+              <span class="callout-title">Zero-Knowledge Principle — Never Forget Your Master Password or 2FA Secrets:</span>
+              Your Master Password is never transmitted to the server. All 2FA secret keys are encrypted locally in your browser using a Data Encryption Key (DEK) before syncing to Firestore. If you lose your Master Password without a backup or original secret key, nobody—not even the Firebase administrator—can recover your data.
+            </div>
+          </div>
+
+          <h3>
+            <span data-lang="vi">Cấp quyền cho thành viên khác (Tùy chọn)</span>
+            <span data-lang="en" hidden>Granting Access to Other Users (Optional)</span>
+          </h3>
+          <p data-lang="vi">Khi thành viên khác mở ứng dụng và đăng nhập bằng Google lần đầu, hệ thống tự động tạo bản ghi ở trạng thái <em>chờ phê duyệt</em>. Để cấp quyền cho họ, bạn thực hiện như sau:</p>
+          <p data-lang="en" hidden>When other users open the app and sign in with Google for the first time, the system creates a profile in <em>pending approval</em> state. Follow these steps to approve them:</p>
+
+          <ol>
+            <li>
+              <span data-lang="vi">Mở <a href="https://console.firebase.google.com/" target="_blank" rel="noopener noreferrer">Firebase Console</a> → chọn dự án EncyAuth của bạn.</span>
+              <span data-lang="en" hidden>Open the <a href="https://console.firebase.google.com/" target="_blank" rel="noopener noreferrer">Firebase Console</a> and select your EncyAuth project.</span>
+            </li>
+            <li>
+              <span data-lang="vi">Vào menu <strong>Databases &amp; Storage → Firestore</strong> (tab <strong>Data</strong>) → chọn collection <strong><code>users_list</code></strong>.</span>
+              <span data-lang="en" hidden>Navigate to <strong>Databases &amp; Storage → Firestore</strong> (<strong>Data</strong> tab) → select the <strong><code>users_list</code></strong> collection.</span>
+            </li>
+            <li>
+              <span data-lang="vi">Chọn đúng document mang <strong>địa chỉ Email</strong> của người cần duyệt (ví dụ: <code>thanhvien@gmail.com</code>).</span>
+              <span data-lang="en" hidden>Select the document matching the user's <strong>Email address</strong> (e.g., <code>member@gmail.com</code>).</span>
+            </li>
+            <li>
+              <span data-lang="vi">Nhấn <strong>biểu tượng cây bút (Edit field)</strong> tại dòng <code>status</code>, đổi giá trị từ <code>false</code> thành <strong><code>true</code></strong> (kiểu <code>boolean</code>) rồi nhấn <strong>Update</strong>.</span>
+              <span data-lang="en" hidden>Click the <strong>pencil icon (Edit field)</strong> on the <code>status</code> row, change its value from <code>false</code> to <strong><code>true</code></strong> (<code>boolean</code> type), and click <strong>Update</strong>.</span>
+            </li>
+            <li>
+              <span data-lang="vi">Nếu cần đổi vai trò, sửa trường <code>role</code> (kiểu <code>string</code>) theo bảng phân quyền bên dưới (<strong>viết HOA chính xác</strong>) và chia sẻ <strong>Mật khẩu chính</strong> cho họ qua kênh bảo mật để giải mã kho:</span>
+              <span data-lang="en" hidden>If you wish to change their role, edit the <code>role</code> field (<code>string</code> type) using the exact uppercase values below, then share the <strong>Master Password</strong> via a secure channel so they can unlock the vault:</span>
+            </li>
+          </ol>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">
+                    <span data-lang="vi">Giá trị trường <code>role</code></span>
+                    <span data-lang="en" hidden><code>role</code> Field Value</span>
+                  </th>
+                  <th scope="col">
+                    <span data-lang="vi">Trường <code>status</code></span>
+                    <span data-lang="en" hidden><code>status</code> Field</span>
+                  </th>
+                  <th scope="col">
+                    <span data-lang="vi">Phạm vi quyền hạn trong ứng dụng</span>
+                    <span data-lang="en" hidden>In-App Permission Scope</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Giá trị trường role" data-label-vi="Giá trị trường role" data-label-en="role Field Value"><code>MEMBER</code> (Mặc định)</td>
+                  <td data-label="Trường status" data-label-vi="Trường status" data-label-en="status Field"><code>true</code></td>
+                  <td data-label="Phạm vi quyền hạn trong ứng dụng" data-label-vi="Phạm vi quyền hạn trong ứng dụng" data-label-en="In-App Permission Scope">
+                    <span data-lang="vi">Được phép xem mã 2FA, tìm kiếm, thêm mới và chỉnh sửa tài khoản; <strong>không thể</strong> xóa dữ liệu hoặc đổi Mật khẩu chính.</span>
+                    <span data-lang="en" hidden>Allowed to view 2FA codes, search, add, and edit entries; <strong>cannot</strong> delete records or change the Master Password.</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Giá trị trường role" data-label-vi="Giá trị trường role" data-label-en="role Field Value"><code>ADMIN</code></td>
+                  <td data-label="Trường status" data-label-vi="Trường status" data-label-en="status Field"><code>true</code></td>
+                  <td data-label="Phạm vi quyền hạn trong ứng dụng" data-label-vi="Phạm vi quyền hạn trong ứng dụng" data-label-en="In-App Permission Scope">
+                    <span data-lang="vi">Toàn quyền quản trị cao nhất (thêm, sửa, xóa tài khoản 2FA, quản lý sao lưu Cloud và đổi Mật khẩu chính) như chủ sở hữu.</span>
+                    <span data-lang="en" hidden>Grants full administrative privileges (add, edit, delete 2FA entries, manage Cloud backups, and rotate Master Password) identical to the owner.</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- DANH SÁCH KIỂM TRA -->
+        <section class="card" id="checklist" aria-labelledby="heading-checklist">
+          <div class="step-header">
+            <div class="step-num" aria-hidden="true">✓</div>
+            <h2 id="heading-checklist">
+              <span data-lang="vi">Danh sách kiểm tra hoàn tất triển khai</span>
+              <span data-lang="en" hidden>Deployment Completion Checklist</span>
+            </h2>
+          </div>
+
+          <p data-lang="vi">Đánh dấu từng mục bên dưới trong quá trình thực hiện để đảm bảo không bỏ sót bước cấu hình nào:</p>
+          <p data-lang="en" hidden>Check off each item below as you progress to ensure no configuration step is missed:</p>
+
+          <div id="checklist-container">
+            <label class="check-item">
+              <input type="checkbox" class="step-check" data-key="s1">
+              <span data-lang="vi">Đã tải mã nguồn mở (MIT) từ <a href="https://github.com/encyauth/encyauth.github.io/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a> và giải nén đầy đủ vào thư mục <code>encyauth-project/public/</code>.</span>
+              <span data-lang="en" hidden>Downloaded the open-source package (MIT) from <a href="https://github.com/encyauth/encyauth.github.io/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a> and extracted all files into <code>encyauth-project/public/</code>.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="step-check" data-key="s2">
+              <span data-lang="vi">Đã bật phương thức đăng nhập <strong>Google</strong> trong Firebase Authentication.</span>
+              <span data-lang="en" hidden>Enabled the <strong>Google</strong> sign-in provider in Firebase Authentication.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="step-check" data-key="s3">
+              <span data-lang="vi">Đã giới hạn tên miền (HTTP referrers) và 4 API cần thiết cho <strong>Browser API Key</strong> trên Google Cloud Console.</span>
+              <span data-lang="en" hidden>Restricted HTTP referrers and the 4 required APIs on the <strong>Browser API Key</strong> in Google Cloud Console.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="step-check" data-key="s4">
+              <span data-lang="vi">Đã cấu hình <strong>OAuth 2.0 Client IDs</strong> (JavaScript origins, Redirect URIs) và xuất bản <strong>OAuth Consent Screen</strong>.</span>
+              <span data-lang="en" hidden>Configured <strong>OAuth 2.0 Client IDs</strong> (JavaScript origins, Redirect URIs) and published the <strong>OAuth Consent Screen</strong>.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="step-check" data-key="s5">
+              <span data-lang="vi">Đã tạo cơ sở dữ liệu <strong>Cloud Firestore</strong> và xuất bản <code>firestore.rules</code>.</span>
+              <span data-lang="en" hidden>Created the <strong>Cloud Firestore</strong> database and published <code>firestore.rules</code>.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="step-check" data-key="s6">
+              <span data-lang="vi">Đã nâng cấp gói <strong>Blaze</strong> để bật <strong>Cloud Storage</strong>, xuất bản <code>storage.rules</code> và đặt cảnh báo ngân sách (hoặc bỏ qua nếu chỉ sao lưu cục bộ).</span>
+              <span data-lang="en" hidden>Upgraded to the <strong>Blaze</strong> plan to enable <strong>Cloud Storage</strong>, published <code>storage.rules</code>, and set a budget alert (or skipped if using local backups only).</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="step-check" data-key="s7">
+              <span data-lang="vi">Đã cập nhật <code>firebaseConfig</code>, sửa <code>frame-src</code> trong CSP của <code>public/index.html</code> và kiểm tra <code>public/version.json</code>.</span>
+              <span data-lang="en" hidden>Updated <code>firebaseConfig</code>, set <code>frame-src</code> in <code>public/index.html</code> CSP, and verified <code>public/version.json</code>.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="step-check" data-key="s8">
+              <span data-lang="vi">Đã cấu hình <code>firebase.json</code>, chạy <code>firebase deploy --only hosting</code> thành công và truy cập qua <strong>HTTPS</strong>.</span>
+              <span data-lang="en" hidden>Configured <code>firebase.json</code>, deployed with <code>firebase deploy --only hosting</code>, and verified <strong>HTTPS</strong> access.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="step-check" data-key="s9">
+              <span data-lang="vi">Đã nắm rõ quy trình tăng đồng bộ phiên bản ở cả 3 tệp <code>index.html</code>, <code>sw.js</code> và <code>version.json</code> trước mỗi lần cập nhật mã nguồn.</span>
+              <span data-lang="en" hidden>Understood the 3-file version sync workflow across <code>index.html</code>, <code>sw.js</code>, and <code>version.json</code> before deploying updates.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="step-check" data-key="s10">
+              <span data-lang="vi">Đã cấp quyền <code>role: "ADMIN"</code> và <code>status: true</code> cho tài khoản Google chính trong <code>users_list</code>.</span>
+              <span data-lang="en" hidden>Granted <code>role: "ADMIN"</code> and <code>status: true</code> to your primary Google account inside <code>users_list</code>.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="step-check" data-key="s11">
+              <span data-lang="vi">Đã tải lại trang và <strong>đăng nhập thành công</strong> vào giao diện chính bằng tài khoản Google đã kích hoạt.</span>
+              <span data-lang="en" hidden>Reloaded the page and <strong>signed in successfully</strong> to the main interface using your activated Google account.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="step-check" data-key="s12">
+              <span data-lang="vi">Đã khởi tạo Mật khẩu chính và lưu giữ bản dự phòng ở nơi an toàn.</span>
+              <span data-lang="en" hidden>Initialized your Master Password and stored a backup copy safely.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="step-check" data-key="s13">
+              <span data-lang="vi">Đã <strong>cài đặt ứng dụng (PWA) vào thiết bị</strong> (chọn <em>Cài đặt ứng dụng</em> trên trình duyệt máy tính hoặc <em>Thêm vào màn hình chính</em> trên điện thoại) để dùng nhanh và hỗ trợ ngoại tuyến.</span>
+              <span data-lang="en" hidden><strong>Installed the PWA on your device</strong> (via <em>Install App</em> on desktop browsers or <em>Add to Home Screen</em> on mobile) for instant launch and offline support.</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- LIÊN HỆ HỖ TRỢ -->
+        <section class="card" id="ho-tro" aria-labelledby="heading-support">
+          <div class="step-header">
+            <div class="step-num" aria-hidden="true">✉</div>
+            <h2 id="heading-support">
+              <span data-lang="vi">Liên hệ hỗ trợ kỹ thuật</span>
+              <span data-lang="en" hidden>Technical Support Contact</span>
+            </h2>
+          </div>
+
+          <p data-lang="vi">Nếu gặp vướng mắc khi cấu hình Firebase, thiết lập Security Rules hoặc triển khai mã nguồn lên Hosting, bạn có thể tham khảo mã nguồn tại <a href="https://github.com/encyauth/encyauth.github.io/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>, xem <a href="/deploy-termux.html">hướng dẫn triển khai trên Android (Termux)</a> hoặc liên hệ trực tiếp qua <a href="/author.html#muc-4">kênh hỗ trợ của tác giả Hoàng Đợi</a>.</p>
+          <p data-lang="en" hidden>If you encounter any issues configuring Firebase, setting up Security Rules, or deploying to Hosting, please refer to <a href="https://github.com/encyauth/encyauth.github.io/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>, view the <a href="/deploy-termux.html?lang=en">Android Termux deployment guide</a>, or reach out via <a href="/author.html?lang=en#muc-4">Hoàng Đợi's support channel</a>.</p>
+        </section>
+
+      </article>
+    </main>
+  </div>
+
+  <button type="button" class="back-top" id="back-top" aria-label="Cuộn lên đầu trang" title="Lên đầu trang">↑</button>
+
+  <footer class="site-footer">
+    <div class="footer-inner" data-lang="vi">
+      <div class="footer-brand">
+        <strong>EncyAuth</strong> — Trình xác thực 2 bước (2FA / TOTP) • Phát triển bởi <strong><a href="/author.html">Hoàng Đợi</a></strong>
+      </div>
+      <nav class="footer-nav" aria-label="Liên kết chân trang">
+        <a href="/">Ứng dụng</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/deploy-termux.html">Triển khai (Termux)</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/about.html">Giới thiệu</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/changelog.html">Lịch sử</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/policy.html">Bảo mật</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/faq.html">Hỏi đáp</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/author.html">Tác giả</a>
+      </nav>
+    </div>
+
+    <div class="footer-inner" data-lang="en" hidden>
+      <div class="footer-brand">
+        <strong>EncyAuth</strong> — 2FA / TOTP Authenticator • Developed by <strong><a href="/author.html?lang=en">Hoàng Đợi</a></strong>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="/?lang=en">App</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/deploy-termux.html?lang=en">Deploy (Termux)</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/about.html?lang=en">About</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/changelog.html?lang=en">Changelog</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/policy.html?lang=en">Privacy</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/faq.html?lang=en">FAQ</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/author.html?lang=en">Author</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // 0. Quản lý chuyển đổi ngôn ngữ & đồng bộ thẻ SEO động (VI / EN)
+    const LANG_STORAGE_KEY = 'encyauth_docs_lang';
+    const I18N = {
+      vi: {
+        title: 'Hướng dẫn triển khai EncyAuth (Self-Hosted) | Tài liệu kỹ thuật',
+        heading: 'Hướng dẫn triển khai mã nguồn EncyAuth',
+        description: 'Hướng dẫn từng bước tự triển khai trình xác thực 2 bước 2FA / TOTP mã nguồn mở Zero-Knowledge EncyAuth lên Firebase Hosting, Security Rules, OAuth 2.0 và cập nhật PWA trên máy tính.',
+        ogDescription: 'Hướng dẫn từng bước tự triển khai trình xác thực 2 bước 2FA / TOTP mã nguồn mở Zero-Knowledge EncyAuth (MIT) lên Firebase Hosting, Security Rules và OAuth 2.0 trên máy tính.',
+        imageAlt: 'EncyAuth — Hướng dẫn triển khai trình xác thực 2FA / TOTP mã nguồn mở Zero-Knowledge lên Firebase trên máy tính',
+        schemaHeadline: 'Hướng dẫn triển khai mã nguồn EncyAuth (Self-Hosted)',
+        schemaArticleDesc: 'Tài liệu hướng dẫn từng bước cách tự triển khai trình xác thực 2 bước 2FA / TOTP mã nguồn mở Zero-Knowledge EncyAuth (giấy phép MIT) lên hạ tầng Firebase riêng từ máy tính.',
+        breadcrumbGuide: 'Hướng dẫn triển khai EncyAuth',
+        copy: 'Sao chép',
+        copied: 'Đã sao chép ✓',
+        backTop: 'Cuộn lên đầu trang',
+        navQuick: 'Điều hướng nhanh',
+        navToc: 'Mục lục triển khai',
+        navLang: 'Chuyển đổi ngôn ngữ',
+        canonical: 'https://encyauth.github.io/deployment-guide.html',
+        homeUrl: 'https://encyauth.github.io/',
+        ogLocale: 'vi_VN',
+        ogLocaleAlt: 'en_US',
+        schemaLang: 'vi-VN'
+      },
+      en: {
+        title: 'EncyAuth Self-Hosted Deployment Guide | Technical Documentation',
+        heading: 'EncyAuth Self-Hosted Deployment Guide',
+        description: 'Step-by-step guide to self-hosting the open-source Zero-Knowledge 2FA / TOTP authenticator EncyAuth on Firebase Hosting, Security Rules, OAuth 2.0, and PWA updates from a desktop computer.',
+        ogDescription: 'Step-by-step guide to self-hosting the open-source Zero-Knowledge 2FA / TOTP authenticator EncyAuth (MIT License) on Firebase Hosting with Security Rules and OAuth 2.0.',
+        imageAlt: 'EncyAuth — Open-Source Zero-Knowledge 2FA / TOTP Self-Hosted Deployment Guide on Firebase',
+        schemaHeadline: 'EncyAuth Open-Source Self-Hosted Deployment Guide',
+        schemaArticleDesc: 'Step-by-step guide to self-hosting the open-source Zero-Knowledge 2FA / TOTP authenticator EncyAuth (MIT License) on your own Firebase backend from a desktop computer.',
+        breadcrumbGuide: 'EncyAuth Deployment Guide',
+        copy: 'Copy',
+        copied: 'Copied ✓',
+        backTop: 'Scroll to top',
+        navQuick: 'Quick Navigation',
+        navToc: 'Deployment Contents',
+        navLang: 'Language Switcher',
+        canonical: 'https://encyauth.github.io/deployment-guide.html?lang=en',
+        homeUrl: 'https://encyauth.github.io/?lang=en',
+        ogLocale: 'en_US',
+        ogLocaleAlt: 'vi_VN',
+        schemaLang: 'en-US'
+      }
+    };
+
+    function normalizeLang(raw) {
+      return raw === 'vi' ? 'vi' : 'en';
+    }
+
+    function getCurrentLang() {
+      return document.documentElement.lang === 'en' ? 'en' : 'vi';
+    }
+
+    const schemaEl = document.getElementById('jsonld-schema');
+    let schemaData = null;
+    if (schemaEl) {
+      try {
+        schemaData = JSON.parse(schemaEl.textContent);
+      } catch {}
+    }
+
+    function syncSchemaLanguage(lang) {
+      if (!schemaEl || !schemaData) return;
+      const dict = I18N[lang];
+      if (Array.isArray(schemaData['@graph'])) {
+        schemaData['@graph'].forEach(node => {
+          if (node['@type'] === 'ImageObject') {
+            node.caption = dict.title;
+          } else if (node['@type'] === 'TechArticle') {
+            node.inLanguage = dict.schemaLang;
+            node.headline = dict.schemaHeadline;
+            node.description = dict.schemaArticleDesc;
+            if (node.mainEntityOfPage) {
+              node.mainEntityOfPage['@id'] = dict.canonical;
+            }
+          } else if (node['@type'] === 'BreadcrumbList' && Array.isArray(node.itemListElement)) {
+            if (node.itemListElement[0]) node.itemListElement[0].item = dict.homeUrl;
+            if (node.itemListElement[1]) {
+              node.itemListElement[1].name = dict.breadcrumbGuide;
+              node.itemListElement[1].item = dict.canonical;
+            }
+          }
+        });
+      }
+      schemaEl.textContent = JSON.stringify(schemaData);
+    }
+
+    function applyLanguage(lang, updateHistory = false) {
+      const normalized = normalizeLang(lang);
+      const dict = I18N[normalized];
+      document.documentElement.lang = normalized;
+      document.title = dict.title;
+
+      const pageHeading = document.getElementById('page-heading');
+      if (pageHeading) pageHeading.textContent = dict.heading;
+
+      const deploymentHeroImage = document.getElementById('deployment-hero-image');
+      if (deploymentHeroImage) deploymentHeroImage.setAttribute('alt', dict.imageAlt);
+
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute('content', dict.description);
+
+      const ogTitle = document.getElementById('og-title');
+      if (ogTitle) ogTitle.setAttribute('content', dict.title);
+
+      const ogDesc = document.getElementById('og-description');
+      if (ogDesc) ogDesc.setAttribute('content', dict.ogDescription);
+
+      const ogImageAlt = document.getElementById('og-image-alt');
+      if (ogImageAlt) ogImageAlt.setAttribute('content', dict.imageAlt);
+
+      const ogLocale = document.querySelector('meta[property="og:locale"]');
+      if (ogLocale) ogLocale.setAttribute('content', dict.ogLocale);
+
+      const ogLocaleAlt = document.querySelector('meta[property="og:locale:alternate"]');
+      if (ogLocaleAlt) ogLocaleAlt.setAttribute('content', dict.ogLocaleAlt);
+
+      const twTitle = document.getElementById('twitter-title');
+      if (twTitle) twTitle.setAttribute('content', dict.title);
+
+      const twDesc = document.getElementById('twitter-description');
+      if (twDesc) twDesc.setAttribute('content', dict.ogDescription);
+
+      const twImageAlt = document.getElementById('twitter-image-alt');
+      if (twImageAlt) twImageAlt.setAttribute('content', dict.imageAlt);
+
+      const ogUrl = document.getElementById('og-url');
+      if (ogUrl) ogUrl.setAttribute('content', dict.canonical);
+
+      const canonicalLink = document.getElementById('canonical-link');
+      if (canonicalLink) canonicalLink.setAttribute('href', dict.canonical);
+
+      syncSchemaLanguage(normalized);
+
+      document.querySelectorAll('[data-lang]').forEach(el => {
+        const isMatch = el.getAttribute('data-lang') === normalized;
+        el.hidden = !isMatch;
+        el.setAttribute('aria-hidden', isMatch ? 'false' : 'true');
+      });
+
+      document.querySelectorAll('[data-set-lang]').forEach(btn => {
+        const isActive = btn.getAttribute('data-set-lang') === normalized;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.textContent = btn.dataset.copying ? dict.copied : dict.copy;
+      });
+
+      document.querySelectorAll('td[data-label-vi]').forEach(td => {
+        const label = normalized === 'en'
+          ? td.getAttribute('data-label-en')
+          : td.getAttribute('data-label-vi');
+        if (label) td.setAttribute('data-label', label);
+      });
+
+      const mobileNav = document.querySelector('.mobile-nav');
+      if (mobileNav) mobileNav.setAttribute('aria-label', dict.navQuick);
+
+      const sidebarNav = document.querySelector('.sidebar nav');
+      if (sidebarNav) sidebarNav.setAttribute('aria-label', dict.navToc);
+
+      document.querySelectorAll('.lang-switcher, .mobile-lang-switcher').forEach(el => {
+        el.setAttribute('aria-label', dict.navLang);
+      });
+
+      const backTop = document.getElementById('back-top');
+      if (backTop) {
+        backTop.setAttribute('aria-label', dict.backTop);
+        backTop.setAttribute('title', dict.backTop);
+      }
+
+      try {
+        localStorage.setItem(LANG_STORAGE_KEY, normalized);
+        if (updateHistory) {
+          const url = new URL(window.location.href);
+          if (normalized === 'en') {
+            url.searchParams.set('lang', 'en');
+          } else {
+            url.searchParams.delete('lang');
+          }
+          window.history.replaceState({}, '', url.toString());
+        }
+      } catch {}
+    }
+
+    document.querySelectorAll('[data-set-lang]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyLanguage(btn.getAttribute('data-set-lang'), true);
+      });
+    });
+
+    applyLanguage(getCurrentLang(), false);
+
+    // 1. Sao chép nhanh các khối mã & lệnh (có chống trùng timer)
+    function resolveCopySource(targetId, wrapEl) {
+      const lang = getCurrentLang();
+      if (wrapEl) {
+        const activeLangPre = wrapEl.querySelector(`pre[data-lang="${lang}"]`);
+        if (activeLangPre) return activeLangPre;
+      }
+      const primaryEl = document.getElementById(targetId);
+      if (primaryEl && primaryEl.hasAttribute('data-lang') && primaryEl.getAttribute('data-lang') !== lang) {
+        const altEl = document.getElementById(`${targetId}-${lang}`);
+        if (altEl) return altEl;
+      }
+      return primaryEl;
+    }
+
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const targetId = btn.getAttribute('data-copy');
+        const wrapEl = btn.closest('.code-wrap');
+        const codeEl = resolveCopySource(targetId, wrapEl);
+        if (!codeEl) return;
+
+        const text = codeEl.textContent.trim();
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+
+        if (btn.dataset.copyTimer) {
+          clearTimeout(Number(btn.dataset.copyTimer));
+        }
+
+        const lang = getCurrentLang();
+        btn.dataset.copying = '1';
+        btn.textContent = I18N[lang].copied;
+        btn.style.background = '#059669';
+
+        const timerId = setTimeout(() => {
+          delete btn.dataset.copying;
+          delete btn.dataset.copyTimer;
+          btn.textContent = I18N[getCurrentLang()].copy;
+          btn.style.background = '';
+        }, 1800);
+
+        btn.dataset.copyTimer = String(timerId);
+      });
+    });
+
+    // 2. Cập nhật & lưu tiến độ checklist vào localStorage
+    const STORAGE_KEY = 'encyauth_deploy_checklist_v1';
+    const checkboxes = document.querySelectorAll('.step-check');
+    const progressText = document.getElementById('progress-text');
+    const progressFill = document.getElementById('progress-fill');
+    const mobileProgressText = document.getElementById('mobile-progress-text');
+    const mobileProgressFill = document.getElementById('mobile-progress-fill');
+
+    function loadChecklistState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        checkboxes.forEach(c => {
+          const key = c.getAttribute('data-key');
+          if (key && saved[key]) c.checked = true;
+        });
+      } catch {}
+    }
+
+    function saveChecklistState() {
+      try {
+        const state = {};
+        checkboxes.forEach(c => {
+          const key = c.getAttribute('data-key');
+          if (key) state[key] = c.checked;
+        });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function updateProgress() {
+      const total = checkboxes.length;
+      const checked = Array.from(checkboxes).filter(c => c.checked).length;
+      const pct = `${(checked / total) * 100}%`;
+
+      if (progressText) progressText.textContent = `${checked}/${total}`;
+      if (progressFill) progressFill.style.width = pct;
+      if (mobileProgressText) mobileProgressText.textContent = `${checked}/${total}`;
+      if (mobileProgressFill) mobileProgressFill.style.width = pct;
+
+      checkboxes.forEach(c => {
+        c.closest('.check-item').classList.toggle('done', c.checked);
+      });
+    }
+
+    loadChecklistState();
+    updateProgress();
+
+    checkboxes.forEach(c => c.addEventListener('change', () => {
+      updateProgress();
+      saveChecklistState();
+    }));
+
+    // 3. Tự động đánh dấu mục lục đang đọc (Scroll-Spy tối ưu với rAF) & nút lên đầu trang
+    const sections = document.querySelectorAll('main .card[id]');
+    const mobilePillsContainer = document.getElementById('mobile-pills');
+    const mobileLinks = document.querySelectorAll('#mobile-pills a');
+    const desktopLinks = document.querySelectorAll('#desktop-toc a');
+    const backTopBtn = document.getElementById('back-top');
+    let isManualNav = false;
+    let manualNavTimer = null;
+    let ticking = false;
+
+    mobileLinks.forEach(a => {
+      a.addEventListener('click', () => {
+        isManualNav = true;
+        clearTimeout(manualNavTimer);
+        manualNavTimer = setTimeout(() => { isManualNav = false; }, 650);
+      });
+    });
+
+    function onScrollSpy() {
+      const scrollY = window.scrollY;
+      if (backTopBtn) {
+        backTopBtn.classList.toggle('visible', scrollY > 360);
+      }
+
+      let currentId = '';
+      const offset = window.innerWidth <= 820 ? 140 : 100;
+      sections.forEach(sec => {
+        if (scrollY >= sec.offsetTop - offset) {
+          currentId = sec.id;
+        }
+      });
+
+      if (!currentId && sections.length) currentId = sections[0].id;
+
+      desktopLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === `#${currentId}`);
+      });
+
+      mobileLinks.forEach(a => {
+        const isActive = a.getAttribute('href') === `#${currentId}`;
+        a.classList.toggle('active', isActive);
+        if (isActive && mobilePillsContainer && !isManualNav) {
+          const left = a.offsetLeft - mobilePillsContainer.clientWidth / 2 + a.clientWidth / 2;
+          mobilePillsContainer.scrollTo({ left, behavior: 'smooth' });
+        }
+      });
+    }
+
+    function requestScrollSpy() {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          onScrollSpy();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }
+
+    window.addEventListener('scroll', requestScrollSpy, { passive: true });
+    window.addEventListener('resize', requestScrollSpy, { passive: true });
+    onScrollSpy();
+
+    if (backTopBtn) {
+      backTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+  </script>
+</body>
+</html>

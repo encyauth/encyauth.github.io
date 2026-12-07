@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <!-- 1. Meta cơ bản & Chuẩn SEO (Google Search Central) -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tác giả Hoàng Đợi | Nhà phát triển EncyAuth</title>
+  <meta name="description" content="Hồ sơ tác giả Hoàng Đợi — Nhà phát triển phần mềm độc lập của EncyAuth (mã nguồn mở MIT), EncyPass, EncyPix và USB HDD BOOT.">
+
+  <!-- 2. Canonical, Hreflang & Manifest -->
+  <link id="canonical-link" rel="canonical" href="https://encyauth.github.io/author.html">
+  <link rel="alternate" hreflang="vi" href="https://encyauth.github.io/author.html">
+  <link rel="alternate" hreflang="en" href="https://encyauth.github.io/author.html?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://encyauth.github.io/author.html">
+  <link rel="manifest" href="/manifest.json">
+
+  <!-- 3. Biểu tượng & Giao diện trình duyệt -->
+  <meta name="theme-color" content="#0d9488">
+  <meta name="application-name" content="EncyAuth">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png">
+
+  <!-- 4. Open Graph (ogp.me) -->
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="EncyAuth">
+  <meta id="og-title" property="og:title" content="Tác giả Hoàng Đợi | Nhà phát triển EncyAuth">
+  <meta id="og-description" property="og:description" content="Tìm hiểu về tác giả Hoàng Đợi, nguyên tắc phát triển phần mềm bảo mật mã nguồn mở Zero-Knowledge (MIT) và các dự án EncyAuth, EncyPass, EncyPix, USB HDD BOOT.">
+  <meta id="og-url" property="og:url" content="https://encyauth.github.io/author.html">
+  <meta property="og:image" content="https://encyauth.github.io/images/author-thumbnail.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1672">
+  <meta property="og:image:height" content="941">
+  <meta id="og-image-alt" property="og:image:alt" content="Hoàng Đợi — Nhà phát triển EncyAuth">
+
+  <!-- 5. Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta id="twitter-title" name="twitter:title" content="Tác giả Hoàng Đợi | Nhà phát triển EncyAuth">
+  <meta id="twitter-description" name="twitter:description" content="Tìm hiểu về tác giả Hoàng Đợi, nguyên tắc phát triển phần mềm bảo mật mã nguồn mở Zero-Knowledge (MIT) và các dự án EncyAuth, EncyPass, EncyPix, USB HDD BOOT.">
+  <meta name="twitter:image" content="https://encyauth.github.io/images/author-thumbnail.webp">
+  <meta id="twitter-image-alt" name="twitter:image:alt" content="Hoàng Đợi — Nhà phát triển EncyAuth">
+
+  <!-- 6. Khởi tạo ngôn ngữ & Đồng bộ Canonical trong <head> -->
+  <script>
+    (function () {
+      var BASE_URL = 'https://encyauth.github.io/author.html';
+      var lang = 'vi';
+      try {
+        var params = new URLSearchParams(window.location.search);
+        if (params.has('lang')) {
+          var qLang = (params.get('lang') || '').trim().toLowerCase();
+          lang = qLang === 'vi' ? 'vi' : 'en';
+          if (lang === 'en' && qLang !== 'en') {
+            params.set('lang', 'en');
+            window.history.replaceState({}, '', window.location.pathname + '?' + params.toString() + window.location.hash);
+          }
+        }
+      } catch (e) {}
+
+      document.documentElement.lang = lang;
+      var canonicalEl = document.getElementById('canonical-link');
+      if (canonicalEl) {
+        canonicalEl.href = lang === 'en' ? BASE_URL + '?lang=en' : BASE_URL;
+      }
+    })();
+  </script>
+
+  <!-- 7. Dữ liệu có cấu trúc Schema.org (ProfilePage + Person + BreadcrumbList) -->
+  <script id="jsonld-schema" type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://encyauth.github.io/#website",
+        "url": "https://encyauth.github.io/",
+        "name": "EncyAuth",
+        "inLanguage": ["vi-VN", "en-US"],
+        "publisher": {
+          "@id": "https://encyauth.github.io/author.html#person"
+        }
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://encyauth.github.io/author.html#webpage",
+        "url": "https://encyauth.github.io/author.html",
+        "name": "Tác giả Hoàng Đợi | Nhà phát triển EncyAuth",
+        "description": "Hồ sơ nhà phát triển Hoàng Đợi — Tác giả của trình xác thực 2 bước 2FA / TOTP mã nguồn mở Zero-Knowledge EncyAuth (giấy phép MIT), trình quản lý mật khẩu EncyPass, công cụ nén ảnh EncyPix và tiện ích cứu hộ USB HDD BOOT.",
+        "inLanguage": "vi-VN",
+        "isPartOf": {
+          "@id": "https://encyauth.github.io/#website"
+        },
+        "datePublished": "2026-12-08T00:00:00+07:00",
+        "dateModified": "2026-12-08T00:00:00+07:00",
+        "mainEntity": {
+          "@id": "https://encyauth.github.io/author.html#person"
+        },
+        "breadcrumb": {
+          "@id": "https://encyauth.github.io/author.html#breadcrumb"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://encyauth.github.io/author.html#person",
+        "name": "Hoàng Đợi",
+        "description": "Nhà phát triển phần mềm độc lập chuyên xây dựng ứng dụng web bảo mật mã hóa đầu cuối (Zero-Knowledge), ứng dụng ngoại tuyến (Offline PWA) và công cụ cứu hộ hệ thống.",
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://encyauth.github.io/images/author-thumbnail.webp",
+          "width": 1672,
+          "height": 941
+        },
+        "url": "https://encyauth.github.io/author.html",
+        "jobTitle": "Independent Software & Security Developer",
+        "knowsAbout": [
+          "Zero-Knowledge Architecture",
+          "Open-Source Security Software (MIT)",
+          "Two-Factor Authentication (2FA / TOTP)",
+          "Web Crypto API",
+          "AES-GCM 256-bit Encryption",
+          "Progressive Web Apps (PWA)",
+          "Firebase Security Rules",
+          "Client-Side Encryption",
+          "Client-Side Image Optimization",
+          "System Rescue & Multiboot Utilities"
+        ],
+        "sameAs": [
+          "https://encyauth.github.io/",
+          "https://github.com/encyauth/encyauth.github.io",
+          "https://encypass.web.app/",
+          "https://encypix.web.app/",
+          "https://usbhddboot.github.io/"
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://encyauth.github.io/author.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "EncyAuth",
+            "item": "https://encyauth.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Tác giả",
+            "item": "https://encyauth.github.io/author.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="/libs/style.css">
+</head>
+<body>
+
+  <header class="hero" id="top">
+    <div class="hero-topbar">
+      <div class="lang-switcher" role="group" aria-label="Chuyển đổi ngôn ngữ">
+        <button type="button" class="lang-btn" data-set-lang="vi">🇻🇳 Tiếng Việt</button>
+        <button type="button" class="lang-btn" data-set-lang="en">🇬🇧 English</button>
+      </div>
+    </div>
+
+    <div class="hero-badge">
+      <span data-lang="vi">Hồ sơ tác giả • Mã nguồn mở (MIT) • EncyAuth</span>
+      <span data-lang="en" hidden>Author Profile • Open-Source (MIT) • EncyAuth</span>
+    </div>
+    <h1 id="page-heading">Hoàng Đợi — Nhà phát triển EncyAuth</h1>
+    <p>
+      <span data-lang="vi">Nhà phát triển phần mềm độc lập, tập trung xây dựng các ứng dụng web bảo mật mã hóa đầu cuối (Zero-Knowledge), hoạt động ngoại tuyến (Offline PWA) và các công cụ hệ thống gọn nhẹ.</span>
+      <span data-lang="en" hidden>Independent software developer building end-to-end encrypted (Zero-Knowledge) web apps, offline-first PWAs, and lightweight system utilities.</span>
+    </p>
+  </header>
+
+  <!-- Thanh điều hướng nhanh ghim cố định trên Mobile -->
+  <nav class="mobile-nav" aria-label="Điều hướng nhanh">
+    <div class="mobile-nav-top">
+      <span class="mobile-nav-title">
+        <span data-lang="vi">Tác giả Hoàng Đợi</span>
+        <span data-lang="en" hidden>Author Hoàng Đợi</span>
+      </span>
+      <div class="mobile-lang-switcher" role="group" aria-label="Chuyển đổi ngôn ngữ">
+        <button type="button" class="lang-btn" data-set-lang="vi">VI</button>
+        <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+      </div>
+    </div>
+    <div class="mobile-pills" id="mobile-pills">
+      <a href="#muc-1"><span data-lang="vi">1. Giới thiệu</span><span data-lang="en" hidden>1. Overview</span></a>
+      <a href="#muc-2"><span data-lang="vi">2. Chuyên môn</span><span data-lang="en" hidden>2. Expertise</span></a>
+      <a href="#muc-3"><span data-lang="vi">3. Dự án tiêu biểu</span><span data-lang="en" hidden>3. Projects</span></a>
+      <a href="#muc-4"><span data-lang="vi">4. Liên hệ</span><span data-lang="en" hidden>4. Contact</span></a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Mục lục điều hướng (Desktop) -->
+    <aside class="sidebar">
+      <nav aria-label="Mục lục nội dung">
+        <h2>
+          <span data-lang="vi">Nội dung trang</span>
+          <span data-lang="en" hidden>Table of Contents</span>
+        </h2>
+        <ul class="toc" id="desktop-toc">
+          <li><a href="#muc-1"><span data-lang="vi">1. Về tác giả Hoàng Đợi</span><span data-lang="en" hidden>1. About Hoàng Đợi</span></a></li>
+          <li><a href="#muc-2"><span data-lang="vi">2. Định hướng &amp; Chuyên môn</span><span data-lang="en" hidden>2. Approach &amp; Expertise</span></a></li>
+          <li><a href="#muc-3"><span data-lang="vi">3. Các dự án tiêu biểu</span><span data-lang="en" hidden>3. Featured Projects</span></a></li>
+          <li><a href="#muc-4"><span data-lang="vi">4. Định hướng &amp; Liên hệ</span><span data-lang="en" hidden>4. Roadmap &amp; Contact</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="/" class="sidebar-ext-link" data-lang="vi">
+          <span>Mở ứng dụng EncyAuth</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
+          <span>Open EncyAuth App</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="https://github.com/encyauth/encyauth.github.io" target="_blank" rel="noopener noreferrer" class="sidebar-ext-link" data-lang="vi">
+          <span>Kho mã nguồn (GitHub)</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a href="https://github.com/encyauth/encyauth.github.io" target="_blank" rel="noopener noreferrer" class="sidebar-ext-link" data-lang="en" hidden>
+          <span>GitHub Repository (MIT)</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a href="/about.html" class="sidebar-ext-link" data-lang="vi">
+          <span>Giới thiệu EncyAuth</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/about.html?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
+          <span>About EncyAuth</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/changelog.html" class="sidebar-ext-link" data-lang="vi">
+          <span>Lịch sử phát triển</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/changelog.html?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
+          <span>Development History</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/deployment-guide.html" class="sidebar-ext-link" data-lang="vi">
+          <span>Hướng dẫn tự cài đặt</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/deployment-guide.html?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
+          <span>Deployment Guide</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/policy.html" class="sidebar-ext-link" data-lang="vi">
+          <span>Chính sách &amp; Điều khoản</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/policy.html?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
+          <span>Policy &amp; Terms</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/faq.html" class="sidebar-ext-link" data-lang="vi">
+          <span>Câu hỏi thường gặp</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/faq.html?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
+          <span>Frequently Asked Questions</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Nội dung chính -->
+    <main class="content">
+      <article class="doc-article">
+
+        <!-- MỤC 1 -->
+        <section class="card" id="muc-1" aria-labelledby="heading-1">
+          <div class="step-header">
+            <div class="step-num" aria-hidden="true">1</div>
+            <h2 id="heading-1">
+              <span data-lang="vi">Về tác giả Hoàng Đợi</span>
+              <span data-lang="en" hidden>About Hoàng Đợi</span>
+            </h2>
+          </div>
+
+          <div class="author-profile">
+            <div class="author-avatar-wrap">
+              <img
+                id="author-avatar"
+                src="/images/author.webp"
+                alt="Ảnh đại diện tác giả Hoàng Đợi"
+                width="96"
+                height="96"
+                loading="eager"
+                onerror="this.style.display='none'"
+              >
+              <span class="author-avatar-fallback" aria-hidden="true">HĐ</span>
+            </div>
+            <div class="author-profile-meta">
+              <h3>Hoàng Đợi</h3>
+              <div class="author-role-tag">
+                <span data-lang="vi">Nhà phát triển phần mềm độc lập</span>
+                <span data-lang="en" hidden>Independent Software Developer</span>
+              </div>
+              <p data-lang="vi">Tác giả của <strong>EncyAuth</strong>, <strong>EncyPass</strong>, <strong>EncyPix</strong> và bộ công cụ cứu hộ <strong>USB HDD BOOT</strong>.</p>
+              <p data-lang="en" hidden>Creator of <strong>EncyAuth</strong>, <strong>EncyPass</strong>, <strong>EncyPix</strong>, and the <strong>USB HDD BOOT</strong> system rescue utility.</p>
+            </div>
+          </div>
+
+          <p data-lang="vi"><strong>Hoàng Đợi</strong> là nhà phát triển phần mềm độc lập, chuyên xây dựng các ứng dụng web hiện đại (PWA) và công cụ kỹ thuật chú trọng quyền riêng tư, mã hóa dữ liệu trực tiếp trên trình duyệt và hoạt động ổn định ngay cả khi không có kết nối mạng.</p>
+          <p data-lang="en" hidden><strong>Hoàng Đợi</strong> is an independent software developer specializing in modern web apps (PWAs) and technical utilities focused on privacy, in-browser encryption, and reliable offline performance.</p>
+
+          <p data-lang="vi">Xuất phát từ nhu cầu thực tế về việc quản lý mã xác thực hai yếu tố (2FA / TOTP) và mật khẩu an toàn mà không phụ thuộc vào dịch vụ lưu trữ của bên thứ ba, <strong>EncyAuth</strong> được phát triển theo hướng phần mềm miễn phí và công khai mã nguồn theo giấy phép MIT để bất kỳ cá nhân hay nhóm kỹ thuật nào cũng có thể kiểm chứng và tự chủ vận hành.</p>
+          <p data-lang="en" hidden>Born from a practical need to manage two-factor authentication (2FA / TOTP) codes and credentials securely without relying on third-party cloud providers, <strong>EncyAuth</strong> was built as free, open-source software under the MIT License so any individual or technical team can inspect and self-host it independently.</p>
+
+          <div class="callout info">
+            <div data-lang="vi">
+              <span class="callout-title">Nguyên tắc thiết kế sản phẩm:</span>
+              • <strong>Quyền riêng tư là mặc định:</strong> Máy chủ chỉ lưu khóa bí mật và dữ liệu đã mã hóa, không bao giờ giữ khóa giải mã.<br>
+              • <strong>Minh bạch mã nguồn mở (MIT):</strong> Mã nguồn công khai tại <a href="https://github.com/encyauth/encyauth.github.io" target="_blank" rel="noopener noreferrer">GitHub Repository</a> (các bản phát hành tại <a href="https://github.com/encyauth/encyauth.github.io/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>), ưu tiên công nghệ web tiêu chuẩn, gọn nhẹ để dễ kiểm tra bảo mật và bảo trì lâu dài.<br>
+              • <strong>Tự triển khai &amp; làm chủ hạ tầng:</strong> Cho phép người dùng tự cài đặt toàn bộ hệ thống trên nền tảng miễn phí và giữ trọn quyền kiểm soát dữ liệu.
+            </div>
+            <div data-lang="en" hidden>
+              <span class="callout-title">Product Design Principles:</span>
+              • <strong>Privacy by Default:</strong> The server stores only encrypted secrets and data, never holding decryption keys.<br>
+              • <strong>Open-Source Transparency (MIT):</strong> Public source code on <a href="https://github.com/encyauth/encyauth.github.io" target="_blank" rel="noopener noreferrer">GitHub Repository</a> (release packages on <a href="https://github.com/encyauth/encyauth.github.io/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>), built with clean web standards for easy security audits and long-term reliability.<br>
+              • <strong>Self-Hosted Ownership:</strong> Lets users deploy the entire system on free-tier infrastructure while retaining full control over their data.
+            </div>
+          </div>
+        </section>
+
+        <!-- MỤC 2 -->
+        <section class="card" id="muc-2" aria-labelledby="heading-2">
+          <div class="step-header">
+            <div class="step-num" aria-hidden="true">2</div>
+            <h2 id="heading-2">
+              <span data-lang="vi">Định hướng kỹ thuật &amp; Chuyên môn</span>
+              <span data-lang="en" hidden>Technical Approach &amp; Expertise</span>
+            </h2>
+          </div>
+
+          <ul>
+            <li>
+              <span data-lang="vi"><strong>Mã hóa phía người dùng (Client-Side Encryption):</strong> Sử dụng trực tiếp <code>Web Crypto API</code> tích hợp sẵn trên trình duyệt với các thuật toán tiêu chuẩn như <code>AES-GCM 256-bit</code>, <code>PBKDF2-HMAC-SHA256</code> và sinh mã TOTP trực tiếp cục bộ qua <code>OTPAuth</code>.</span>
+              <span data-lang="en" hidden><strong>Client-Side Encryption:</strong> Uses the browser's built-in <code>Web Crypto API</code> with proven standards like <code>AES-GCM 256-bit</code>, <code>PBKDF2-HMAC-SHA256</code>, and local TOTP code generation via <code>OTPAuth</code>.</span>
+            </li>
+            <li>
+              <span data-lang="vi"><strong>Kiến trúc Offline-First PWA:</strong> Tối ưu Service Worker lưu trữ tạm thời (cache) tài nguyên, gói ngôn ngữ và cơ sở dữ liệu cục bộ trên thiết bị, giúp mở nhanh và tạo mã 2FA mượt mà ngay cả khi ngoại tuyến.</span>
+              <span data-lang="en" hidden><strong>Offline-First PWA:</strong> Pre-caches essential assets, language packs, and local storage via Service Workers so the app opens fast and generates 2FA codes smoothly even offline.</span>
+            </li>
+            <li>
+              <span data-lang="vi"><strong>Bảo mật nhiều lớp:</strong> Kết hợp cơ chế tách khóa 2 tầng (KEK/DEK), tự động khóa sau 3 phút, tự ẩn mã 2FA sau 15 giây hoặc khi ẩn tab, xóa DEK khỏi RAM và thiết lập quy tắc bảo mật chặt chẽ (<em>Firebase Security Rules</em>) để chống dò mật khẩu.</span>
+              <span data-lang="en" hidden><strong>Multi-Layered Security:</strong> Combines two-tier key separation (KEK/DEK), 3-minute auto-lock, 15-second or tab-hidden auto-masking of 2FA codes, RAM cleanup, and strict <em>Firebase Security Rules</em> against brute-force attempts.</span>
+            </li>
+            <li>
+              <span data-lang="vi"><strong>Tối ưu hiệu năng &amp; Trải nghiệm đa ngôn ngữ:</strong> Tập trung vào giao diện rõ ràng, thao tác nhanh trên cả điện thoại lẫn máy tính, hỗ trợ đa ngôn ngữ trên ứng dụng chính và tài liệu kỹ thuật song ngữ Việt – Anh đầy đủ.</span>
+              <span data-lang="en" hidden><strong>Performance &amp; Multi-Language Usability:</strong> Focuses on clean interfaces, fast responsiveness across mobile and desktop devices, multi-language support in the main app, and complete Vietnamese–English technical documentation.</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- MỤC 3 -->
+        <section class="card" id="muc-3" aria-labelledby="heading-3">
+          <div class="step-header">
+            <div class="step-num" aria-hidden="true">3</div>
+            <h2 id="heading-3">
+              <span data-lang="vi">Các dự án tiêu biểu</span>
+              <span data-lang="en" hidden>Featured Projects</span>
+            </h2>
+          </div>
+
+          <p data-lang="vi">Bên cạnh EncyAuth, Hoàng Đợi còn phát triển các ứng dụng và tiện ích khác theo cùng tiêu chí gọn nhẹ, thực tế và dễ triển khai:</p>
+          <p data-lang="en" hidden>Alongside EncyAuth, Hoàng Đợi develops other apps and utilities built around the same lightweight, practical, and easy-to-deploy approach:</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">
+                    <span data-lang="vi">Dự án</span>
+                    <span data-lang="en" hidden>Project</span>
+                  </th>
+                  <th scope="col">
+                    <span data-lang="vi">Lĩnh vực</span>
+                    <span data-lang="en" hidden>Category</span>
+                  </th>
+                  <th scope="col">
+                    <span data-lang="vi">Điểm nổi bật</span>
+                    <span data-lang="en" hidden>Highlights</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label-vi="Dự án" data-label-en="Project">
+                    <strong><a href="/">EncyAuth</a></strong>
+                  </td>
+                  <td data-label-vi="Lĩnh vực" data-label-en="Category">
+                    <span data-lang="vi">Xác thực 2 lớp (2FA / TOTP)</span>
+                    <span data-lang="en" hidden>2FA / TOTP Authenticator</span>
+                  </td>
+                  <td data-label-vi="Điểm nổi bật" data-label-en="Highlights">
+                    <span data-lang="vi">Mã nguồn mở miễn phí (giấy phép MIT), mã hóa Zero-Knowledge AES-GCM 256-bit với PBKDF2 800.000 vòng lặp, kiến trúc khóa KEK/DEK, sao lưu đám mây mã hóa, hoạt động ngoại tuyến (Offline PWA) và tự triển khai trên Firebase.</span>
+                    <span data-lang="en" hidden>Free &amp; open-source (MIT License), Zero-Knowledge AES-GCM 256-bit encryption with 800,000 PBKDF2 iterations, KEK/DEK key hierarchy, encrypted cloud backups, offline PWA execution, and self-hosted Firebase deployment.</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label-vi="Dự án" data-label-en="Project">
+                    <strong><a href="https://encypass.web.app/" target="_blank" rel="noopener noreferrer">EncyPass</a></strong>
+                  </td>
+                  <td data-label-vi="Lĩnh vực" data-label-en="Category">
+                    <span data-lang="vi">Quản lý mật khẩu</span>
+                    <span data-lang="en" hidden>Password Manager</span>
+                  </td>
+                  <td data-label-vi="Điểm nổi bật" data-label-en="Highlights">
+                    <span data-lang="vi">Trình quản lý mật khẩu mã nguồn mở (giấy phép MIT), mã hóa Zero-Knowledge AES-GCM 256-bit trên trình duyệt, hỗ trợ 12 ngôn ngữ, chạy ngoại tuyến và tự lưu trữ trên Firebase.</span>
+                    <span data-lang="en" hidden>Open-source password manager (MIT License) with client-side Zero-Knowledge AES-GCM 256-bit encryption, 12-language support, offline mode, and Firebase self-hosting.</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label-vi="Dự án" data-label-en="Project">
+                    <strong><a href="https://encypix.web.app/" target="_blank" rel="noopener noreferrer">EncyPix</a></strong>
+                  </td>
+                  <td data-label-vi="Lĩnh vực" data-label-en="Category">
+                    <span data-lang="vi">Nén &amp; Tối ưu hình ảnh</span>
+                    <span data-lang="en" hidden>Image Compression &amp; Optimization</span>
+                  </td>
+                  <td data-label-vi="Điểm nổi bật" data-label-en="Highlights">
+                    <span data-lang="vi">Công cụ nén ảnh JPG, PNG, WebP, AVIF hàng loạt 100% cục bộ trên trình duyệt, tự động xóa siêu dữ liệu EXIF/GPS, đóng gói tải xuống ZIP và hoạt động ngoại tuyến (Offline PWA).</span>
+                    <span data-lang="en" hidden>Batch JPG, PNG, WebP, and AVIF image compressor running 100% locally in the browser, with automatic EXIF/GPS stripping, ZIP export, and offline PWA support.</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label-vi="Dự án" data-label-en="Project">
+                    <strong><a href="https://usbhddboot.github.io/" target="_blank" rel="noopener noreferrer">USB HDD BOOT</a></strong>
+                  </td>
+                  <td data-label-vi="Lĩnh vực" data-label-en="Category">
+                    <span data-lang="vi">Cứu hộ hệ thống &amp; Multiboot</span>
+                    <span data-lang="en" hidden>System Rescue &amp; Multiboot</span>
+                  </td>
+                  <td data-label-vi="Điểm nổi bật" data-label-en="Highlights">
+                    <span data-lang="vi">Công cụ tạo USB/HDD Multiboot cứu hộ máy tính và cài đặt Windows chuyên dụng với giao diện trực quan, gọn nhẹ và dễ thao tác.</span>
+                    <span data-lang="en" hidden>Dedicated Windows installation and PC rescue USB/HDD multiboot utility with a clean, lightweight, and intuitive interface.</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- MỤC 4 -->
+        <section class="card" id="muc-4" aria-labelledby="heading-4">
+          <div class="step-header">
+            <div class="step-num" aria-hidden="true">4</div>
+            <h2 id="heading-4">
+              <span data-lang="vi">Định hướng phát triển &amp; Liên hệ</span>
+              <span data-lang="en" hidden>Roadmap &amp; Contact</span>
+            </h2>
+          </div>
+
+          <p data-lang="vi">Hệ sinh thái <strong>EncyAuth</strong> sẽ tiếp tục được nâng cấp theo các chuẩn bảo mật web mới, tập trung hoàn thiện khả năng sao lưu – khôi phục an toàn, tối ưu trải nghiệm xác thực 2 bước và duy trì khả năng vận hành ổn định trên các hạ tầng miễn phí.</p>
+          <p data-lang="en" hidden>The <strong>EncyAuth</strong> ecosystem continues to evolve with modern web security standards, focusing on reliable encrypted backup and recovery, smooth two-factor authentication workflows, and stable operation on free-tier cloud platforms.</p>
+
+          <p data-lang="vi">Nếu bạn có góp ý tính năng, phát hiện lỗi bảo mật, muốn đóng góp mã nguồn tại <a href="https://github.com/encyauth/encyauth.github.io" target="_blank" rel="noopener noreferrer">GitHub Repository</a> (tải gói phát hành tại <a href="https://github.com/encyauth/encyauth.github.io/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>) hoặc cần hỗ trợ trong quá trình tự cài đặt, vui lòng liên hệ trực tiếp qua email bên dưới:</p>
+          <p data-lang="en" hidden>If you have feature suggestions, security findings, wish to contribute on <a href="https://github.com/encyauth/encyauth.github.io" target="_blank" rel="noopener noreferrer">GitHub Repository</a> (release packages on <a href="https://github.com/encyauth/encyauth.github.io/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>), or need help with self-hosting, feel free to reach out directly via email below:</p>
+
+          <address class="support-box">
+            <div class="support-info">
+              <div class="support-name">Hoàng Đợi</div>
+              <div class="support-email-row">
+                <span>Email:</span>
+                <a id="support-email" href="mailto:hoangdoivn.cntt@gmail.com">hoangdoivn.cntt@gmail.com</a>
+              </div>
+            </div>
+            <button type="button" class="support-copy-btn" data-copy="support-email">Sao chép email</button>
+          </address>
+        </section>
+
+      </article>
+    </main>
+  </div>
+
+  <button type="button" class="back-top" id="back-top" aria-label="Cuộn lên đầu trang" title="Lên đầu trang">↑</button>
+
+  <footer class="site-footer">
+    <div class="footer-inner" data-lang="vi">
+      <div class="footer-brand">
+        <strong>EncyAuth</strong> — Trình xác thực 2 bước (2FA / TOTP) • Phát triển bởi <strong><a href="/author.html">Hoàng Đợi</a></strong>
+      </div>
+      <nav class="footer-nav" aria-label="Liên kết chân trang">
+        <a href="/">Ứng dụng</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="https://github.com/encyauth/encyauth.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/about.html">Giới thiệu</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/changelog.html">Lịch sử</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/deployment-guide.html">Triển khai</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/policy.html">Bảo mật</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/faq.html">Hỏi đáp</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="#muc-4">Liên hệ</a>
+      </nav>
+    </div>
+
+    <div class="footer-inner" data-lang="en" hidden>
+      <div class="footer-brand">
+        <strong>EncyAuth</strong> — 2FA / TOTP Authenticator • Developed by <strong><a href="/author.html?lang=en">Hoàng Đợi</a></strong>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="/?lang=en">App</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="https://github.com/encyauth/encyauth.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/about.html?lang=en">About</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/changelog.html?lang=en">Changelog</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/deployment-guide.html?lang=en">Deployment</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/policy.html?lang=en">Privacy</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/faq.html?lang=en">FAQ</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="#muc-4">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // 0. Quản lý chuyển đổi ngôn ngữ & đồng bộ thẻ SEO động (VI / EN)
+    const LANG_STORAGE_KEY = 'encyauth_docs_lang';
+    const I18N = {
+      vi: {
+        title: 'Tác giả Hoàng Đợi | Nhà phát triển EncyAuth',
+        heading: 'Hoàng Đợi — Nhà phát triển EncyAuth',
+        description: 'Hồ sơ tác giả Hoàng Đợi — Nhà phát triển phần mềm độc lập của EncyAuth (mã nguồn mở MIT), EncyPass, EncyPix và USB HDD BOOT.',
+        ogDescription: 'Tìm hiểu về tác giả Hoàng Đợi, nguyên tắc phát triển phần mềm bảo mật mã nguồn mở Zero-Knowledge (MIT) và các dự án EncyAuth, EncyPass, EncyPix, USB HDD BOOT.',
+        imageAlt: 'Hoàng Đợi — Nhà phát triển EncyAuth',
+        schemaPageName: 'Tác giả Hoàng Đợi | Nhà phát triển EncyAuth',
+        schemaPageDesc: 'Hồ sơ nhà phát triển Hoàng Đợi — Tác giả của trình xác thực 2 bước 2FA / TOTP mã nguồn mở Zero-Knowledge EncyAuth (giấy phép MIT), trình quản lý mật khẩu EncyPass, công cụ nén ảnh EncyPix và tiện ích cứu hộ USB HDD BOOT.',
+        personDesc: 'Nhà phát triển phần mềm độc lập chuyên xây dựng ứng dụng web bảo mật mã hóa đầu cuối (Zero-Knowledge), ứng dụng ngoại tuyến (Offline PWA) và công cụ cứu hộ hệ thống.',
+        breadcrumbAuthor: 'Tác giả',
+        avatarAlt: 'Ảnh đại diện tác giả Hoàng Đợi',
+        copyEmail: 'Sao chép email',
+        copied: 'Đã sao chép ✓',
+        backTop: 'Cuộn lên đầu trang',
+        navQuick: 'Điều hướng nhanh',
+        navToc: 'Nội dung trang',
+        navLang: 'Chuyển đổi ngôn ngữ',
+        canonical: 'https://encyauth.github.io/author.html',
+        homeUrl: 'https://encyauth.github.io/',
+        ogLocale: 'vi_VN',
+        ogLocaleAlt: 'en_US',
+        schemaLang: 'vi-VN'
+      },
+      en: {
+        title: 'Author Hoàng Đợi | Creator of EncyAuth',
+        heading: 'Hoàng Đợi — Creator of EncyAuth',
+        description: 'Developer profile of Hoàng Đợi — Independent software developer behind EncyAuth (open-source MIT), EncyPass, EncyPix, and USB HDD BOOT.',
+        ogDescription: 'Learn about Hoàng Đợi, his open-source Zero-Knowledge software principles (MIT), and his projects including EncyAuth, EncyPass, EncyPix, and USB HDD BOOT.',
+        imageAlt: 'Hoàng Đợi — Creator of EncyAuth',
+        schemaPageName: 'Author Hoàng Đợi | Creator of EncyAuth',
+        schemaPageDesc: 'Developer profile of Hoàng Đợi — Creator of the open-source Zero-Knowledge 2FA / TOTP authenticator EncyAuth (MIT License), EncyPass password manager, EncyPix image compressor, and USB HDD BOOT utility.',
+        personDesc: 'Independent software developer building end-to-end encrypted (Zero-Knowledge) web apps, offline-first PWAs, and system rescue utilities.',
+        breadcrumbAuthor: 'Author',
+        avatarAlt: 'Profile photo of Hoàng Đợi',
+        copyEmail: 'Copy email',
+        copied: 'Copied ✓',
+        backTop: 'Scroll to top',
+        navQuick: 'Quick Navigation',
+        navToc: 'Table of Contents',
+        navLang: 'Language Switcher',
+        canonical: 'https://encyauth.github.io/author.html?lang=en',
+        homeUrl: 'https://encyauth.github.io/?lang=en',
+        ogLocale: 'en_US',
+        ogLocaleAlt: 'vi_VN',
+        schemaLang: 'en-US'
+      }
+    };
+
+    function getCurrentLang() {
+      return document.documentElement.lang === 'en' ? 'en' : 'vi';
+    }
+
+    const schemaEl = document.getElementById('jsonld-schema');
+    let schemaData = null;
+    if (schemaEl) {
+      try {
+        schemaData = JSON.parse(schemaEl.textContent);
+      } catch {}
+    }
+
+    function syncSchemaLanguage(lang) {
+      if (!schemaEl || !schemaData) return;
+      const dict = I18N[lang];
+      if (Array.isArray(schemaData['@graph'])) {
+        schemaData['@graph'].forEach(node => {
+          if (node['@type'] === 'ProfilePage') {
+            node.inLanguage = dict.schemaLang;
+            node.url = dict.canonical;
+            node.name = dict.schemaPageName;
+            node.description = dict.schemaPageDesc;
+          } else if (node['@type'] === 'Person') {
+            node.description = dict.personDesc;
+          } else if (node['@type'] === 'BreadcrumbList' && Array.isArray(node.itemListElement)) {
+            if (node.itemListElement[0]) node.itemListElement[0].item = dict.homeUrl;
+            if (node.itemListElement[1]) {
+              node.itemListElement[1].name = dict.breadcrumbAuthor;
+              node.itemListElement[1].item = dict.canonical;
+            }
+          }
+        });
+      }
+      schemaEl.textContent = JSON.stringify(schemaData);
+    }
+
+    function applyLanguage(lang, updateHistory = false) {
+      const normalized = lang === 'en' ? 'en' : 'vi';
+      const dict = I18N[normalized];
+      document.documentElement.lang = normalized;
+      document.title = dict.title;
+
+      const pageHeading = document.getElementById('page-heading');
+      if (pageHeading) pageHeading.textContent = dict.heading;
+
+      const avatarImg = document.getElementById('author-avatar');
+      if (avatarImg) avatarImg.setAttribute('alt', dict.avatarAlt);
+
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute('content', dict.description);
+
+      const ogTitle = document.getElementById('og-title');
+      if (ogTitle) ogTitle.setAttribute('content', dict.title);
+
+      const ogDesc = document.getElementById('og-description');
+      if (ogDesc) ogDesc.setAttribute('content', dict.ogDescription);
+
+      const ogImageAlt = document.getElementById('og-image-alt');
+      if (ogImageAlt) ogImageAlt.setAttribute('content', dict.imageAlt);
+
+      const ogLocale = document.querySelector('meta[property="og:locale"]');
+      if (ogLocale) ogLocale.setAttribute('content', dict.ogLocale);
+
+      const ogLocaleAlt = document.querySelector('meta[property="og:locale:alternate"]');
+      if (ogLocaleAlt) ogLocaleAlt.setAttribute('content', dict.ogLocaleAlt);
+
+      const twTitle = document.getElementById('twitter-title');
+      if (twTitle) twTitle.setAttribute('content', dict.title);
+
+      const twDesc = document.getElementById('twitter-description');
+      if (twDesc) twDesc.setAttribute('content', dict.ogDescription);
+
+      const twImageAlt = document.getElementById('twitter-image-alt');
+      if (twImageAlt) twImageAlt.setAttribute('content', dict.imageAlt);
+
+      const ogUrl = document.getElementById('og-url');
+      if (ogUrl) ogUrl.setAttribute('content', dict.canonical);
+
+      const canonicalLink = document.getElementById('canonical-link');
+      if (canonicalLink) canonicalLink.setAttribute('href', dict.canonical);
+
+      syncSchemaLanguage(normalized);
+
+      document.querySelectorAll('[data-lang]').forEach(el => {
+        el.hidden = el.getAttribute('data-lang') !== normalized;
+      });
+
+      document.querySelectorAll('[data-set-lang]').forEach(btn => {
+        const isActive = btn.getAttribute('data-set-lang') === normalized;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+
+      document.querySelectorAll('.support-copy-btn').forEach(btn => {
+        btn.textContent = btn.dataset.copying ? dict.copied : dict.copyEmail;
+      });
+
+      document.querySelectorAll('td[data-label-vi]').forEach(td => {
+        const label = normalized === 'en'
+          ? td.getAttribute('data-label-en')
+          : td.getAttribute('data-label-vi');
+        if (label) td.setAttribute('data-label', label);
+      });
+
+      const mobileNav = document.querySelector('.mobile-nav');
+      if (mobileNav) mobileNav.setAttribute('aria-label', dict.navQuick);
+
+      const sidebarNav = document.querySelector('.sidebar nav');
+      if (sidebarNav) sidebarNav.setAttribute('aria-label', dict.navToc);
+
+      document.querySelectorAll('.lang-switcher, .mobile-lang-switcher').forEach(el => {
+        el.setAttribute('aria-label', dict.navLang);
+      });
+
+      const backTop = document.getElementById('back-top');
+      if (backTop) {
+        backTop.setAttribute('aria-label', dict.backTop);
+        backTop.setAttribute('title', dict.backTop);
+      }
+
+      try {
+        localStorage.setItem(LANG_STORAGE_KEY, normalized);
+        if (updateHistory) {
+          const url = new URL(window.location.href);
+          if (normalized === 'en') {
+            url.searchParams.set('lang', 'en');
+          } else {
+            url.searchParams.delete('lang');
+          }
+          window.history.replaceState({}, '', url.toString());
+        }
+      } catch {}
+    }
+
+    document.querySelectorAll('[data-set-lang]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyLanguage(btn.getAttribute('data-set-lang'), true);
+      });
+    });
+
+    applyLanguage(getCurrentLang(), false);
+
+    // 1. Sao chép nhanh email liên hệ
+    document.querySelectorAll('.support-copy-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const targetEl = document.getElementById(btn.getAttribute('data-copy'));
+        if (!targetEl) return;
+
+        const text = targetEl.textContent.trim();
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+
+        if (btn.dataset.copyTimer) clearTimeout(Number(btn.dataset.copyTimer));
+
+        btn.dataset.copying = '1';
+        btn.textContent = I18N[getCurrentLang()].copied;
+        btn.style.background = '#059669';
+
+        btn.dataset.copyTimer = String(setTimeout(() => {
+          delete btn.dataset.copying;
+          delete btn.dataset.copyTimer;
+          btn.textContent = I18N[getCurrentLang()].copyEmail;
+          btn.style.background = '';
+        }, 1800));
+      });
+    });
+
+    // 2. Scroll-Spy & Nút cuộn lên đầu trang
+    const sections = document.querySelectorAll('main .card[id]');
+    const mobilePillsContainer = document.getElementById('mobile-pills');
+    const mobileLinks = document.querySelectorAll('#mobile-pills a');
+    const desktopLinks = document.querySelectorAll('#desktop-toc a');
+    const backTopBtn = document.getElementById('back-top');
+    let isManualNav = false;
+    let manualNavTimer = null;
+    let ticking = false;
+
+    mobileLinks.forEach(a => {
+      a.addEventListener('click', () => {
+        isManualNav = true;
+        clearTimeout(manualNavTimer);
+        manualNavTimer = setTimeout(() => { isManualNav = false; }, 650);
+      });
+    });
+
+    function onScrollSpy() {
+      const scrollY = window.scrollY;
+      if (backTopBtn) backTopBtn.classList.toggle('visible', scrollY > 360);
+
+      let currentId = '';
+      const offset = window.innerWidth <= 820 ? 140 : 100;
+      sections.forEach(sec => {
+        if (scrollY >= sec.offsetTop - offset) currentId = sec.id;
+      });
+      if (!currentId && sections.length) currentId = sections[0].id;
+
+      desktopLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === `#${currentId}`);
+      });
+
+      mobileLinks.forEach(a => {
+        const isActive = a.getAttribute('href') === `#${currentId}`;
+        a.classList.toggle('active', isActive);
+        if (isActive && mobilePillsContainer && !isManualNav) {
+          const left = a.offsetLeft - mobilePillsContainer.clientWidth / 2 + a.clientWidth / 2;
+          mobilePillsContainer.scrollTo({ left, behavior: 'smooth' });
+        }
+      });
+    }
+
+    function requestScrollSpy() {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          onScrollSpy();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }
+
+    window.addEventListener('scroll', requestScrollSpy, { passive: true });
+    window.addEventListener('resize', requestScrollSpy, { passive: true });
+    onScrollSpy();
+
+    if (backTopBtn) {
+      backTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+  </script>
+</body>
+</html>

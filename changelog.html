@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <!-- 1. Meta cơ bản & Chuẩn SEO (Google Search Central) -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lịch sử phát triển EncyAuth | Nhật ký phiên bản (Changelog)</title>
+  <meta name="description" content="Nhật ký cập nhật chi tiết các phiên bản của EncyAuth (từ v1.0.0 đến v1.0.8) — Trình xác thực 2 bước (2FA / TOTP) Zero-Knowledge mã nguồn mở do Hoàng Đợi phát triển.">
+
+  <!-- 2. Canonical, Hreflang & Manifest -->
+  <link id="canonical-link" rel="canonical" href="https://encyauth.github.io/changelog.html">
+  <link rel="alternate" hreflang="vi" href="https://encyauth.github.io/changelog.html">
+  <link rel="alternate" hreflang="en" href="https://encyauth.github.io/changelog.html?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://encyauth.github.io/changelog.html">
+  <link rel="manifest" href="/manifest.json">
+
+  <!-- 3. Biểu tượng & Giao diện trình duyệt -->
+  <meta name="theme-color" content="#0d9488">
+  <meta name="application-name" content="EncyAuth">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png">
+
+  <!-- 4. Open Graph (ogp.me) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="EncyAuth">
+  <meta id="og-title" property="og:title" content="Lịch sử phát triển EncyAuth | Nhật ký phiên bản (Changelog)">
+  <meta id="og-description" property="og:description" content="Theo dõi toàn bộ quá trình nâng cấp tính năng, bảo mật Zero-Knowledge và tối ưu hiệu năng của trình xác thực 2 bước EncyAuth qua từng bản phát hành.">
+  <meta id="og-url" property="og:url" content="https://encyauth.github.io/changelog.html">
+  <meta property="og:image" content="https://encyauth.github.io/images/changelog-thumbnail.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1672">
+  <meta property="og:image:height" content="941">
+  <meta id="og-image-alt" property="og:image:alt" content="EncyAuth — Lịch sử phát triển trình xác thực 2 bước (2FA / TOTP)">
+
+  <!-- 5. Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta id="twitter-title" name="twitter:title" content="Lịch sử phát triển EncyAuth | Nhật ký phiên bản (Changelog)">
+  <meta id="twitter-description" name="twitter:description" content="Nhật ký cập nhật chi tiết các phiên bản của EncyAuth từ v1.0.0 đến v1.0.8 — Trình xác thực 2 bước (2FA / TOTP) Zero-Knowledge.">
+  <meta name="twitter:image" content="https://encyauth.github.io/images/changelog-thumbnail.webp">
+  <meta id="twitter-image-alt" name="twitter:image:alt" content="EncyAuth — Lịch sử phát triển trình xác thực 2 bước (2FA / TOTP)">
+
+  <!-- 6. Khởi tạo ngôn ngữ & Đồng bộ Canonical trong <head> -->
+  <script>
+    (function () {
+      var BASE_URL = 'https://encyauth.github.io/changelog.html';
+      var lang = 'vi';
+      try {
+        var params = new URLSearchParams(window.location.search);
+        if (params.has('lang')) {
+          var qLang = (params.get('lang') || '').trim().toLowerCase();
+          lang = qLang === 'vi' ? 'vi' : 'en';
+          if (lang === 'en' && qLang !== 'en') {
+            params.set('lang', 'en');
+            window.history.replaceState({}, '', window.location.pathname + '?' + params.toString() + window.location.hash);
+          }
+        }
+      } catch (e) {}
+
+      document.documentElement.lang = lang;
+      var canonicalEl = document.getElementById('canonical-link');
+      if (canonicalEl) {
+        canonicalEl.href = lang === 'en' ? BASE_URL + '?lang=en' : BASE_URL;
+      }
+    })();
+  </script>
+
+  <!-- 7. Dữ liệu có cấu trúc Schema.org -->
+  <script id="jsonld-schema" type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://encyauth.github.io/#website",
+        "url": "https://encyauth.github.io/",
+        "name": "EncyAuth",
+        "inLanguage": ["vi-VN", "en-US"]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://encyauth.github.io/changelog.html#webpage",
+        "url": "https://encyauth.github.io/changelog.html",
+        "name": "Lịch sử phát triển EncyAuth | Nhật ký phiên bản (Changelog)",
+        "description": "Nhật ký cập nhật chi tiết các phiên bản phát hành của EncyAuth từ v1.0.0 đến v1.0.8.",
+        "inLanguage": "vi-VN",
+        "datePublished": "2026-12-08T00:00:00+07:00",
+        "dateModified": "2026-12-08T00:00:00+07:00",
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://encyauth.github.io/images/changelog-thumbnail.webp",
+          "width": 1672,
+          "height": 941
+        },
+        "isPartOf": {
+          "@id": "https://encyauth.github.io/#website"
+        },
+        "about": {
+          "@id": "https://encyauth.github.io/#software"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Hoàng Đợi",
+          "url": "https://encyauth.github.io/author.html"
+        },
+        "breadcrumb": {
+          "@id": "https://encyauth.github.io/changelog.html#breadcrumb"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://encyauth.github.io/#software",
+        "name": "EncyAuth",
+        "softwareVersion": "v1.0.8",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Web, Android, iOS, Windows, macOS, Linux",
+        "inLanguage": "vi-VN",
+        "license": "https://opensource.org/license/mit",
+        "codeRepository": "https://github.com/encyauth/encyauth.github.io",
+        "downloadUrl": "https://github.com/encyauth/encyauth.github.io/releases",
+        "releaseNotes": "https://encyauth.github.io/changelog.html",
+        "url": "https://encyauth.github.io/",
+        "image": "https://encyauth.github.io/images/changelog-thumbnail.webp",
+        "isAccessibleForFree": true,
+        "author": {
+          "@type": "Person",
+          "name": "Hoàng Đợi",
+          "url": "https://encyauth.github.io/author.html"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://encyauth.github.io/changelog.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "EncyAuth",
+            "item": "https://encyauth.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Lịch sử phát triển",
+            "item": "https://encyauth.github.io/changelog.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="/libs/style.css">
+</head>
+<body>
+
+  <header class="hero" id="top">
+    <div class="hero-topbar">
+      <div class="lang-switcher" role="group" aria-label="Chuyển đổi ngôn ngữ">
+        <button type="button" class="lang-btn" data-set-lang="vi">🇻🇳 Tiếng Việt</button>
+        <button type="button" class="lang-btn" data-set-lang="en">🇬🇧 English</button>
+      </div>
+    </div>
+
+    <div class="hero-badge">
+      <span data-lang="vi">Nhật ký phát hành • Mã nguồn mở (MIT) • EncyAuth</span>
+      <span data-lang="en" hidden>Release Notes • Open-Source (MIT) • EncyAuth</span>
+    </div>
+    <h1 id="page-heading">Lịch sử phát triển EncyAuth</h1>
+    <p>
+      <span data-lang="vi">Theo dõi toàn bộ quá trình nâng cấp bảo mật Zero-Knowledge, mở rộng đa ngôn ngữ, tối ưu hiệu năng và cải thiện trải nghiệm người dùng của EncyAuth qua từng phiên bản.</span>
+      <span data-lang="en" hidden>Track every Zero-Knowledge security upgrade, multi-language expansion, performance optimization, and user experience improvement across EncyAuth releases.</span>
+    </p>
+    <div class="hero-meta">
+      <span data-lang="vi">Phiên bản mới nhất: v1.0.8 (08/12/2026) • Phát triển bởi Hoàng Đợi</span>
+      <span data-lang="en" hidden>Latest Release: v1.0.8 (2026-12-08) • Developed by Hoàng Đợi</span>
+    </div>
+  </header>
+
+  <!-- Thanh điều hướng nhanh ghim cố định trên Mobile -->
+  <nav class="mobile-nav" aria-label="Điều hướng nhanh">
+    <div class="mobile-nav-top">
+      <span class="mobile-nav-title">
+        <span data-lang="vi">Lịch sử phát triển</span>
+        <span data-lang="en" hidden>Changelog</span>
+      </span>
+      <div class="mobile-lang-switcher" role="group" aria-label="Chuyển đổi ngôn ngữ">
+        <button type="button" class="lang-btn" data-set-lang="vi">VI</button>
+        <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+      </div>
+    </div>
+    <div class="mobile-pills" id="mobile-pills">
+      <a href="#v1-0-8">v1.0.8</a>
+      <a href="#v1-0-7">v1.0.7</a>
+      <a href="#v1-0-6">v1.0.6</a>
+      <a href="#v1-0-5">v1.0.5</a>
+      <a href="#v1-0-4">v1.0.4</a>
+      <a href="#v1-0-3">v1.0.3</a>
+      <a href="#v1-0-2">v1.0.2</a>
+      <a href="#v1-0-1">v1.0.1</a>
+      <a href="#v1-0-0">v1.0.0</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Mục lục điều hướng (Desktop) -->
+    <aside class="sidebar">
+      <nav aria-label="Danh sách phiên bản">
+        <h2>
+          <span data-lang="vi">Các phiên bản phát hành</span>
+          <span data-lang="en" hidden>Release Versions</span>
+        </h2>
+        <ul class="toc" id="desktop-toc">
+          <li><a href="#v1-0-8"><span data-lang="vi">v1.0.8 — 08/12/2026 (Mới nhất)</span><span data-lang="en" hidden>v1.0.8 — 2026-12-08 (Latest)</span></a></li>
+          <li><a href="#v1-0-7"><span data-lang="vi">v1.0.7 — 03/12/2026</span><span data-lang="en" hidden>v1.0.7 — 2026-12-03</span></a></li>
+          <li><a href="#v1-0-6"><span data-lang="vi">v1.0.6 — 16/11/2026</span><span data-lang="en" hidden>v1.0.6 — 2026-11-16</span></a></li>
+          <li><a href="#v1-0-5"><span data-lang="vi">v1.0.5 — 26/10/2026</span><span data-lang="en" hidden>v1.0.5 — 2026-10-26</span></a></li>
+          <li><a href="#v1-0-4"><span data-lang="vi">v1.0.4 — 17/10/2026</span><span data-lang="en" hidden>v1.0.4 — 2026-10-17</span></a></li>
+          <li><a href="#v1-0-3"><span data-lang="vi">v1.0.3 — 06/10/2026</span><span data-lang="en" hidden>v1.0.3 — 2026-10-06</span></a></li>
+          <li><a href="#v1-0-2"><span data-lang="vi">v1.0.2 — 06/10/2026</span><span data-lang="en" hidden>v1.0.2 — 2026-10-06</span></a></li>
+          <li><a href="#v1-0-1"><span data-lang="vi">v1.0.1 — 30/09/2026</span><span data-lang="en" hidden>v1.0.1 — 2026-09-30</span></a></li>
+          <li><a href="#v1-0-0"><span data-lang="vi">v1.0.0 — 25/09/2026</span><span data-lang="en" hidden>v1.0.0 — 2026-09-25</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="/" class="sidebar-ext-link" data-lang="vi">
+          <span>Mở ứng dụng EncyAuth</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
+          <span>Open EncyAuth App</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/about.html" class="sidebar-ext-link" data-lang="vi">
+          <span>Giới thiệu EncyAuth</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/about.html?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
+          <span>About EncyAuth</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="https://github.com/encyauth/encyauth.github.io/releases" target="_blank" rel="noopener noreferrer" class="sidebar-ext-link" data-lang="vi">
+          <span>Tải bản phát hành (GitHub)</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a href="https://github.com/encyauth/encyauth.github.io/releases" target="_blank" rel="noopener noreferrer" class="sidebar-ext-link" data-lang="en" hidden>
+          <span>GitHub Releases</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a href="/deployment-guide.html" class="sidebar-ext-link" data-lang="vi">
+          <span>Hướng dẫn tự cài đặt</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/deployment-guide.html?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
+          <span>Deployment Guide</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/policy.html" class="sidebar-ext-link" data-lang="vi">
+          <span>Chính sách &amp; Điều khoản</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/policy.html?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
+          <span>Policy &amp; Terms</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/faq.html" class="sidebar-ext-link" data-lang="vi">
+          <span>Câu hỏi thường gặp</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/faq.html?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
+          <span>Frequently Asked Questions</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/author.html" class="sidebar-ext-link" data-lang="vi">
+          <span>Tác giả Hoàng Đợi</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/author.html?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
+          <span>Author Hoàng Đợi</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Nội dung chính -->
+    <main class="content">
+      <article class="doc-article">
+
+        <!-- Ảnh bìa Lịch sử phát triển EncyAuth -->
+        <figure class="article-cover">
+          <img
+            id="changelog-hero-image"
+            src="/images/changelog-thumbnail.webp"
+            alt="EncyAuth — Lịch sử phát triển trình xác thực 2 bước (2FA / TOTP)"
+            width="1672"
+            height="941"
+            fetchpriority="high"
+            decoding="sync">
+          <figcaption>
+            <span data-lang="vi">EncyAuth — Nhật ký cập nhật và các cột mốc phát triển trình xác thực 2 bước (2FA / TOTP) Zero-Knowledge.</span>
+            <span data-lang="en" hidden>EncyAuth — Release history and development milestones for the Zero-Knowledge 2FA / TOTP authenticator.</span>
+          </figcaption>
+        </figure>
+
+        <!-- Tóm tắt bản phát hành mới nhất -->
+        <div class="callout info">
+          <div data-lang="vi">
+            <span class="callout-title">Bản phát hành mới nhất — EncyAuth v1.0.8 (08/12/2026):</span>
+            Nâng cấp các lớp bảo mật cốt lõi, tối ưu hiệu suất giải mã và hiển thị, đồng thời chính thức phát hành mã nguồn mở theo giấy phép MIT. Xem danh sách bản dựng tại <a href="https://github.com/encyauth/encyauth.github.io/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>.
+          </div>
+          <div data-lang="en" hidden>
+            <span class="callout-title">Latest Release — EncyAuth v1.0.8 (2026-12-08):</span>
+            Upgraded core security layers, optimized decryption and rendering performance, and officially released the source code under the MIT License. Browse release packages on <a href="https://github.com/encyauth/encyauth.github.io/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>.
+          </div>
+        </div>
+
+        <!-- v1.0.8 -->
+        <section class="card" id="v1-0-8" aria-labelledby="heading-v1-0-8">
+          <div class="step-header">
+            <div class="step-num" aria-hidden="true">1</div>
+            <h2 id="heading-v1-0-8">
+              <span data-lang="vi">Phiên bản v1.0.8 — 08/12/2026 (Mới nhất)</span>
+              <span data-lang="en" hidden>Version v1.0.8 — 2026-12-08 (Latest)</span>
+            </h2>
+          </div>
+
+          <ul>
+            <li>
+              <span data-lang="vi"><strong>Nâng cấp bảo mật:</strong> Củng cố cơ chế bảo vệ phiên làm việc, kiểm soát chặt chẽ dữ liệu nhạy cảm và tăng cường an toàn tổng thể cho kho mã xác thực.</span>
+              <span data-lang="en" hidden><strong>Security Upgrade:</strong> Hardened session protection mechanisms, tightened sensitive data handling, and strengthened overall security for the authenticator vault.</span>
+            </li>
+            <li>
+              <span data-lang="vi"><strong>Tối ưu hiệu suất:</strong> Cải thiện tốc độ giải mã khóa, rút ngắn thời gian hiển thị danh sách tài khoản và giảm thiểu độ trễ khi khởi chạy ứng dụng.</span>
+              <span data-lang="en" hidden><strong>Performance Optimization:</strong> Improved key decryption speed, shortened account list rendering time, and reduced application startup latency.</span>
+            </li>
+            <li>
+              <span data-lang="vi"><strong>Chia sẻ mã nguồn mở (Giấy phép MIT):</strong> Công khai toàn bộ mã nguồn dự án theo giấy phép MIT, cho phép cộng đồng tự do kiểm tra bảo mật, đóng góp và tự triển khai.</span>
+              <span data-lang="en" hidden><strong>Open-Source Release (MIT License):</strong> Published the entire project source code under the MIT License, enabling the community to freely audit security, contribute, and self-deploy.</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- v1.0.7 -->
+        <section class="card" id="v1-0-7" aria-labelledby="heading-v1-0-7">
+          <div class="step-header">
+            <div class="step-num" aria-hidden="true">2</div>
+            <h2 id="heading-v1-0-7">
+              <span data-lang="vi">Phiên bản v1.0.7 — 03/12/2026</span>
+              <span data-lang="en" hidden>Version v1.0.7 — 2026-12-03</span>
+            </h2>
+          </div>
+
+          <ul>
+            <li>
+              <span data-lang="vi"><strong>Hỗ trợ đa ngôn ngữ:</strong> Tích hợp 12 ngôn ngữ gồm Tiếng Việt (mặc định), English (US), 日本語, ไทย, 한국어, Français, Dansk, 简体中文, ខ្មែរ, ລາວ, हिन्दी và Русский.</span>
+              <span data-lang="en" hidden><strong>Multi-Language Support:</strong> Integrated 12 languages including Vietnamese (default), English (US), 日本語, ไทย, 한국어, Français, Dansk, 简体中文, ខ្មែរ, ລາວ, हिन्दी, and Русский.</span>
+            </li>
+            <li>
+              <span data-lang="vi"><strong>Tăng cường bảo mật:</strong> Củng cố an toàn dữ liệu và các cơ chế bảo vệ phiên làm việc nhằm giảm thiểu rủi ro truy cập trái phép.</span>
+              <span data-lang="en" hidden><strong>Enhanced Security:</strong> Hardened data protection and session safeguards to minimize unauthorized access risks.</span>
+            </li>
+            <li>
+              <span data-lang="vi"><strong>Tối ưu trải nghiệm:</strong> Tinh chỉnh luồng thao tác và giao diện phản hồi giúp sử dụng mượt mà, trực quan hơn trong quá trình quản lý mã 2FA.</span>
+              <span data-lang="en" hidden><strong>Refined User Experience:</strong> Polished interaction flows and responsive UI feedback for smoother, more intuitive 2FA code management.</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- v1.0.6 -->
+        <section class="card" id="v1-0-6" aria-labelledby="heading-v1-0-6">
+          <div class="step-header">
+            <div class="step-num" aria-hidden="true">3</div>
+            <h2 id="heading-v1-0-6">
+              <span data-lang="vi">Phiên bản v1.0.6 — 16/11/2026</span>
+              <span data-lang="en" hidden>Version v1.0.6 — 2026-11-16</span>
+            </h2>
+          </div>
+
+          <ul>
+            <li>
+              <span data-lang="vi"><strong>Thanh thời gian siêu mượt:</strong> Hiệu ứng đếm ngược giờ đây chạy trơn tru tuyệt đối, khắc phục hoàn toàn tình trạng giật lag kể cả trên điện thoại đời cũ.</span>
+              <span data-lang="en" hidden><strong>Ultra-Smooth Countdown Timer:</strong> Optimized the countdown animation for silky-smooth rendering, eliminating stutter even on older smartphones.</span>
+            </li>
+            <li>
+              <span data-lang="vi"><strong>Tiết kiệm RAM và Pin:</strong> Tự động dọn dẹp các tác vụ ngầm khi bạn ẩn hoặc đóng mã 2FA, giúp ứng dụng nhẹ hơn và không bị đơ khi sử dụng lâu.</span>
+              <span data-lang="en" hidden><strong>RAM &amp; Battery Optimization:</strong> Automatically cleans up background timers and tasks when hiding or closing 2FA codes, keeping the app lightweight during extended sessions.</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- v1.0.5 -->
+        <section class="card" id="v1-0-5" aria-labelledby="heading-v1-0-5">
+          <div class="step-header">
+            <div class="step-num" aria-hidden="true">4</div>
+            <h2 id="heading-v1-0-5">
+              <span data-lang="vi">Phiên bản v1.0.5 — 26/10/2026</span>
+              <span data-lang="en" hidden>Version v1.0.5 — 2026-10-26</span>
+            </h2>
+          </div>
+
+          <ul>
+            <li>
+              <span data-lang="vi"><strong>Tối ưu hóa hiệu suất:</strong> Cải thiện tốc độ xử lý, giảm thời gian phản hồi của giao diện và tối ưu tài nguyên hệ thống.</span>
+              <span data-lang="en" hidden><strong>Performance Optimization:</strong> Improved processing speed, reduced UI response latency, and lowered system resource usage.</span>
+            </li>
+            <li>
+              <span data-lang="vi"><strong>Sửa lỗi nhỏ:</strong> Khắc phục một số vấn đề nhỏ phát sinh liên quan đến hiển thị và quá trình đồng bộ dữ liệu.</span>
+              <span data-lang="en" hidden><strong>Minor Bug Fixes:</strong> Resolved minor rendering glitches and data synchronization edge cases.</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- v1.0.4 -->
+        <section class="card" id="v1-0-4" aria-labelledby="heading-v1-0-4">
+          <div class="step-header">
+            <div class="step-num" aria-hidden="true">5</div>
+            <h2 id="heading-v1-0-4">
+              <span data-lang="vi">Phiên bản v1.0.4 — 17/10/2026</span>
+              <span data-lang="en" hidden>Version v1.0.4 — 2026-10-17</span>
+            </h2>
+          </div>
+
+          <ul>
+            <li>
+              <span data-lang="vi"><strong>Tự động sao lưu đám mây:</strong> Hệ thống sẽ tự động tạo và mã hóa bản sao lưu đẩy lên Cloud Storage ngay sau khi Thêm hoặc Sửa tài khoản (nếu có mạng).</span>
+              <span data-lang="en" hidden><strong>Automated Cloud Backup:</strong> Automatically generates and uploads an encrypted backup snapshot to Cloud Storage immediately after adding or editing an account (when online).</span>
+            </li>
+            <li>
+              <span data-lang="vi"><strong>Nâng cấp bảo mật cốt lõi:</strong> Bắt buộc ứng dụng chạy trên môi trường mã hóa (HTTPS/Secure Context). Khi ứng dụng khóa, tự động đóng mọi Modal nhạy cảm và xóa sạch dữ liệu đang nhập dở.</span>
+              <span data-lang="en" hidden><strong>Core Security Hardening:</strong> Enforces encrypted execution (HTTPS/Secure Context). Upon vault lock, automatically closes all sensitive modals and wipes in-progress form inputs.</span>
+            </li>
+            <li>
+              <span data-lang="vi"><strong>Tăng cường độ ổn định (Fallback):</strong> Bổ sung cơ chế dự phòng cho bộ nhớ cache của Firestore và chức năng sao chép (Clipboard), giúp ứng dụng hoạt động trơn tru ngay cả trong Chế độ ẩn danh hoặc trình duyệt chặn quyền.</span>
+              <span data-lang="en" hidden><strong>Resilience &amp; Fallbacks:</strong> Added fallback handling for Firestore local cache and Clipboard copy actions, ensuring smooth operation even in Private/Incognito mode or restricted browser environments.</span>
+            </li>
+            <li>
+              <span data-lang="vi"><strong>Tối ưu hóa UX/UI:</strong> Hỗ trợ mã TOTP chu kỳ động, màn hình chặn thông minh khi khởi động không có mạng, và tự động ẩn/hiện các công cụ tùy theo trạng thái dữ liệu người dùng.</span>
+              <span data-lang="en" hidden><strong>UX/UI Improvements:</strong> Added support for dynamic TOTP periods, a smart offline startup notice screen, and context-aware toolbar visibility based on vault state.</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- v1.0.3 -->
+        <section class="card" id="v1-0-3" aria-labelledby="heading-v1-0-3">
+          <div class="step-header">
+            <div class="step-num" aria-hidden="true">6</div>
+            <h2 id="heading-v1-0-3">
+              <span data-lang="vi">Phiên bản v1.0.3 — 06/10/2026</span>
+              <span data-lang="en" hidden>Version v1.0.3 — 2026-10-06</span>
+            </h2>
+          </div>
+
+          <ul>
+            <li>
+              <span data-lang="vi"><strong>Khắc phục hiệu ứng thanh tiến trình (Progress Bar):</strong> Tắt chuyển động phản hồi khi thanh tiến trình TOTP reset về mốc 30 giây, giúp loại bỏ hoàn toàn hiện tượng giật ngược (glitch).</span>
+              <span data-lang="en" hidden><strong>Progress Bar Reset Fix:</strong> Disabled CSS transition when the TOTP progress bar resets to 30 seconds, completely eliminating the backward-snap visual glitch.</span>
+            </li>
+            <li>
+              <span data-lang="vi"><strong>Tự động chuẩn hóa dữ liệu nhập:</strong> Hỗ trợ tự động chuyển chữ hoa và loại bỏ khoảng trắng thừa ngay khi người dùng gõ hoặc dán mã Secret Key.</span>
+              <span data-lang="en" hidden><strong>Automatic Input Normalization:</strong> Automatically uppercases characters and strips extraneous whitespace as you type or paste a Secret Key.</span>
+            </li>
+            <li>
+              <span data-lang="vi"><strong>Cải thiện trải nghiệm đóng/mở Modal:</strong> Xử lý sạch sẽ trạng thái gợi ý mật khẩu và làm gọn logic kiểm tra schema dữ liệu.</span>
+              <span data-lang="en" hidden><strong>Cleaner Modal Lifecycle:</strong> Properly resets password hint states and streamlines data schema validation logic when opening or closing modals.</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- v1.0.2 -->
+        <section class="card" id="v1-0-2" aria-labelledby="heading-v1-0-2">
+          <div class="step-header">
+            <div class="step-num" aria-hidden="true">7</div>
+            <h2 id="heading-v1-0-2">
+              <span data-lang="vi">Phiên bản v1.0.2 — 06/10/2026</span>
+              <span data-lang="en" hidden>Version v1.0.2 — 2026-10-06</span>
+            </h2>
+          </div>
+
+          <ul>
+            <li>
+              <span data-lang="vi"><strong>Nâng cấp bảo mật:</strong> Tăng cường số vòng lặp PBKDF2 (iterations) nhằm tối ưu hóa khả năng chống brute-force cho Mật khẩu chính.</span>
+              <span data-lang="en" hidden><strong>Security Upgrade:</strong> Increased PBKDF2 iteration count to strengthen Master Password resistance against brute-force attacks.</span>
+            </li>
+            <li>
+              <span data-lang="vi"><strong>Tối ưu hóa hiệu suất:</strong> Cải tiến tốc độ giải mã dữ liệu và dọn dẹp bộ nhớ đệm hiệu quả hơn, giúp ứng dụng mượt mà hơn khi thao tác số lượng lớn tài khoản.</span>
+              <span data-lang="en" hidden><strong>Performance Optimization:</strong> Accelerated data decryption and improved cache cleanup for smoother handling of vaults with many accounts.</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- v1.0.1 -->
+        <section class="card" id="v1-0-1" aria-labelledby="heading-v1-0-1">
+          <div class="step-header">
+            <div class="step-num" aria-hidden="true">8</div>
+            <h2 id="heading-v1-0-1">
+              <span data-lang="vi">Phiên bản v1.0.1 — 30/09/2026</span>
+              <span data-lang="en" hidden>Version v1.0.1 — 2026-09-30</span>
+            </h2>
+          </div>
+
+          <ul>
+            <li>
+              <span data-lang="vi"><strong>Tối ưu hóa hiển thị mã TOTP:</strong> Nâng cấp giao diện hiển thị mã xác thực 2 bước với định dạng chữ số lớn, rõ ràng và dễ nhìn hơn.</span>
+              <span data-lang="en" hidden><strong>Enhanced TOTP Code Display:</strong> Upgraded the 2FA code layout with larger, crisper digit formatting for effortless readability.</span>
+            </li>
+            <li>
+              <span data-lang="vi"><strong>Cải thiện hiệu năng Service Worker:</strong> Tinh chỉnh cơ chế cache và quản lý bộ nhớ đệm giúp ứng dụng tải nhanh hơn khi ngoại tuyến.</span>
+              <span data-lang="en" hidden><strong>Service Worker Performance:</strong> Tuned caching strategies and asset storage for faster offline startup.</span>
+            </li>
+            <li>
+              <span data-lang="vi"><strong>Sửa lỗi nhỏ:</strong> Khắc phục các vấn đề liên quan đến việc đồng bộ trạng thái chờ (Loader) và tối ưu hóa trải nghiệm trên các dòng điện thoại di động màn hình nhỏ.</span>
+              <span data-lang="en" hidden><strong>Minor Bug Fixes:</strong> Fixed loading spinner synchronization issues and refined layout responsiveness on compact smartphone screens.</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- v1.0.0 -->
+        <section class="card" id="v1-0-0" aria-labelledby="heading-v1-0-0">
+          <div class="step-header">
+            <div class="step-num" aria-hidden="true">9</div>
+            <h2 id="heading-v1-0-0">
+              <span data-lang="vi">Phiên bản v1.0.0 — 25/09/2026 (Phát hành đầu tiên)</span>
+              <span data-lang="en" hidden>Version v1.0.0 — 2026-09-25 (Initial Release)</span>
+            </h2>
+          </div>
+
+          <ul>
+            <li>
+              <span data-lang="vi"><strong>Kiến trúc bảo mật Zero-Knowledge:</strong> Khóa bí mật (Secret Key) được mã hóa AES-256 an toàn ngay trên thiết bị bằng Mật khẩu chính trước khi đồng bộ lên đám mây.</span>
+              <span data-lang="en" hidden><strong>Zero-Knowledge Security Architecture:</strong> Secret keys are encrypted client-side with AES-256 using your Master Password prior to cloud synchronization.</span>
+            </li>
+            <li>
+              <span data-lang="vi"><strong>Tích hợp sinh mã TOTP:</strong> Hỗ trợ tạo mã xác thực 2 bước chuẩn xác theo thời gian thực nhờ tích hợp thư viện OTPAuth mạnh mẽ.</span>
+              <span data-lang="en" hidden><strong>Real-Time TOTP Generation:</strong> Generates accurate, standards-compliant two-factor authentication codes powered by the bundled OTPAuth library.</span>
+            </li>
+            <li>
+              <span data-lang="vi"><strong>Hoạt động ngoại tuyến 100%:</strong> Cho phép xem và sinh mã 2FA mượt mà ngay cả khi thiết bị mất kết nối mạng hoàn toàn.</span>
+              <span data-lang="en" hidden><strong>100% Offline Capability:</strong> View entries and generate 2FA codes seamlessly even when completely disconnected from the internet.</span>
+            </li>
+            <li>
+              <span data-lang="vi"><strong>Trải nghiệm PWA hoàn chỉnh:</strong> Hỗ trợ cài đặt trực tiếp vào màn hình chính điện thoại (Android &amp; iOS) với đầy đủ Service Worker và Manifest.</span>
+              <span data-lang="en" hidden><strong>Full PWA Experience:</strong> Installable directly onto mobile home screens (Android &amp; iOS) with complete Service Worker and Web App Manifest support.</span>
+            </li>
+          </ul>
+        </section>
+
+      </article>
+    </main>
+  </div>
+
+  <button type="button" class="back-top" id="back-top" aria-label="Cuộn lên đầu trang" title="Lên đầu trang">↑</button>
+
+  <footer class="site-footer">
+    <div class="footer-inner" data-lang="vi">
+      <div class="footer-brand">
+        <strong>EncyAuth</strong> — Trình xác thực 2 bước (2FA / TOTP) • Phát triển bởi <strong><a href="/author.html">Hoàng Đợi</a></strong>
+      </div>
+      <nav class="footer-nav" aria-label="Liên kết chân trang">
+        <a href="/">Ứng dụng</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/about.html">Giới thiệu</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="https://github.com/encyauth/encyauth.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/deployment-guide.html">Triển khai</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/policy.html">Bảo mật</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/faq.html">Hỏi đáp</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/author.html">Tác giả</a>
+      </nav>
+    </div>
+
+    <div class="footer-inner" data-lang="en" hidden>
+      <div class="footer-brand">
+        <strong>EncyAuth</strong> — 2FA / TOTP Authenticator • Developed by <strong><a href="/author.html?lang=en">Hoàng Đợi</a></strong>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="/?lang=en">App</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/about.html?lang=en">About</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="https://github.com/encyauth/encyauth.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/deployment-guide.html?lang=en">Deployment</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/policy.html?lang=en">Privacy</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/faq.html?lang=en">FAQ</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/author.html?lang=en">Author</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // 0. Quản lý chuyển đổi ngôn ngữ & đồng bộ thẻ SEO động (VI / EN)
+    const LANG_STORAGE_KEY = 'encyauth_docs_lang';
+
+    const I18N = {
+      vi: {
+        title: 'Lịch sử phát triển EncyAuth | Nhật ký phiên bản (Changelog)',
+        heading: 'Lịch sử phát triển EncyAuth',
+        description: 'Nhật ký cập nhật chi tiết các phiên bản của EncyAuth (từ v1.0.0 đến v1.0.8) — Trình xác thực 2 bước (2FA / TOTP) Zero-Knowledge mã nguồn mở do Hoàng Đợi phát triển.',
+        ogDescription: 'Theo dõi toàn bộ quá trình nâng cấp tính năng, bảo mật Zero-Knowledge và tối ưu hiệu năng của trình xác thực 2 bước EncyAuth qua từng bản phát hành.',
+        imageAlt: 'EncyAuth — Lịch sử phát triển trình xác thực 2 bước (2FA / TOTP)',
+        schemaPageName: 'Lịch sử phát triển EncyAuth | Nhật ký phiên bản (Changelog)',
+        schemaPageDesc: 'Nhật ký cập nhật chi tiết các phiên bản phát hành của EncyAuth từ v1.0.0 đến v1.0.8.',
+        breadcrumbLabel: 'Lịch sử phát triển',
+        canonical: 'https://encyauth.github.io/changelog.html',
+        homeUrl: 'https://encyauth.github.io/',
+        ogLocale: 'vi_VN',
+        ogLocaleAlt: 'en_US',
+        schemaLang: 'vi-VN',
+        backTop: 'Cuộn lên đầu trang',
+        navQuick: 'Điều hướng nhanh',
+        navToc: 'Danh sách phiên bản',
+        navLang: 'Chuyển đổi ngôn ngữ'
+      },
+      en: {
+        title: 'EncyAuth Changelog | Release Notes & Version History',
+        heading: 'EncyAuth Development History',
+        description: 'Detailed release notes for EncyAuth (v1.0.0 through v1.0.8) — Open-source Zero-Knowledge 2FA / TOTP authenticator developed by Hoàng Đợi.',
+        ogDescription: 'Explore every feature addition, Zero-Knowledge security hardening, and performance optimization across EncyAuth releases.',
+        imageAlt: 'EncyAuth — 2FA / TOTP Authenticator Release History',
+        schemaPageName: 'EncyAuth Changelog | Release Notes & Version History',
+        schemaPageDesc: 'Detailed release notes and version history for EncyAuth from v1.0.0 to v1.0.8.',
+        breadcrumbLabel: 'Changelog',
+        canonical: 'https://encyauth.github.io/changelog.html?lang=en',
+        homeUrl: 'https://encyauth.github.io/?lang=en',
+        ogLocale: 'en_US',
+        ogLocaleAlt: 'vi_VN',
+        schemaLang: 'en-US',
+        backTop: 'Scroll to top',
+        navQuick: 'Quick Navigation',
+        navToc: 'Release Versions',
+        navLang: 'Language Switcher'
+      }
+    };
+
+    function getCurrentLang() {
+      return document.documentElement.lang === 'en' ? 'en' : 'vi';
+    }
+
+    const schemaEl = document.getElementById('jsonld-schema');
+    let schemaData = null;
+    if (schemaEl) {
+      try {
+        schemaData = JSON.parse(schemaEl.textContent);
+      } catch {}
+    }
+
+    function syncSchemaLanguage(lang) {
+      if (!schemaEl || !schemaData) return;
+      const dict = I18N[lang];
+      if (Array.isArray(schemaData['@graph'])) {
+        schemaData['@graph'].forEach(node => {
+          if (node['@type'] === 'WebPage') {
+            node.inLanguage = dict.schemaLang;
+            node.url = dict.canonical;
+            node.name = dict.schemaPageName;
+            node.description = dict.schemaPageDesc;
+          } else if (node['@type'] === 'SoftwareApplication') {
+            node.inLanguage = dict.schemaLang;
+            node.url = dict.homeUrl;
+            node.releaseNotes = dict.canonical;
+          } else if (node['@type'] === 'BreadcrumbList' && Array.isArray(node.itemListElement)) {
+            if (node.itemListElement[0]) node.itemListElement[0].item = dict.homeUrl;
+            if (node.itemListElement[1]) {
+              node.itemListElement[1].name = dict.breadcrumbLabel;
+              node.itemListElement[1].item = dict.canonical;
+            }
+          }
+        });
+      }
+      schemaEl.textContent = JSON.stringify(schemaData);
+    }
+
+    function applyLanguage(lang, updateHistory = false) {
+      const normalized = lang === 'en' ? 'en' : 'vi';
+      const dict = I18N[normalized];
+      document.documentElement.lang = normalized;
+      document.title = dict.title;
+
+      const pageHeading = document.getElementById('page-heading');
+      if (pageHeading) pageHeading.textContent = dict.heading;
+
+      const changelogHeroImage = document.getElementById('changelog-hero-image');
+      if (changelogHeroImage) changelogHeroImage.setAttribute('alt', dict.imageAlt);
+
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute('content', dict.description);
+
+      const ogTitle = document.getElementById('og-title');
+      if (ogTitle) ogTitle.setAttribute('content', dict.title);
+
+      const ogDesc = document.getElementById('og-description');
+      if (ogDesc) ogDesc.setAttribute('content', dict.ogDescription);
+
+      const ogImageAlt = document.getElementById('og-image-alt');
+      if (ogImageAlt) ogImageAlt.setAttribute('content', dict.imageAlt);
+
+      const ogLocale = document.querySelector('meta[property="og:locale"]');
+      if (ogLocale) ogLocale.setAttribute('content', dict.ogLocale);
+
+      const ogLocaleAlt = document.querySelector('meta[property="og:locale:alternate"]');
+      if (ogLocaleAlt) ogLocaleAlt.setAttribute('content', dict.ogLocaleAlt);
+
+      const twTitle = document.getElementById('twitter-title');
+      if (twTitle) twTitle.setAttribute('content', dict.title);
+
+      const twDesc = document.getElementById('twitter-description');
+      if (twDesc) twDesc.setAttribute('content', dict.ogDescription);
+
+      const twImageAlt = document.getElementById('twitter-image-alt');
+      if (twImageAlt) twImageAlt.setAttribute('content', dict.imageAlt);
+
+      const ogUrl = document.getElementById('og-url');
+      if (ogUrl) ogUrl.setAttribute('content', dict.canonical);
+
+      const canonicalLink = document.getElementById('canonical-link');
+      if (canonicalLink) canonicalLink.setAttribute('href', dict.canonical);
+
+      syncSchemaLanguage(normalized);
+
+      document.querySelectorAll('[data-lang]').forEach(el => {
+        el.hidden = el.getAttribute('data-lang') !== normalized;
+      });
+
+      document.querySelectorAll('[data-set-lang]').forEach(btn => {
+        const isActive = btn.getAttribute('data-set-lang') === normalized;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+
+      const mobileNav = document.querySelector('.mobile-nav');
+      if (mobileNav) mobileNav.setAttribute('aria-label', dict.navQuick);
+
+      const sidebarNav = document.querySelector('.sidebar nav');
+      if (sidebarNav) sidebarNav.setAttribute('aria-label', dict.navToc);
+
+      document.querySelectorAll('.lang-switcher, .mobile-lang-switcher').forEach(el => {
+        el.setAttribute('aria-label', dict.navLang);
+      });
+
+      const backTop = document.getElementById('back-top');
+      if (backTop) {
+        backTop.setAttribute('aria-label', dict.backTop);
+        backTop.setAttribute('title', dict.backTop);
+      }
+
+      try {
+        localStorage.setItem(LANG_STORAGE_KEY, normalized);
+        if (updateHistory) {
+          const url = new URL(window.location.href);
+          if (normalized === 'en') {
+            url.searchParams.set('lang', 'en');
+          } else {
+            url.searchParams.delete('lang');
+          }
+          window.history.replaceState({}, '', url.toString());
+        }
+      } catch {}
+    }
+
+    document.querySelectorAll('[data-set-lang]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyLanguage(btn.getAttribute('data-set-lang'), true);
+      });
+    });
+
+    applyLanguage(getCurrentLang(), false);
+
+    // 1. Scroll-Spy & Nút cuộn lên đầu trang
+    const sections = document.querySelectorAll('main .card[id]');
+    const mobilePillsContainer = document.getElementById('mobile-pills');
+    const mobileLinks = document.querySelectorAll('#mobile-pills a');
+    const desktopLinks = document.querySelectorAll('#desktop-toc a');
+    const backTopBtn = document.getElementById('back-top');
+    let isManualNav = false;
+    let manualNavTimer = null;
+    let ticking = false;
+
+    mobileLinks.forEach(a => {
+      a.addEventListener('click', () => {
+        isManualNav = true;
+        clearTimeout(manualNavTimer);
+        manualNavTimer = setTimeout(() => { isManualNav = false; }, 650);
+      });
+    });
+
+    function onScrollSpy() {
+      const scrollY = window.scrollY;
+
+      if (backTopBtn) {
+        backTopBtn.classList.toggle('visible', scrollY > 360);
+      }
+
+      let currentId = '';
+      const offset = window.innerWidth <= 820 ? 140 : 100;
+      sections.forEach(sec => {
+        if (scrollY >= sec.offsetTop - offset) {
+          currentId = sec.id;
+        }
+      });
+
+      if (!currentId && sections.length) currentId = sections[0].id;
+
+      desktopLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === `#${currentId}`);
+      });
+
+      mobileLinks.forEach(a => {
+        const isActive = a.getAttribute('href') === `#${currentId}`;
+        a.classList.toggle('active', isActive);
+        if (isActive && mobilePillsContainer && !isManualNav) {
+          const left = a.offsetLeft - mobilePillsContainer.clientWidth / 2 + a.clientWidth / 2;
+          mobilePillsContainer.scrollTo({ left, behavior: 'smooth' });
+        }
+      });
+    }
+
+    function requestScrollSpy() {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          onScrollSpy();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }
+
+    window.addEventListener('scroll', requestScrollSpy, { passive: true });
+    window.addEventListener('resize', requestScrollSpy, { passive: true });
+    onScrollSpy();
+
+    if (backTopBtn) {
+      backTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+  </script>
+</body>
+</html>

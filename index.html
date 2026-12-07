@@ -2,12 +2,12 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <title>EncyAuth - Trình xác thực 2 bước</title>
+  <title>EncyAuth – Trình xác thực 2 bước (2FA/TOTP) Zero-Knowledge</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   
   <meta name="description" content="Ứng dụng lưu trữ và quản lý mã xác thực 2 bước (2FA) an toàn. Dữ liệu được mã hóa chuẩn Zero-Knowledge, tự động đồng bộ và hoạt động mượt mà ngay cả khi ngoại tuyến.">
-  <meta name="keywords" content="2fa, authenticator, otp, encyauth, bảo mật, mã xác thực, xác thực 2 bước, Khóa bảo mật, không cần mạng">
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+  <meta name="google-site-verification" content="getE8yPz16Jxxp3eiIOPJ-nBK-8W_tNhW_DgTPEr8s0" />
   <link rel="canonical" href="https://encyauth.github.io/">
   <link rel="alternate" hreflang="vi" href="https://encyauth.github.io/">
   <link rel="alternate" hreflang="en" href="https://encyauth.github.io/?lang=en">
@@ -24,44 +24,68 @@
   <meta property="og:locale" content="vi_VN">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:image" content="https://encyauth.github.io/icons/icon-512.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
   <meta property="og:image:alt" content="EncyAuth - Trình xác thực 2 bước (2FA/TOTP)">
 
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="EncyAuth – Trình xác thực 2 bước an toàn">
   <meta name="twitter:description" content="Lưu trữ và tạo mã xác thực 2 bước (2FA/TOTP) an toàn tuyệt đối. Mọi thông tin của bạn đều được khóa chặt ngay trên thiết bị.">
   <meta name="twitter:image" content="https://encyauth.github.io/icons/icon-512.png">
+  <meta name="twitter:image:alt" content="EncyAuth - Trình xác thực 2 bước (2FA/TOTP)">
 
   <meta name="theme-color" content="#0d9488">
-  <meta name="version" content="v1.0.7">
+  <meta name="version" content="v1.0.8">
 
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="EncyAuth">
 
   <link rel="manifest" href="/manifest.json">
-  <link rel="apple-touch-icon" href="/icons/icon-180.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png">
   <link rel="icon" type="image/png" href="/icons/icon-32.png" sizes="32x32">
-  <link rel="preload" href="/icons/icon-192.png" as="image">
+  <link rel="preload" href="/icons/icon-192.png" as="image" type="image/png">
 
-  <script type="application/ld+json">
+  <script id="jsonld-webapp" type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "EncyAuth",
-    "url": "https://encyauth.github.io/",
-    "applicationCategory": "SecurityApplication",
-    "operatingSystem": "Any",
-    "inLanguage": ["vi", "en"],
-    "author": {
-      "@type": "Person",
-      "name": "Hoàng Đợi"
-    }
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://encyauth.github.io/#webapp",
+        "name": "EncyAuth",
+        "url": "https://encyauth.github.io/",
+        "description": "Ứng dụng lưu trữ và quản lý mã xác thực 2 bước (2FA) an toàn. Dữ liệu được mã hóa chuẩn Zero-Knowledge, tự động đồng bộ và hoạt động mượt mà ngay cả khi ngoại tuyến.",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript and Web Crypto API",
+        "softwareVersion": "v1.0.8",
+        "inLanguage": ["vi-VN", "en-US"],
+        "image": "https://encyauth.github.io/icons/icon-512.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@id": "https://encyauth.github.io/author.html#person"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://encyauth.github.io/author.html#person",
+        "name": "Hoàng Đợi",
+        "url": "https://encyauth.github.io/author.html"
+      }
+    ]
   }
   </script>
 
   <link href="/libs/tailwind.min.css" rel="stylesheet">
   <script src="/libs/lucide.min.js" defer></script>
-  <script src="/libs/otpauth.umd.min.js"></script>
+  <script src="/libs/otpauth.umd.min.js" defer></script>
 </head>
 <body>
 
@@ -118,7 +142,7 @@
       <img src="/icons/icon-192.png" alt="EncyAuth Logo" class="w-full h-full block rounded-[24%] drop-shadow-md">
     </div>
     <div class="font-black text-[20px] mt-3 tracking-wide">EncyAuth</div>
-    <div class="opacity-80 mt-1.5 text-sm"><span data-i18n="splash.versionLabel">Phiên bản:</span> <b id="splashVersion">v1.0.7</b></div>
+    <div class="opacity-80 mt-1.5 text-sm"><span data-i18n="splash.versionLabel">Phiên bản:</span> <b id="splashVersion">v1.0.8</b></div>
   </div>
 
   <!-- Main App Wrapper -->
@@ -504,7 +528,7 @@
 
   <script type="module">
     const APP_CONFIG = {
-      meta: { version: 'v1.0.7', appName: 'EncyAuth' },
+      meta: { version: 'v1.0.8', appName: 'EncyAuth' },
       crypto: { iterations: 800000, saltLen: 16, ivLen: 12 },
       security: { idleLockTimeout: 3 * 60 * 1000, maxMasterFail: 5, masterLockDuration: 3 * 60 * 1000 },
       constants: { checkKey: "_verify_auth", checkValue: "EncyAuth" }
@@ -536,18 +560,32 @@
       appName: APP_CONFIG.meta.appName,
       appVersion: APP_VERSION,
       storageKey: 'encyauth_locale_v1',
-      manifestCacheKey: `encyauth_locale_manifest_${APP_VERSION}`,
+      manifestCacheKey: `encyauth_locale_manifest_bcp47_${APP_VERSION}`,
       dictCachePrefix: `encyauth_locale_dict_${APP_VERSION}_`,
       manifestUrl: `/locales/languages.json?v=${encodeURIComponent(APP_VERSION)}`,
       defaultLocaleDir: '/locales',
       defaultLocale: 'vi'
     };
 
+    const FALLBACK_BCP47_MAP = {
+      vi: 'vi-VN',
+      en: 'en-US',
+      ja: 'ja-JP',
+      th: 'th-TH',
+      ko: 'ko-KR',
+      fr: 'fr-FR',
+      da: 'da-DK',
+      zh: 'zh-CN',
+      km: 'km-KH',
+      lo: 'lo-LA',
+      hi: 'hi-IN',
+      ru: 'ru-RU'
+    };
+
     const VI_LOCALE = {
       meta: {
-        title: 'EncyAuth - Trình xác thực 2 bước',
+        title: 'EncyAuth – Trình xác thực 2 bước (2FA/TOTP) Zero-Knowledge',
         description: 'Ứng dụng lưu trữ và quản lý mã xác thực 2 bước (2FA) an toàn. Dữ liệu được mã hóa chuẩn Zero-Knowledge, tự động đồng bộ và hoạt động mượt mà ngay cả khi ngoại tuyến.',
-        keywords: '2fa, authenticator, otp, encyauth, bảo mật, mã xác thực, xác thực 2 bước, Khóa bảo mật, không cần mạng',
         ogTitle: 'EncyAuth – Trình xác thực 2 bước an toàn',
         ogDescription: 'Lưu trữ và tạo mã xác thực 2 bước (2FA/TOTP) an toàn tuyệt đối. Mọi thông tin của bạn đều được khóa chặt ngay trên thiết bị.',
         ogSiteName: 'Trình xác thực 2 bước • EncyAuth',
@@ -882,7 +920,7 @@
     };
 
     const DEFAULT_LANGUAGES = Object.freeze([
-      Object.freeze({ code: 'vi', name: 'Vietnamese', nativeName: 'Tiếng Việt', flag: '🇻🇳', file: null })
+      Object.freeze({ code: 'vi', bcp47: 'vi-VN', name: 'Vietnamese', nativeName: 'Tiếng Việt', flag: '🇻🇳', file: null })
     ]);
 
     function cloneDefaultLanguages() {
@@ -898,6 +936,59 @@
     let hasManualLocaleChange = false;
     let loadingLocaleCode = null;
     let onLocaleChangedCallback = null;
+
+    function resolveBcp47FromEntry(code, entry = null) {
+      const normalizedCode = String(code || '').trim().toLowerCase();
+      if (entry && typeof entry.bcp47 === 'string' && entry.bcp47.trim()) {
+        return entry.bcp47.trim();
+      }
+      if (entry && typeof entry.locale === 'string' && entry.locale.trim()) {
+        return entry.locale.trim().replace('_', '-');
+      }
+      return FALLBACK_BCP47_MAP[normalizedCode] || normalizedCode;
+    }
+
+    function getBcp47ForLocale(localeCode) {
+      const code = String(localeCode || '').trim().toLowerCase();
+      const langPool = (Array.isArray(availableLanguages) && availableLanguages.length > 0)
+        ? availableLanguages
+        : cloneDefaultLanguages();
+      const found = langPool.find((l) => l.code === code);
+      return resolveBcp47FromEntry(code, found);
+    }
+
+    function getAllBcp47Languages(activeLocale = currentLocale) {
+      const langPool = (Array.isArray(availableLanguages) && availableLanguages.length > 0)
+        ? availableLanguages
+        : cloneDefaultLanguages();
+      const normalizedActive = String(activeLocale || LOCALE_CONFIG.defaultLocale).trim().toLowerCase();
+      const activeTag = getBcp47ForLocale(normalizedActive);
+
+      const others = langPool
+        .filter((item) => item?.code && item.code !== normalizedActive)
+        .map((item) => resolveBcp47FromEntry(item.code, item));
+
+      return [...new Set([activeTag, ...others.filter(Boolean)])];
+    }
+
+    function detectBrowserLocale() {
+      const langPool = (Array.isArray(availableLanguages) && availableLanguages.length > 0)
+        ? availableLanguages
+        : cloneDefaultLanguages();
+      const supportedCodes = new Set(langPool.map((item) => item.code));
+      const candidates = Array.isArray(navigator.languages) && navigator.languages.length > 0
+        ? navigator.languages
+        : [navigator.language || LOCALE_CONFIG.defaultLocale];
+
+      for (const rawLang of candidates) {
+        const normalized = String(rawLang || '').trim().toLowerCase();
+        if (!normalized) continue;
+        if (supportedCodes.has(normalized)) return normalized;
+        const baseCode = normalized.split('-')[0];
+        if (supportedCodes.has(baseCode)) return baseCode;
+      }
+      return LOCALE_CONFIG.defaultLocale;
+    }
 
     function escapeHtml(s) {
       return String(s ?? '')
@@ -944,7 +1035,7 @@
         if (saved) return saved;
       } catch (_) {}
 
-      return LOCALE_CONFIG.defaultLocale;
+      return detectBrowserLocale();
     }
 
     function getCachedDictionarySync(code) {
@@ -1023,10 +1114,6 @@
       const controller = new AbortController();
       const fetchPromise = fetch(url, { ...options, signal: controller.signal }).then(async (res) => {
         if (!res.ok) return null;
-        const contentType = (res.headers.get('content-type') || '').toLowerCase();
-        if (contentType && !contentType.includes('application/json') && !contentType.includes('text/plain')) {
-          return null;
-        }
         return await res.json();
       });
 
@@ -1036,7 +1123,7 @@
         controller.abort();
         return null;
       }
-    }
+    }    
 
     function cleanupStaleLocaleCaches() {
       try {
@@ -1120,13 +1207,38 @@
       headEl.insertBefore(xDefaultLink, anchorEl);
     }
 
+    function syncWebAppJsonLd() {
+      const jsonLdEl = document.getElementById('jsonld-webapp');
+      if (!jsonLdEl) return;
+      try {
+        const schema = JSON.parse(jsonLdEl.textContent || '{}');
+        const activeUrl = buildCanonicalUrl(currentLocale);
+        const desc = t('meta.description');
+        const allLangs = getAllBcp47Languages(currentLocale);
+
+        if (Array.isArray(schema['@graph'])) {
+          schema['@graph'].forEach((node) => {
+            if (node['@type'] === 'WebApplication') {
+              node.url = activeUrl;
+              node.description = desc;
+              node.inLanguage = allLangs;
+            }
+          });
+        } else if (schema['@type'] === 'WebApplication') {
+          schema.url = activeUrl;
+          schema.description = desc;
+          schema.inLanguage = allLangs;
+        }
+        jsonLdEl.textContent = JSON.stringify(schema, null, 2);
+      } catch (_) {}
+    }
+
     function translateDom() {
       document.documentElement.lang = currentLocale;
       document.title = t('meta.title');
 
       const metaUpdates = [
         ['meta[name="description"]', 'meta.description'],
-        ['meta[name="keywords"]', 'meta.keywords'],
         ['meta[property="og:title"]', 'meta.ogTitle'],
         ['meta[property="og:description"]', 'meta.ogDescription'],
         ['meta[property="og:site_name"]', 'meta.ogSiteName'],
@@ -1139,7 +1251,13 @@
         if (elMeta) elMeta.setAttribute('content', t(key));
       });
 
+      const ogAlternateEl = document.querySelector('meta[property="og:locale:alternate"]');
+      if (ogAlternateEl) {
+        ogAlternateEl.setAttribute('content', currentLocale === LOCALE_CONFIG.defaultLocale ? 'en_US' : 'vi_VN');
+      }
+
       syncSeoUrlsAndHreflang();
+      syncWebAppJsonLd();
 
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.getAttribute('data-i18n');
@@ -1165,6 +1283,20 @@
         const key = el.getAttribute('data-i18n-title');
         if (key) el.setAttribute('title', t(key));
       });
+
+      document.querySelectorAll('[data-i18n-error]').forEach((errEl) => {
+        const key = errEl.getAttribute('data-i18n-error');
+        if (!key) return;
+        let vars = {};
+        try {
+          const rawVars = errEl.getAttribute('data-i18n-error-vars');
+          if (rawVars) vars = JSON.parse(rawVars);
+        } catch (_) {}
+        errEl.innerHTML = `<i data-lucide="alert-circle" class="w-3 h-3"></i> ${escapeHtml(t(key, vars))}`;
+        if (window.lucide?.createIcons) {
+          window.lucide.createIcons({ root: errEl });
+        }
+      });
     }
 
     function normalizeManifestPayload(data) {
@@ -1185,6 +1317,7 @@
         const fallbackName = normalizedCode.toUpperCase();
         valid.push({
           code: normalizedCode,
+          bcp47: resolveBcp47FromEntry(normalizedCode, item),
           name: (typeof item.name === 'string' && item.name.trim()) ? item.name.trim() : fallbackName,
           nativeName: (typeof item.nativeName === 'string' && item.nativeName.trim()) ? item.nativeName.trim() : ((typeof item.name === 'string' && item.name.trim()) ? item.name.trim() : fallbackName),
           flag: (typeof item.flag === 'string' && item.flag.trim()) ? item.flag.trim() : '🌐',
@@ -1296,6 +1429,7 @@
       if (found) return found;
       return {
         code: currentLocale,
+        bcp47: getBcp47ForLocale(currentLocale),
         name: currentLocale.toUpperCase(),
         nativeName: currentLocale.toUpperCase(),
         flag: '🌐',
@@ -1305,6 +1439,7 @@
 
     function renderLocaleSwitchers() {
       syncSeoUrlsAndHreflang();
+      syncWebAppJsonLd();
       const currentLang = getCurrentLanguageMeta();
       document.querySelectorAll('.locale-switcher-host').forEach((host) => {
         const variant = host.getAttribute('data-locale-ui') || 'menu';
@@ -1344,11 +1479,11 @@
 
         btn.addEventListener('click', () => openLanguageModal(true, btn));
         host.appendChild(btn);
-      });
 
-      if (window.lucide?.createIcons) {
-        window.lucide.createIcons();
-      }
+        if (window.lucide?.createIcons) {
+          window.lucide.createIcons({ root: host });
+        }
+      });
     }
 
     function renderLanguageModalList() {
@@ -2066,18 +2201,32 @@
       }
     };
 
-    async function getDEKKey(masterPassword, verifyObj) {
+    // Giải mã trực tiếp encrypted_dek (AES-GCM tự xác thực tính toàn vẹn), chỉ chạy PBKDF2 1 lần duy nhất
+    async function unlockDEKFromVerify(masterPassword, verifyObj) {
       if (activeDEKKey) return activeDEKKey;
-      if (!verifyObj || !verifyObj.encrypted_dek) return null;
-      const rawDEK = await SecureCrypto.decryptSafe(verifyObj.encrypted_dek, masterPassword);
-      if (!rawDEK) return null;
-      return await SecureCrypto.importDEK(rawDEK);
+      if (!masterPassword || !verifyObj) return null;
+
+      if (verifyObj.encrypted_dek) {
+        const rawDEK = await SecureCrypto.decryptSafe(verifyObj.encrypted_dek, masterPassword);
+        if (!rawDEK) return null;
+        try {
+          return await SecureCrypto.importDEK(rawDEK);
+        } catch {
+          return null;
+        }
+      }
+
+      if (verifyObj[CHECK_KEY]) {
+        const check = await SecureCrypto.decryptSafe(verifyObj[CHECK_KEY], masterPassword);
+        if (check !== CHECK_VALUE) return null;
+      }
+      return null;
     }
 
     function validateImportSchema(importedArray) {
       if (!Array.isArray(importedArray)) throw new AppError(t('backup.invalidArray'));
       if (importedArray.length === 0) throw new AppError(t('backup.emptyFile'));
-      const hasVerifyKey = importedArray.some(item => item && item[CHECK_KEY]);
+      const hasVerifyKey = importedArray.some(item => item && (item[CHECK_KEY] || item.encrypted_dek));
       if (!hasVerifyKey) throw new AppError(t('backup.missingVerifyKey'));
       return true;
     }
@@ -2156,7 +2305,7 @@
         return null; 
       }
 
-      const verify = vaultData.find(e => e[CHECK_KEY]);
+      const verify = vaultData.find(e => e[CHECK_KEY] || e.encrypted_dek);
       if (!verify) { 
         showAlert(t('security.masterNotSet'), {type: 'warning'}); 
         return null; 
@@ -2172,25 +2321,19 @@
       );
       if (!m) return null;
 
-      if (await SecureCrypto.decryptSafe(verify[CHECK_KEY], m) !== CHECK_VALUE) {
+      const dekKey = await unlockDEKFromVerify(m, verify);
+      if (!dekKey) {
         registerMasterFail();
         showAlert(getWrongMasterMessage(), {type: 'error'});
         return null;
       }
-      
-      resetMasterFail();
-      const dekKey = await getDEKKey(m, verify);
-      if (!dekKey) { 
-        showAlert(t('security.dekLoadError'), {type: 'error'}); 
-        return null; 
-      }
 
+      resetMasterFail();
       activeDEKKey = dekKey; 
       resetInactivityTimer();
       if (typeof updateLockUI === 'function') updateLockUI();
       
-      render();
-
+      await render();
       return activeDEKKey;
     }
 
@@ -2222,7 +2365,7 @@
           const [y, m, d] = parts.map(Number);
           const dt = new Date(y, m - 1, d);
           if (!isNaN(dt)) {
-            return dt.toLocaleDateString(currentLocale || 'vi-VN');
+            return dt.toLocaleDateString(getBcp47ForLocale(currentLocale) || 'vi-VN');
           }
         }
         return dateStr;
@@ -2536,9 +2679,22 @@
       }catch{} 
     }
     
-    function showInlineError(inputEl, errorEl, msg, autoFocus = true) {
+    function showInlineError(inputEl, errorEl, msgOrKey, autoFocus = true, vars = {}) {
       if (!errorEl) return;
-      if (msg) errorEl.innerHTML = `<i data-lucide="alert-circle" class="w-3 h-3"></i> ${escapeHtml(msg)}`;
+      const isKey = typeof msgOrKey === 'string' && msgOrKey.includes('.') && !msgOrKey.includes(' ');
+      if (isKey) {
+        errorEl.setAttribute('data-i18n-error', msgOrKey);
+        if (vars && Object.keys(vars).length > 0) {
+          errorEl.setAttribute('data-i18n-error-vars', JSON.stringify(vars));
+        } else {
+          errorEl.removeAttribute('data-i18n-error-vars');
+        }
+      } else {
+        errorEl.removeAttribute('data-i18n-error');
+        errorEl.removeAttribute('data-i18n-error-vars');
+      }
+      const displayMsg = isKey ? t(msgOrKey, vars) : msgOrKey;
+      if (displayMsg) errorEl.innerHTML = `<i data-lucide="alert-circle" class="w-3 h-3"></i> ${escapeHtml(displayMsg)}`;
       lucide.createIcons({root: errorEl});
       errorEl.classList.remove('hidden'); 
       errorEl.classList.add('flex');
@@ -2548,6 +2704,8 @@
     
     function clearInlineError(inputEl, errorEl) {
       if (errorEl) { 
+        errorEl.removeAttribute('data-i18n-error');
+        errorEl.removeAttribute('data-i18n-error-vars');
         errorEl.classList.add('hidden'); 
         errorEl.classList.remove('flex'); 
       }
@@ -2956,13 +3114,15 @@
             if (verifySnap.exists()) {
               const dataObj = verifySnap.data();
               const vObj = { [CHECK_KEY]: dataObj.value, encrypted_dek: dataObj.encrypted_dek };
-              if (!vaultData.some(e => e[CHECK_KEY])) vaultData.unshift(vObj);
+              if (!vaultData.some(e => e[CHECK_KEY] || e.encrypted_dek)) vaultData.unshift(vObj);
             }
           } catch (e) {}
 
           startRealtimeSync();
         } catch (e) {
-          signOut(auth); 
+          if (e?.code === 'permission-denied') {
+            await signOut(auth);
+          }
           await showAlert(getFriendlyErrorMessage(e), {title: t('alert.systemErrorTitle'), type: 'error'});
         } finally { 
           toggleLoader(false, 'auth'); 
@@ -3064,7 +3224,13 @@
       toggleLoader(true, 'logout', t('login.loggingOut'));
       
       try {
-        const preservedLocale = localStorage.getItem(LOCALE_CONFIG.storageKey);
+        const preservedLocaleEntries = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith('encyauth_locale_')) {
+            preservedLocaleEntries.push([k, localStorage.getItem(k)]);
+          }
+        }
 
         renderEpoch++;
         wipeSecretTraces();
@@ -3089,9 +3255,9 @@
 
         localStorage.clear();
         sessionStorage.clear();
-        if (preservedLocale) {
-          localStorage.setItem(LOCALE_CONFIG.storageKey, preservedLocale);
-        }
+        preservedLocaleEntries.forEach(([k, v]) => {
+          if (v !== null) localStorage.setItem(k, v);
+        });
 
       } catch (e) {
       } finally {
@@ -3108,7 +3274,7 @@
 
     function updateLockUI() {
       if (!el.btnLock) return;
-      const hasVerify = vaultData.some(e => e[CHECK_KEY]);
+      const hasVerify = vaultData.some(e => e[CHECK_KEY] || e.encrypted_dek);
       
       if (!currentUserUid || !hasVerify) { 
         el.btnLock.classList.add('hidden'); 
@@ -3150,7 +3316,7 @@
       if (!currentUserUid) return;
       if (unsubVerify) unsubVerify();
       unsubVerify = onSnapshot(doc(db, "auth_system", "verify"), (snap) => {
-        const idx = vaultData.findIndex(e => e[CHECK_KEY]);
+        const idx = vaultData.findIndex(e => e[CHECK_KEY] || e.encrypted_dek);
         if(snap.exists()) {
           const dataObj = snap.data();
           let vObj = { [CHECK_KEY]: dataObj.value, encrypted_dek: dataObj.encrypted_dek };
@@ -3192,13 +3358,13 @@
             fetchedAccounts.push(entry);
           }
 
-          const existingVerify = vaultData.find(e => e[CHECK_KEY]);
+          const existingVerify = vaultData.find(e => e[CHECK_KEY] || e.encrypted_dek);
           vaultData = fetchedAccounts;
           if (existingVerify) vaultData.unshift(existingVerify);
           if (!activeDEKKey) {
             vaultData.forEach(item => { delete item.decryptedDisplay; });
           }
-          render();
+          await render();
 
           const hasPending = snapshot.metadata.hasPendingWrites;
           if (navigator.onLine && el.connectionStatus) {
@@ -3216,72 +3382,97 @@
       });
     }
 
-    async function render(){
+    async function render() {
       const currentEpoch = ++renderEpoch;
       const currentKey = activeDEKKey;
       const rawQuery = (el.search.value || '').trim().toLowerCase();
       const q = removeDiacritics(rawQuery);
 
-      const items = []; 
-      
-      for (const e of vaultData) {
-        if (e[CHECK_KEY]) continue; 
-        
-        let displayTitle = t('main.lockedEntryTitle');
-        
-        if (currentKey && activeDEKKey === currentKey) {
-          if (e.display && !e.decryptedDisplay) {
-            let decryptedText = t('main.decryptErrorTitle');
-            try {
-              decryptedText = await SecureCrypto.decryptWithDEK(e.display, currentKey) || t('main.decryptErrorTitle');
-            } catch (err) {
-              decryptedText = t('main.decryptErrorTitle');
-            }
-            if (!activeDEKKey || currentEpoch !== renderEpoch) {
-              return;
-            }
-            e.decryptedDisplay = decryptedText;
-          }
-          if (!activeDEKKey || currentEpoch !== renderEpoch) {
-            return;
-          }
-          displayTitle = e.decryptedDisplay || displayTitle;
-        } else {
-          delete e.decryptedDisplay;
+      const lockedTitle = t('main.lockedEntryTitle');
+      const decryptErrorTitle = t('main.decryptErrorTitle');
+
+      // Lọc danh sách tài khoản (bỏ qua bản ghi verify)
+      const accountEntries = [];
+      for (let i = 0; i < vaultData.length; i++) {
+        const entry = vaultData[i];
+        if (!entry[CHECK_KEY] && !entry.encrypted_dek) {
+          accountEntries.push({ entry, idx: i });
         }
+      }
+
+      // Bước 1: Giải mã song song toàn bộ tên dịch vụ chưa có trong bộ nhớ đệm
+      if (currentKey && activeDEKKey === currentKey) {
+        const pendingDecryptions = accountEntries
+          .filter(({ entry }) => entry.display && !entry.decryptedDisplay)
+          .map(async ({ entry }) => {
+            try {
+              const text = await SecureCrypto.decryptWithDEK(entry.display, currentKey);
+              if (activeDEKKey === currentKey && currentEpoch === renderEpoch) {
+                entry.decryptedDisplay = text || decryptErrorTitle;
+              }
+            } catch {
+              if (activeDEKKey === currentKey && currentEpoch === renderEpoch) {
+                entry.decryptedDisplay = decryptErrorTitle;
+              }
+            }
+          });
+
+        if (pendingDecryptions.length > 0) {
+          await Promise.all(pendingDecryptions);
+        }
+
+        // Nếu người dùng đã khóa kho trong lúc đang giải mã song song -> hủy render
+        if (!activeDEKKey || currentEpoch !== renderEpoch) {
+          return;
+        }
+      } else {
+        for (const { entry } of accountEntries) {
+          delete entry.decryptedDisplay;
+        }
+      }
+
+      // Bước 2: Lọc tìm kiếm trên dữ liệu đã giải mã xong
+      const items = [];
+      for (const { entry, idx } of accountEntries) {
+        const displayTitle = (currentKey && activeDEKKey === currentKey)
+          ? (entry.decryptedDisplay || lockedTitle)
+          : lockedTitle;
 
         if (q) {
           const standardTitle = String(displayTitle).toLowerCase();
           const cleanTitle = removeDiacritics(standardTitle);
           if (!standardTitle.includes(q) && !cleanTitle.includes(q)) {
-            continue; 
+            continue;
           }
         }
 
-        items.push({ entry: {...e, display: displayTitle}, idx: vaultData.indexOf(e), dName: displayTitle }); 
+        items.push({
+          entry: { ...entry, display: displayTitle },
+          idx,
+          dName: displayTitle
+        });
       }
 
       if (currentEpoch !== renderEpoch) return;
 
+      // Bước 3: Cập nhật DOM một lần qua DocumentFragment
       const currentlyOpenId = activeSecretSession.id;
 
-      Object.keys(autoHideTimers).forEach(id => { 
+      Object.keys(autoHideTimers).forEach(id => {
         if (autoHideTimers[id]?.interval) clearInterval(autoHideTimers[id].interval);
         if (autoHideTimers[id]?.frameId) cancelAnimationFrame(autoHideTimers[id].frameId);
-        delete autoHideTimers[id]; 
-      }); 
+        delete autoHideTimers[id];
+      });
       visible = {};
       el.list.innerHTML = '';
 
       el.statCount.textContent = items.length;
-      
+
       if (items.length === 0) {
-        let emptyTitle = vaultData.some(e => !e[CHECK_KEY])
-          ? (q ? t('main.noResultsTitle') : t('main.emptyTitle'))
-          : t('main.emptyTitle');
-        let emptySub = vaultData.some(e => !e[CHECK_KEY])
-          ? (q ? t('main.noResultsSubtitle') : '')
-          : t('main.emptySubtitle');
+        const hasAccounts = accountEntries.length > 0;
+        const emptyTitle = hasAccounts ? (q ? t('main.noResultsTitle') : t('main.emptyTitle')) : t('main.emptyTitle');
+        const emptySub = hasAccounts ? (q ? t('main.noResultsSubtitle') : '') : t('main.emptySubtitle');
+
         el.list.innerHTML = `
           <div class="empty-state">
             <i data-lucide="inbox" class="w-10 h-10 text-slate-300 mb-1"></i>
@@ -3292,25 +3483,24 @@
         const totalItems = items.length;
         const fragment = document.createDocumentFragment();
 
-        items.sort((a, b) => b.idx - a.idx).forEach(({entry, dName}, index) => {
-          const syncIcon = entry.pending 
-            ? `<i data-lucide="cloud-off" class="w-[18px] h-[18px] text-amber-500 flex-shrink-0" title="${escapeHtml(t('main.pendingSyncTitle'))}"></i>` 
+        items.sort((a, b) => b.idx - a.idx).forEach(({ entry, dName }, index) => {
+          const syncIcon = entry.pending
+            ? `<i data-lucide="cloud-off" class="w-[18px] h-[18px] text-amber-500 flex-shrink-0" title="${escapeHtml(t('main.pendingSyncTitle'))}"></i>`
             : `<i data-lucide="cloud-check" class="w-[18px] h-[18px] text-teal-500 flex-shrink-0" title="${escapeHtml(t('main.syncedEntryTitle'))}"></i>`;
-          
+
           const orderNum = totalItems - index;
           const paddedNum = String(orderNum).padStart(2, '0');
 
-          const deleteBtnHtml = currentUserRole === 'ADMIN' 
-            ? `<button class="btn danger sm action-delete" data-id="${entry.record_id}"><i data-lucide="trash-2" style="width: 12px; height: 12px; pointer-events: none;"></i> ${escapeHtml(t('main.deleteBtn'))}</button>` 
+          const deleteBtnHtml = currentUserRole === 'ADMIN'
+            ? `<button class="btn danger sm action-delete" data-id="${entry.record_id}"><i data-lucide="trash-2" style="width: 12px; height: 12px; pointer-events: none;"></i> ${escapeHtml(t('main.deleteBtn'))}</button>`
             : `<button class="btn sm opacity-60 cursor-not-allowed bg-slate-100 text-slate-400 border border-slate-200 action-no-permission"><i data-lucide="lock" style="width: 12px; height: 12px; pointer-events: none;"></i> ${escapeHtml(t('main.deleteBtn'))}</button>`;
 
-          const div = document.createElement('div'); 
+          const div = document.createElement('div');
           div.className = 'entry';
           div.innerHTML = `
             <h4 class="flex items-center gap-2.5">
-              ${syncIcon} 
+              ${syncIcon}
               <span class="truncate max-w-[200px] sm:max-w-[280px]" title="${escapeHtml(dName)}">${escapeHtml(dName)}</span>
-              
               <div class="ml-auto flex items-center justify-center min-w-[28px] h-[28px] px-3 rounded-full bg-gradient-to-b from-teal-50 to-teal-100/50 border border-teal-200/60 text-[11px] font-black text-teal-700 shadow-sm flex-shrink-0 tracking-wide" title="${escapeHtml(t('main.orderBadgeTitle', { num: orderNum }))}">
                 ${paddedNum}
               </div>
@@ -3327,7 +3517,8 @@
         });
         el.list.appendChild(fragment);
       }
-      lucide.createIcons({root: el.list});
+
+      lucide.createIcons({ root: el.list });
       if (typeof updateLockUI === 'function') updateLockUI();
 
       if (currentlyOpenId && activeSecretSession.id === currentlyOpenId && activeSecretSession.totpInstance) {
@@ -3343,7 +3534,7 @@
     let searchT; 
     el.search.addEventListener('input', async (e) => { 
       const val = el.search.value.trim();
-      if (val && !activeDEKKey && vaultData.some(item => item[CHECK_KEY])) {
+      if (val && !activeDEKKey && vaultData.some(item => item[CHECK_KEY] || item.encrypted_dek)) {
         el.search.blur();
         const dekKey = await requireDEK('security.actionSearch');
         if (!dekKey) {
@@ -3477,6 +3668,7 @@
       if (isEditMode) {
         el.fSecret.classList.add('bg-slate-100', 'cursor-not-allowed', 'text-slate-500');
         el.fSecret.style.paddingRight = '12px';
+        el.fSecret.setAttribute('data-i18n-title', 'editModal.secretLockedTitle');
         el.fSecret.title = t('editModal.secretLockedTitle');
         if (secretToggleBtn) {
           secretToggleBtn.classList.add('hidden');
@@ -3488,6 +3680,7 @@
       } else {
         el.fSecret.classList.remove('bg-slate-100', 'cursor-not-allowed', 'text-slate-500');
         el.fSecret.style.paddingRight = '44px';
+        el.fSecret.removeAttribute('data-i18n-title');
         el.fSecret.removeAttribute('title');
         if (secretToggleBtn) {
           secretToggleBtn.classList.remove('hidden');
@@ -3500,7 +3693,7 @@
 
       if(open) {
         setTimeout(() => (isEditMode ? el.fDisplay.focus() : el.fSecret.focus()), 0); 
-        let verify = vaultData.find(e => e[CHECK_KEY]);
+        let verify = vaultData.find(e => e[CHECK_KEY] || e.encrypted_dek);
         let isUnlocked = !!(verify && activeDEKKey);
         el.fMaster.closest('.form-row').style.display = isUnlocked ? 'none' : 'flex';
       } else { 
@@ -3517,7 +3710,7 @@
     function addEntryModal() { 
       el.editTitle.innerHTML = `<i data-lucide="plus-square" class="w-5 h-5 text-teal-600"></i> <span data-i18n="editModal.addShortTitle">${escapeHtml(t('editModal.addShortTitle'))}</span>`; 
       lucide.createIcons({root:el.editTitle}); 
-      el.masterConfirmRow.style.display = vaultData.find(e=>e[CHECK_KEY]) ? 'none':'flex'; 
+      el.masterConfirmRow.style.display = vaultData.find(e => e[CHECK_KEY] || e.encrypted_dek) ? 'none' : 'flex'; 
       openEdit(true, false); 
     }
     
@@ -3579,7 +3772,7 @@
     el.fDisplay.addEventListener('input', () => {
       const val = el.fDisplay.value;
       if (val.length > 200) {
-        showInlineError(el.fDisplay, el.errDisplay, t('editModal.errServiceMax', { len: val.length }), false);
+        showInlineError(el.fDisplay, el.errDisplay, 'editModal.errServiceMax', false, { len: val.length });
       }
     });
 
@@ -3599,7 +3792,7 @@
       }
       
       if (cleaned.length > 200) {
-        showInlineError(el.fSecret, el.errSecret, t('editModal.errSecretMax', { len: cleaned.length }), false);
+        showInlineError(el.fSecret, el.errSecret, 'editModal.errSecretMax', false, { len: cleaned.length });
       }
     });
 
@@ -3619,7 +3812,7 @@
         s = editingId === null ? sanitizeOtpInput(el.fSecret.value, true) : '';
         if (editingId === null && el.fSecret.value !== s) el.fSecret.value = s;
         m = el.fMaster.value;
-        let verify = vaultData.find(e => e[CHECK_KEY]); 
+        let verify = vaultData.find(e => e[CHECK_KEY] || e.encrypted_dek); 
         let isUnlocked = !!(verify && activeDEKKey);
         
         clearAllEditErrors(); 
@@ -3627,21 +3820,21 @@
         let firstErrorInput = null;
 
         if(!d) { 
-          showInlineError(el.fDisplay, el.errDisplay, t('editModal.errServiceRequired'), false); 
+          showInlineError(el.fDisplay, el.errDisplay, 'editModal.errServiceRequired', false); 
           isValid = false; 
           firstErrorInput = firstErrorInput || el.fDisplay; 
         } else if (d.length > 200) {
-          showInlineError(el.fDisplay, el.errDisplay, t('editModal.errServiceMax', { len: d.length }), false); 
+          showInlineError(el.fDisplay, el.errDisplay, 'editModal.errServiceMax', false, { len: d.length }); 
           isValid = false; 
           firstErrorInput = firstErrorInput || el.fDisplay; 
         }
         
         if(!s && editingId === null) { 
-          showInlineError(el.fSecret, el.errSecret, t('editModal.errSecretRequired'), false); 
+          showInlineError(el.fSecret, el.errSecret, 'editModal.errSecretRequired', false); 
           isValid = false; 
           firstErrorInput = firstErrorInput || el.fSecret; 
         } else if (s && s.length > 200) {
-          showInlineError(el.fSecret, el.errSecret, t('editModal.errSecretMax', { len: s.length }), false); 
+          showInlineError(el.fSecret, el.errSecret, 'editModal.errSecretMax', false, { len: s.length }); 
           isValid = false; 
           firstErrorInput = firstErrorInput || el.fSecret; 
         }
@@ -3660,14 +3853,14 @@
               if (testTotp.secret && testTotp.secret.bytes) testTotp.secret.bytes.fill(0);
             }
           } catch (err) {
-            showInlineError(el.fSecret, el.errSecret, t('editModal.errSecretInvalid'), false);
+            showInlineError(el.fSecret, el.errSecret, 'editModal.errSecretInvalid', false);
             isValid = false; 
             firstErrorInput = firstErrorInput || el.fSecret;
           }
         }
 
         if(!isUnlocked && !m) { 
-          showInlineError(el.fMaster, el.errMaster, t('editModal.errMasterRequired'), false); 
+          showInlineError(el.fMaster, el.errMaster, 'editModal.errMasterRequired', false); 
           isValid = false; 
           firstErrorInput = firstErrorInput || el.fMaster; 
         }
@@ -3677,12 +3870,12 @@
         if(!verify){
           const masterRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{12,}$/;
           if(m && !masterRegex.test(m)) { 
-            showInlineError(el.fMaster, el.errMaster, t('password.policyError'), false); 
+            showInlineError(el.fMaster, el.errMaster, 'password.policyError', false); 
             isValid = false; 
             firstErrorInput = firstErrorInput || el.fMaster; 
           }
           if(el.fMasterConfirm.value !== m) { 
-            showInlineError(el.fMasterConfirm, el.masterConfirmHint, t('editModal.errConfirmMismatch'), false); 
+            showInlineError(el.fMasterConfirm, el.masterConfirmHint, 'editModal.errConfirmMismatch', false); 
             isValid = false; 
             firstErrorInput = firstErrorInput || el.fMasterConfirm; 
           }
@@ -3708,7 +3901,10 @@
               lucide.createIcons({root: el.btnSaveEdit}); 
               return showLockoutAlert(); 
             }
-            if(await SecureCrypto.decryptSafe(verify[CHECK_KEY], m) !== CHECK_VALUE){ 
+
+            // Chỉ giải mã 1 lần duy nhất thay vì 2 lần
+            dekKeyToUse = await unlockDEKFromVerify(m, verify);
+            if (!dekKeyToUse) { 
               registerMasterFail(); 
               showInlineError(el.fMaster, el.errMaster, getWrongMasterMessage()); 
               savingEdit = false; 
@@ -3717,15 +3913,8 @@
               lucide.createIcons({root: el.btnSaveEdit}); 
               return; 
             }
+
             resetMasterFail();
-            dekKeyToUse = await getDEKKey(m, verify);
-            if (!dekKeyToUse) { 
-              savingEdit = false; 
-              el.btnSaveEdit.disabled = false; 
-              el.btnSaveEdit.innerHTML = `<i data-lucide="save" class="w-5 h-5"></i> ${escapeHtml(t('editModal.saveBtn'))}`; 
-              lucide.createIcons({root: el.btnSaveEdit}); 
-              return showAlert(t('editModal.errDekCorrupt'), {type:'error'}); 
-            }
             activeDEKKey = dekKeyToUse; 
             if (typeof updateLockUI === 'function') updateLockUI();
           }
@@ -3900,7 +4089,7 @@
         showAlert(t('ckModal.offlineWarning'), { type: 'warning' });
         return;
       }
-      if(vaultData.some(e => !e[CHECK_KEY])) {
+      if(vaultData.some(e => !e[CHECK_KEY] && !e.encrypted_dek)) {
         openCK(true); 
       } else {
         showAlert(t('ckModal.emptyVaultInfo'), {type: 'info'}); 
@@ -3909,41 +4098,47 @@
     
     el.ckCancel.onclick = el.ckX.onclick = () => openCK(false);
     
+    let isChangingKey = false;
+
     el.ckOk.onclick = async () => {
+      if (isChangingKey) return;
       if (!navigator.onLine) return showAlert(t('ckModal.offlineWarning'), {type: 'warning'});
       if (isMasterLocked()) return showLockoutAlert();
       
       const old = el.ckOld.value, nk = el.ckNew.value, cf = el.ckConfirm.value; 
-      const verify = vaultData.find(e => e[CHECK_KEY]);
+      const verify = vaultData.find(e => e[CHECK_KEY] || e.encrypted_dek);
       
       clearAllCkErrors(); 
       let isValid = true; 
       let firstErrorInput = null;
       
-      if (!old) { showInlineError(el.ckOld, el.errCkOld, t('ckModal.errOldRequired'), false); isValid = false; firstErrorInput = firstErrorInput || el.ckOld; }
-      if (!nk) { showInlineError(el.ckNew, el.errCkNew, t('ckModal.errNewRequired'), false); isValid = false; firstErrorInput = firstErrorInput || el.ckNew; }
-      if (!cf) { showInlineError(el.ckConfirm, el.errCkConfirm, t('ckModal.errConfirmRequired'), false); isValid = false; firstErrorInput = firstErrorInput || el.ckConfirm; }
+      if (!old) { showInlineError(el.ckOld, el.errCkOld, 'ckModal.errOldRequired', false); isValid = false; firstErrorInput = firstErrorInput || el.ckOld; }
+      if (!nk) { showInlineError(el.ckNew, el.errCkNew, 'ckModal.errNewRequired', false); isValid = false; firstErrorInput = firstErrorInput || el.ckNew; }
+      if (!cf) { showInlineError(el.ckConfirm, el.errCkConfirm, 'ckModal.errConfirmRequired', false); isValid = false; firstErrorInput = firstErrorInput || el.ckConfirm; }
 
       const masterRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{12,}$/;
-      if(nk && !masterRegex.test(nk)) { showInlineError(el.ckNew, el.errCkNew, t('password.policyError'), false); isValid = false; firstErrorInput = firstErrorInput || el.ckNew; }
-      if(cf && nk !== cf) { showInlineError(el.ckConfirm, el.errCkConfirm, t('ckModal.errConfirmMismatch'), false); isValid = false; firstErrorInput = firstErrorInput || el.ckNew; }
+      if(nk && !masterRegex.test(nk)) { showInlineError(el.ckNew, el.errCkNew, 'password.policyError', false); isValid = false; firstErrorInput = firstErrorInput || el.ckNew; }
+      if(cf && nk !== cf) { showInlineError(el.ckConfirm, el.errCkConfirm, 'ckModal.errConfirmMismatch', false); isValid = false; firstErrorInput = firstErrorInput || el.ckNew; }
       if (!isValid) { if (firstErrorInput) focusAndBlink(firstErrorInput); return; }
       
-      if(!verify) return showAlert(t('ckModal.errNoSystemKey'), {type:'error'});
-      if(await SecureCrypto.decryptSafe(verify[CHECK_KEY], old) !== CHECK_VALUE){ 
-        registerMasterFail(); 
-        return showInlineError(el.ckOld, el.errCkOld, getWrongMasterMessage()); 
-      } 
-      resetMasterFail(); 
+      if(!verify || !verify.encrypted_dek) return showAlert(t('ckModal.errNoSystemKey'), {type:'error'});
       
+      isChangingKey = true;
       toggleLoader(true, 'ck', t('ckModal.changingLoader')); 
       el.ckOk.disabled = true; 
       el.ckOk.innerHTML = `<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i> ${escapeHtml(t('common.processing'))}`; 
       lucide.createIcons({root: el.ckOk});
       
       try {
+        // Chỉ chạy PBKDF2 1 lần để vừa xác thực vừa giải mã rawDEK
         const rawDEK = await SecureCrypto.decryptSafe(verify.encrypted_dek, old);
-        if (!rawDEK) throw new Error('ERR_DECRYPT_OLD_KEY');
+        if (!rawDEK) {
+          registerMasterFail();
+          toggleLoader(false, 'ck');
+          showInlineError(el.ckOld, el.errCkOld, getWrongMasterMessage());
+          return;
+        }
+        resetMasterFail();
 
         const newEncryptedDEK = await SecureCrypto.encrypt(rawDEK, nk);
         const newCheckVal = await SecureCrypto.encrypt(CHECK_VALUE, nk);
@@ -3967,6 +4162,7 @@
         toggleLoader(false, 'ck'); 
         await showAlert(getFriendlyErrorMessage(e), { title: t('alert.changePassFailTitle'), type:'error' }); 
       } finally { 
+        isChangingKey = false;
         el.ckOk.disabled = false; 
         el.ckOk.innerHTML = `<i data-lucide="check" class="w-5 h-5"></i> ${escapeHtml(t('ckModal.submitBtn'))}`; 
         lucide.createIcons({root: el.ckOk}); 
@@ -4005,7 +4201,7 @@
     }
     
     document.getElementById('btnOpenMenu').addEventListener('click', () => {
-      const hasMasterKey = vaultData.some(e => e[CHECK_KEY]);
+      const hasMasterKey = vaultData.some(e => e[CHECK_KEY] || e.encrypted_dek);
       if (el.miChangeKey) {
         el.miChangeKey.style.display = hasMasterKey ? '' : 'none';
       }
@@ -4024,12 +4220,12 @@
     const exportData = async () => {
       if (currentUserRole !== 'ADMIN') return showAlert(t('main.noPermission'), {type: 'warning'});
       
-      const accountsToExport = vaultData.filter(e => !e[CHECK_KEY]);
+      const accountsToExport = vaultData.filter(e => !e[CHECK_KEY] && !e.encrypted_dek);
       if (accountsToExport.length === 0) {
         return showToast(t('backup.emptyVault'), 'warning');
       }
 
-      const verify = vaultData.find(e => e[CHECK_KEY]); 
+      const verify = vaultData.find(e => e[CHECK_KEY] || e.encrypted_dek); 
       if(!verify) {
         return showToast(t('security.masterNotSet'), 'error');
       }
@@ -4041,7 +4237,7 @@
 
       try {
         const exportList = vaultData.map(item => {
-          if (item[CHECK_KEY]) {
+          if (item[CHECK_KEY] || item.encrypted_dek) {
             return { [CHECK_KEY]: item[CHECK_KEY], encrypted_dek: item.encrypted_dek }; 
           }
           return {
@@ -4068,10 +4264,12 @@
 
         const downloadLocalFile = () => {
           const b = new Blob([jsonString], {type:'application/json'});
+          const url = URL.createObjectURL(b);
           const a = document.createElement('a'); 
-          a.href = URL.createObjectURL(b); 
+          a.href = url; 
           a.download = fileName; 
-          a.click(); 
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 10000);
         };
 
         if (navigator.onLine && currentUserUid) {
@@ -4156,7 +4354,7 @@
           }
           
           validateImportSchema(imported);
-          const verify = imported.find(x => x[CHECK_KEY]);
+          const verify = imported.find(x => x && (x[CHECK_KEY] || x.encrypted_dek));
           
           let promptMessage = t('backup.restorePromptDefault'); 
           if (importedRaw && importedRaw.metadata) {
@@ -4164,7 +4362,7 @@
             let dateStr = meta.created_at;
             try {
               const d = new Date(meta.created_at);
-              if (!isNaN(d)) dateStr = d.toLocaleString(currentLocale || 'vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' });
+              if (!isNaN(d)) dateStr = d.toLocaleString(getBcp47ForLocale(currentLocale) || 'vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' });
             } catch (e) {}
             promptMessage = t('backup.restorePromptMeta', {
               version: meta.version || '---',
@@ -4176,7 +4374,11 @@
           const m = await showPrompt(promptMessage, t('security.passwordPlaceholder'), t('menu.restore'), 'password', 'info'); 
           if(!m) { e.target.value = ''; return; }
           
-          if(await SecureCrypto.decryptSafe(verify[CHECK_KEY], m) !== CHECK_VALUE) { 
+          const isValidBackupPass = verify.encrypted_dek
+            ? Boolean(await SecureCrypto.decryptSafe(verify.encrypted_dek, m))
+            : (await SecureCrypto.decryptSafe(verify[CHECK_KEY], m) === CHECK_VALUE);
+
+          if (!isValidBackupPass) { 
             registerMasterFail(); 
             await showAlert(t('backup.wrongBackupPassword'), {type:'error'}); 
             e.target.value = ''; 
@@ -4192,12 +4394,12 @@
           toggleLoader(true, 'import', t('backup.restoringLoader'));
           const batch = writeBatch(db);
 
-          batch.set(doc(db, "auth_system", "verify"), { value: verify[CHECK_KEY], encrypted_dek: verify.encrypted_dek });
+          batch.set(doc(db, "auth_system", "verify"), { value: verify[CHECK_KEY] || '', encrypted_dek: verify.encrypted_dek || '' });
           (await getDocs(collection(db, "authenticator"))).forEach(d => batch.delete(d.ref));
           
           let recordIndex = 0;
           for(const i of imported){
-            if(i[CHECK_KEY] || !i.display) continue;
+            if(i[CHECK_KEY] || i.encrypted_dek || !i.display) continue;
             const fallbackId = getTimestamp() + "_" + (recordIndex++);
             const newRecordId = String(i.record_id || fallbackId);
             
@@ -4268,7 +4470,7 @@
         itemsWithMeta.forEach((item) => {
           const itemRef = item.ref;
           const d = new Date(item.timeCreated);
-          const localeTag = currentLocale || 'vi-VN';
+          const localeTag = getBcp47ForLocale(currentLocale) || 'vi-VN';
           const displayTitle = item.timeCreated
             ? t('cloudModal.itemTitle', {
                 date: d.toLocaleDateString(localeTag),
@@ -4302,10 +4504,12 @@
               const url = await withTimeout(getDownloadURL(itemRef), 15000);
               const response = await withTimeout(fetch(url), 15000);
               const blob = await response.blob();
+              const objUrl = URL.createObjectURL(blob);
               const a = document.createElement('a'); 
-              a.href = URL.createObjectURL(blob); 
+              a.href = objUrl; 
               a.download = item.name; 
               a.click();
+              setTimeout(() => URL.revokeObjectURL(objUrl), 10000);
               showToast(t('backup.localSuccessToast'), 'success');
             } catch (e) { 
               if (e.message === 'timeout_error') showAlert(t('cloudModal.timeoutError'), {title: t('alert.networkErrorTitle'), type: 'error'});
@@ -4325,7 +4529,7 @@
               const response = await withTimeout(fetch(url), 15000);
               const imported = JSON.parse(await response.text());
               const dataArr = Array.isArray(imported) ? imported : imported.data;
-              const verify = dataArr.find(x => x && x[CHECK_KEY]);
+              const verify = dataArr.find(x => x && (x[CHECK_KEY] || x.encrypted_dek));
               
               if (!verify) throw new AppError(t('cloudModal.corruptCloudFile'));
               validateImportSchema(dataArr);
@@ -4334,7 +4538,11 @@
               const m = await showPrompt(t('cloudModal.restorePrompt'), t('security.passwordPlaceholder'), t('cloudModal.restoreConfirmTitle'), 'password', 'info');
               if (!m) return;
               
-              if(await SecureCrypto.decryptSafe(verify[CHECK_KEY], m) !== CHECK_VALUE) { 
+              const isValidCloudPass = verify.encrypted_dek
+                ? Boolean(await SecureCrypto.decryptSafe(verify.encrypted_dek, m))
+                : (await SecureCrypto.decryptSafe(verify[CHECK_KEY], m) === CHECK_VALUE);
+
+              if (!isValidCloudPass) { 
                 registerMasterFail(); 
                 return showAlert(t('backup.wrongBackupPassword'), {type:'error'}); 
               } 
@@ -4345,12 +4553,12 @@
               toggleLoader(true, 'import_cloud', t('cloudModal.restoringSystemLoader'));
               const batch = writeBatch(db);
 
-              batch.set(doc(db, "auth_system", "verify"), { value: verify[CHECK_KEY], encrypted_dek: verify.encrypted_dek });
+              batch.set(doc(db, "auth_system", "verify"), { value: verify[CHECK_KEY] || '', encrypted_dek: verify.encrypted_dek || '' });
               (await getDocs(collection(db, "authenticator"))).forEach(d => batch.delete(d.ref));
               
               let recordIndex = 0;
               for (const i of dataArr) {
-                if(!i || i[CHECK_KEY]) continue;
+                if(!i || i[CHECK_KEY] || i.encrypted_dek) continue;
                 const fallbackId = getTimestamp() + "_" + (recordIndex++);
                 const newRecordId = String(i.record_id || fallbackId);
 
@@ -4379,13 +4587,17 @@
           itemDiv.querySelector('.btn-delete').onclick = async () => {
             if (!navigator.onLine) return showAlert(t('cloudModal.offlineDelete'), {type: 'warning'});
             
-            const verify = vaultData.find(e => e[CHECK_KEY]);
+            const verify = vaultData.find(e => e[CHECK_KEY] || e.encrypted_dek);
             if (!verify) return showAlert(t('security.masterNotSet'), {type: 'error'});
             
             const m = await showPrompt(t('cloudModal.deleteConfirmPrompt', { title: displayTitle }), t('security.masterPasswordPlaceholder'), t('cloudModal.deleteConfirmTitle'), 'password', 'warning');
             if (!m) return;
             
-            if (await SecureCrypto.decryptSafe(verify[CHECK_KEY], m) !== CHECK_VALUE) { 
+            const isValidDelPass = verify.encrypted_dek
+              ? Boolean(await SecureCrypto.decryptSafe(verify.encrypted_dek, m))
+              : (await SecureCrypto.decryptSafe(verify[CHECK_KEY], m) === CHECK_VALUE);
+
+            if (!isValidDelPass) { 
               registerMasterFail(); 
               return showAlert(t('cloudModal.wrongMasterCancelDelete'), {type: 'error'}); 
             } 

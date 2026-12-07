@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <!-- 1. Meta cơ bản & Chuẩn SEO (Google Search Central) -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chính sách Bảo mật &amp; Điều khoản Sử dụng | EncyAuth</title>
+  <meta name="description" content="Chính sách bảo mật, kiến trúc Zero-Knowledge, mã hóa AES-GCM 256-bit với PBKDF2 800.000 vòng lặp, trách nhiệm người dùng và điều khoản sử dụng của EncyAuth (giấy phép MIT).">
+
+  <!-- 2. Canonical, Hreflang & Manifest -->
+  <link id="canonical-link" rel="canonical" href="https://encyauth.github.io/policy.html">
+  <link rel="alternate" hreflang="vi" href="https://encyauth.github.io/policy.html">
+  <link rel="alternate" hreflang="en" href="https://encyauth.github.io/policy.html?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://encyauth.github.io/policy.html">
+  <link rel="manifest" href="/manifest.json">
+
+  <!-- 3. Biểu tượng & Giao diện trình duyệt -->
+  <meta name="theme-color" content="#0d9488">
+  <meta name="application-name" content="EncyAuth">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png">
+
+  <!-- 4. Open Graph (ogp.me) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="EncyAuth">
+  <meta id="og-title" property="og:title" content="Chính sách Bảo mật &amp; Điều khoản Sử dụng | EncyAuth">
+  <meta id="og-description" property="og:description" content="Cam kết bảo mật Zero-Knowledge: khóa bí mật 2FA và thông tin dịch vụ được mã hóa AES-GCM 256-bit trực tiếp trên trình duyệt trước khi đồng bộ lên đám mây.">
+  <meta id="og-url" property="og:url" content="https://encyauth.github.io/policy.html">
+  <meta property="og:image" content="https://encyauth.github.io/images/policy-thumbnail.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1536">
+  <meta property="og:image:height" content="1024">
+  <meta id="og-image-alt" property="og:image:alt" content="EncyAuth — Trình xác thực 2 bước (2FA / TOTP) mã nguồn mở bảo mật Zero-Knowledge">
+
+  <!-- 5. Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta id="twitter-title" name="twitter:title" content="Chính sách Bảo mật &amp; Điều khoản Sử dụng | EncyAuth">
+  <meta id="twitter-description" name="twitter:description" content="Chính sách bảo mật Zero-Knowledge, trách nhiệm người dùng và điều khoản sử dụng của trình xác thực 2FA / TOTP mã nguồn mở EncyAuth (giấy phép MIT).">
+  <meta name="twitter:image" content="https://encyauth.github.io/images/policy-thumbnail.webp">
+  <meta id="twitter-image-alt" name="twitter:image:alt" content="EncyAuth — Trình xác thực 2 bước (2FA / TOTP) mã nguồn mở bảo mật Zero-Knowledge">
+
+  <!-- 6. Khởi tạo ngôn ngữ & Đồng bộ Canonical trong <head> -->
+  <script>
+    (function () {
+      var BASE_URL = 'https://encyauth.github.io/policy.html';
+      var lang = 'vi';
+      try {
+        var params = new URLSearchParams(window.location.search);
+        if (params.has('lang')) {
+          var qLang = (params.get('lang') || '').trim().toLowerCase();
+          lang = qLang === 'vi' ? 'vi' : 'en';
+          if (lang === 'en' && qLang !== 'en') {
+            params.set('lang', 'en');
+            window.history.replaceState({}, '', window.location.pathname + '?' + params.toString() + window.location.hash);
+          }
+        }
+      } catch (e) {}
+
+      document.documentElement.lang = lang;
+      var canonicalEl = document.getElementById('canonical-link');
+      if (canonicalEl) {
+        canonicalEl.href = lang === 'en' ? BASE_URL + '?lang=en' : BASE_URL;
+      }
+    })();
+  </script>
+
+  <!-- 7. Dữ liệu có cấu trúc Schema.org -->
+  <script id="jsonld-schema" type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://encyauth.github.io/#website",
+        "url": "https://encyauth.github.io/",
+        "name": "EncyAuth",
+        "inLanguage": ["vi-VN", "en-US"]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://encyauth.github.io/policy.html#webpage",
+        "url": "https://encyauth.github.io/policy.html",
+        "name": "Chính sách Bảo mật & Điều khoản Sử dụng | EncyAuth",
+        "description": "Chính sách bảo mật, kiến trúc mã hóa Zero-Knowledge, trách nhiệm người dùng và điều khoản sử dụng của trình xác thực 2FA / TOTP mã nguồn mở miễn phí EncyAuth (giấy phép MIT).",
+        "inLanguage": "vi-VN",
+        "isPartOf": {
+          "@id": "https://encyauth.github.io/#website"
+        },
+        "about": {
+          "@id": "https://encyauth.github.io/#software"
+        },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://encyauth.github.io/images/policy-thumbnail.webp",
+          "width": 1536,
+          "height": 1024
+        },
+        "datePublished": "2026-12-08T00:00:00+07:00",
+        "dateModified": "2026-12-08T00:00:00+07:00",
+        "author": {
+          "@type": "Person",
+          "name": "Hoàng Đợi",
+          "url": "https://encyauth.github.io/author.html"
+        },
+        "breadcrumb": {
+          "@id": "https://encyauth.github.io/policy.html#breadcrumb"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://encyauth.github.io/#software",
+        "name": "EncyAuth",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Web, Android, iOS, Windows, macOS, Linux",
+        "inLanguage": "vi-VN",
+        "license": "https://opensource.org/license/mit",
+        "codeRepository": "https://github.com/encyauth/encyauth.github.io",
+        "downloadUrl": "https://github.com/encyauth/encyauth.github.io/releases",
+        "url": "https://encyauth.github.io/",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "VND"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Hoàng Đợi",
+          "url": "https://encyauth.github.io/author.html"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://encyauth.github.io/policy.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "EncyAuth",
+            "item": "https://encyauth.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Chính sách Bảo mật & Điều khoản",
+            "item": "https://encyauth.github.io/policy.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="/libs/style.css">
+</head>
+<body>
+
+  <header class="hero" id="top">
+    <div class="hero-topbar">
+      <div class="lang-switcher" role="group" aria-label="Chuyển đổi ngôn ngữ">
+        <button type="button" class="lang-btn" data-set-lang="vi">🇻🇳 Tiếng Việt</button>
+        <button type="button" class="lang-btn" data-set-lang="en">🇬🇧 English</button>
+      </div>
+    </div>
+
+    <div class="hero-badge">
+      <span data-lang="vi">Pháp lý &amp; Bảo mật • Trình xác thực 2FA / TOTP Zero-Knowledge • Giấy phép MIT</span>
+      <span data-lang="en" hidden>Legal &amp; Security • Zero-Knowledge 2FA / TOTP PWA • MIT License</span>
+    </div>
+    <h1 id="page-heading">Chính sách Bảo mật &amp; Điều khoản Sử dụng</h1>
+    <p>
+      <span data-lang="vi">Cam kết minh bạch về cách EncyAuth mã hóa khóa bí mật 2FA, lưu trữ và xử lý dữ liệu theo kiến trúc Zero-Knowledge, cùng các điều khoản sử dụng và trách nhiệm pháp lý.</span>
+      <span data-lang="en" hidden>Transparent commitment to how EncyAuth encrypts 2FA secrets, stores, and handles data under a Zero-Knowledge architecture, along with terms of use and legal responsibility.</span>
+    </p>
+    <div class="hero-meta">
+      <span data-lang="vi">Cập nhật lần cuối: <time datetime="2026-12-08">08/12/2026</time> • Giấy phép MIT</span>
+      <span data-lang="en" hidden>Last updated: <time datetime="2026-12-08">December 8, 2026</time> • MIT License</span>
+    </div>
+  </header>
+
+  <!-- Thanh điều hướng nhanh ghim cố định trên Mobile -->
+  <nav class="mobile-nav" aria-label="Điều hướng nhanh">
+    <div class="mobile-nav-top">
+      <span class="mobile-nav-title">
+        <span data-lang="vi">Mục lục chính sách</span>
+        <span data-lang="en" hidden>Policy Sections</span>
+      </span>
+      <div class="mobile-lang-switcher" role="group" aria-label="Chuyển đổi ngôn ngữ">
+        <button type="button" class="lang-btn" data-set-lang="vi">VI</button>
+        <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+      </div>
+    </div>
+    <div class="mobile-pills" id="mobile-pills">
+      <a href="#muc-1"><span data-lang="vi">1. Zero-Knowledge</span><span data-lang="en" hidden>1. Zero-Knowledge</span></a>
+      <a href="#muc-2"><span data-lang="vi">2. Dữ liệu xử lý</span><span data-lang="en" hidden>2. Data Handled</span></a>
+      <a href="#muc-3"><span data-lang="vi">3. Mã hóa &amp; Bảo vệ</span><span data-lang="en" hidden>3. Encryption &amp; Safeguards</span></a>
+      <a href="#muc-4"><span data-lang="vi">4. Hạ tầng &amp; Mã nguồn</span><span data-lang="en" hidden>4. Infrastructure &amp; Code</span></a>
+      <a href="#muc-5"><span data-lang="vi">5. Quyền người dùng</span><span data-lang="en" hidden>5. User Controls</span></a>
+      <a href="#muc-6"><span data-lang="vi">6. Điều khoản sử dụng</span><span data-lang="en" hidden>6. Terms of Use</span></a>
+      <a href="#muc-7"><span data-lang="vi">7. Liên hệ</span><span data-lang="en" hidden>7. Contact</span></a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Mục lục điều hướng (Desktop) -->
+    <aside class="sidebar">
+      <nav aria-label="Mục lục nội dung">
+        <h2>
+          <span data-lang="vi">Nội dung chính sách</span>
+          <span data-lang="en" hidden>Policy Contents</span>
+        </h2>
+        <ul class="toc" id="desktop-toc">
+          <li><a href="#muc-1"><span data-lang="vi">1. Kiến trúc Zero-Knowledge</span><span data-lang="en" hidden>1. Zero-Knowledge Architecture</span></a></li>
+          <li><a href="#muc-2"><span data-lang="vi">2. Phạm vi dữ liệu xử lý</span><span data-lang="en" hidden>2. Scope of Data Handled</span></a></li>
+          <li><a href="#muc-3"><span data-lang="vi">3. Tiêu chuẩn mã hóa &amp; Tự bảo vệ</span><span data-lang="en" hidden>3. Encryption &amp; Safeguards</span></a></li>
+          <li><a href="#muc-4"><span data-lang="vi">4. Hạ tầng &amp; Minh bạch mã nguồn</span><span data-lang="en" hidden>4. Infrastructure &amp; Open Source</span></a></li>
+          <li><a href="#muc-5"><span data-lang="vi">5. Quyền kiểm soát dữ liệu</span><span data-lang="en" hidden>5. Data Control Rights</span></a></li>
+          <li><a href="#muc-6"><span data-lang="vi">6. Điều khoản &amp; Miễn trừ</span><span data-lang="en" hidden>6. Terms &amp; Disclaimer</span></a></li>
+          <li><a href="#muc-7"><span data-lang="vi">7. Thông tin liên hệ</span><span data-lang="en" hidden>7. Contact Information</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="/" class="sidebar-ext-link" data-lang="vi">
+          <span>Mở ứng dụng EncyAuth</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
+          <span>Open EncyAuth App</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="https://github.com/encyauth/encyauth.github.io" target="_blank" rel="noopener noreferrer" class="sidebar-ext-link" data-lang="vi">
+          <span>Kho mã nguồn (GitHub)</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a href="https://github.com/encyauth/encyauth.github.io" target="_blank" rel="noopener noreferrer" class="sidebar-ext-link" data-lang="en" hidden>
+          <span>GitHub Repository (MIT)</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a href="/about.html" class="sidebar-ext-link" data-lang="vi">
+          <span>Giới thiệu EncyAuth</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/about.html?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
+          <span>About EncyAuth</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/changelog.html" class="sidebar-ext-link" data-lang="vi">
+          <span>Lịch sử phát triển</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/changelog.html?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
+          <span>Development History</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/deployment-guide.html" class="sidebar-ext-link" data-lang="vi">
+          <span>Hướng dẫn tự cài đặt</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/deployment-guide.html?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
+          <span>Deployment Guide</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/faq.html" class="sidebar-ext-link" data-lang="vi">
+          <span>Câu hỏi thường gặp</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/faq.html?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
+          <span>Frequently Asked Questions</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/author.html" class="sidebar-ext-link" data-lang="vi">
+          <span>Tác giả Hoàng Đợi</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/author.html?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
+          <span>Author Hoàng Đợi</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Nội dung chính -->
+    <main class="content">
+      <article class="doc-article">
+
+        <!-- Ảnh bìa Chính sách Bảo mật & Điều khoản Sử dụng -->
+        <figure class="article-cover">
+          <img
+            id="policy-hero-image"
+            src="/images/policy-thumbnail.webp"
+            alt="EncyAuth — Trình xác thực 2 bước (2FA / TOTP) mã nguồn mở bảo mật Zero-Knowledge"
+            width="1536"
+            height="1024"
+            fetchpriority="high"
+            decoding="sync">
+          <figcaption>
+            <span data-lang="vi">EncyAuth — Chính sách bảo mật Zero-Knowledge, mã hóa AES-GCM 256-bit trên trình duyệt và điều khoản sử dụng theo giấy phép MIT.</span>
+            <span data-lang="en" hidden>EncyAuth — Zero-Knowledge privacy policy, client-side AES-GCM 256-bit encryption, and MIT License terms of service.</span>
+          </figcaption>
+        </figure>
+
+        <!-- MỤC 1 -->
+        <section class="card" id="muc-1" aria-labelledby="heading-1">
+          <div class="step-header">
+            <div class="step-num" aria-hidden="true">1</div>
+            <h2 id="heading-1">
+              <span data-lang="vi">Cam kết bảo mật theo kiến trúc Zero-Knowledge</span>
+              <span data-lang="en" hidden>Security Commitment Under Zero-Knowledge Architecture</span>
+            </h2>
+          </div>
+
+          <p data-lang="vi"><strong>EncyAuth</strong> là trình xác thực 2 bước (2FA / TOTP) <strong>mã nguồn mở được phát hành miễn phí</strong> (giấy phép MIT) dưới dạng Progressive Web App (PWA), vận hành theo nguyên tắc <strong>Zero-Knowledge</strong>: máy chủ không thể đọc khóa bí mật 2FA hay nội dung dữ liệu nhạy cảm của người dùng. Toàn bộ việc mã hóa, giải mã và sinh mã TOTP đều thực hiện <strong>trực tiếp trên trình duyệt của thiết bị</strong> thông qua <em>Web Crypto API</em> và <em>OTPAuth</em> trước khi đồng bộ dữ liệu lên đám mây.</p>
+          <p data-lang="en" hidden><strong>EncyAuth</strong> is a <strong>free, open-source</strong> two-factor authentication (2FA / TOTP) Progressive Web App (PWA) (MIT License) built under a <strong>Zero-Knowledge</strong> principle: the server cannot read your 2FA secret keys or sensitive plaintext vault data. All encryption, decryption, and TOTP generation run <strong>directly inside your device's browser</strong> via the <em>Web Crypto API</em> and <em>OTPAuth</em> before any data is synced to the cloud.</p>
+
+          <div class="callout success">
+            <div data-lang="vi">
+              <span class="callout-title">Những thông tin máy chủ và nhà phát triển không nắm giữ ở dạng đọc được:</span>
+              • <strong>Mật khẩu chính (Master Password):</strong> Không gửi lên máy chủ, không lưu trong cơ sở dữ liệu, cookie hay bộ nhớ lưu trữ lâu dài.<br>
+              • <strong>Khóa mã hóa dữ liệu (DEK) dạng thô:</strong> Chỉ tồn tại tạm thời trên bộ nhớ RAM trong phiên mở khóa kho và được xóa khỏi RAM khi khóa kho, chuyển sang trạng thái ẩn (<code>hidden</code>) hoặc đăng xuất.<br>
+              • <strong>Khóa bí mật 2FA &amp; thông tin tài khoản đã lưu:</strong> Tên hiển thị dịch vụ và khóa bí mật Base32 / URI <code>otpauth://</code> đều được mã hóa thành chuỗi mật mã (ciphertext) trước khi lưu trữ.
+            </div>
+            <div data-lang="en" hidden>
+              <span class="callout-title">Information Not Accessible in Plaintext to the Server or Developer:</span>
+              • <strong>Master Password:</strong> Never sent to the server, and never stored in databases, cookies, or persistent storage.<br>
+              • <strong>Raw Data Encryption Key (DEK):</strong> Held only temporarily in volatile RAM while the vault is unlocked and cleared when locked, hidden (<code>hidden</code>), or signed out.<br>
+              • <strong>Stored 2FA Secrets &amp; Account Entries:</strong> Both service labels and Base32 secret keys / <code>otpauth://</code> URIs are encrypted into ciphertext before storage.
+            </div>
+          </div>
+        </section>
+
+        <!-- MỤC 2 -->
+        <section class="card" id="muc-2" aria-labelledby="heading-2">
+          <div class="step-header">
+            <div class="step-num" aria-hidden="true">2</div>
+            <h2 id="heading-2">
+              <span data-lang="vi">Phạm vi dữ liệu được xử lý và mục đích sử dụng</span>
+              <span data-lang="en" hidden>Scope of Data Handled &amp; Purpose of Use</span>
+            </h2>
+          </div>
+
+          <p data-lang="vi">EncyAuth không theo dõi lịch sử duyệt web, không chèn quảng cáo thương mại và không thu thập dữ liệu phân tích hành vi người dùng. Hệ thống chỉ xử lý các dữ liệu cần thiết cho xác thực, phân quyền và đồng bộ kho xác thực 2FA trên hạ tầng Firebase:</p>
+          <p data-lang="en" hidden>EncyAuth does not track browsing history, serve commercial ads, or collect behavioral analytics. The system handles only the data required for authentication, access control, and 2FA vault synchronization on Firebase:</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">
+                    <span data-lang="vi">Loại dữ liệu</span>
+                    <span data-lang="en" hidden>Data Type</span>
+                  </th>
+                  <th scope="col">
+                    <span data-lang="vi">Trạng thái lưu trữ</span>
+                    <span data-lang="en" hidden>Storage State</span>
+                  </th>
+                  <th scope="col">
+                    <span data-lang="vi">Mục đích sử dụng</span>
+                    <span data-lang="en" hidden>Purpose of Use</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Loại dữ liệu" data-label-vi="Loại dữ liệu" data-label-en="Data Type">
+                    <span data-lang="vi"><strong>Thông tin định danh Google</strong> (Email, UID)</span>
+                    <span data-lang="en" hidden><strong>Google Identity Information</strong> (Email, UID)</span>
+                  </td>
+                  <td data-label="Trạng thái lưu trữ" data-label-vi="Trạng thái lưu trữ" data-label-en="Storage State">
+                    <span data-lang="vi">Hồ sơ tài khoản trong <code>users_list</code></span>
+                    <span data-lang="en" hidden>Account entry in <code>users_list</code></span>
+                  </td>
+                  <td data-label="Mục đích sử dụng" data-label-vi="Mục đích sử dụng" data-label-en="Purpose of Use">
+                    <span data-lang="vi">Xác thực đăng nhập Google, kiểm tra trạng thái kích hoạt (<code>active</code>) và phân quyền (<code>ADMIN</code> / <code>MEMBER</code>).</span>
+                    <span data-lang="en" hidden>Authenticate Google sign-in, verify active status (<code>active</code>), and enforce roles (<code>ADMIN</code> / <code>MEMBER</code>).</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Loại dữ liệu" data-label-vi="Loại dữ liệu" data-label-en="Data Type">
+                    <span data-lang="vi"><strong>Kho dữ liệu 2FA</strong> (Tên dịch vụ, khóa bí mật TOTP)</span>
+                    <span data-lang="en" hidden><strong>2FA Vault Data</strong> (Service label, TOTP secret key)</span>
+                  </td>
+                  <td data-label="Trạng thái lưu trữ" data-label-vi="Trạng thái lưu trữ" data-label-en="Storage State">
+                    <span data-lang="vi"><strong>Mã hóa AES-GCM 256-bit</strong> trong Cloud Firestore</span>
+                    <span data-lang="en" hidden><strong>AES-GCM 256-bit Encrypted</strong> in Cloud Firestore</span>
+                  </td>
+                  <td data-label="Mục đích sử dụng" data-label-vi="Mục đích sử dụng" data-label-en="Purpose of Use">
+                    <span data-lang="vi">Đồng bộ giữa các thiết bị được cấp quyền và hỗ trợ sinh mã 2FA khi ngoại tuyến (Offline).</span>
+                    <span data-lang="en" hidden>Sync across authorized devices and support offline 2FA code generation.</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Loại dữ liệu" data-label-vi="Loại dữ liệu" data-label-en="Data Type">
+                    <span data-lang="vi"><strong>Khóa dữ liệu bọc (Wrapped DEK)</strong></span>
+                    <span data-lang="en" hidden><strong>Wrapped Data Encryption Key (Wrapped DEK)</strong></span>
+                  </td>
+                  <td data-label="Trạng thái lưu trữ" data-label-vi="Trạng thái lưu trữ" data-label-en="Storage State">
+                    <span data-lang="vi"><strong>Mã hóa qua PBKDF2</strong> tại bản ghi xác thực (<code>verify</code>)</span>
+                    <span data-lang="en" hidden><strong>PBKDF2 Encrypted</strong> in verification record (<code>verify</code>)</span>
+                  </td>
+                  <td data-label="Mục đích sử dụng" data-label-vi="Mục đích sử dụng" data-label-en="Purpose of Use">
+                    <span data-lang="vi">Mở khóa kho dữ liệu bằng Mật khẩu chính và đổi Mật khẩu chính nhanh mà không cần mã hóa lại toàn bộ bản ghi 2FA.</span>
+                    <span data-lang="en" hidden>Unlock the vault with the Master Password and rotate the Master Password without re-encrypting every 2FA entry.</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Loại dữ liệu" data-label-vi="Loại dữ liệu" data-label-en="Data Type">
+                    <span data-lang="vi"><strong>Trạng thái chống dò mật khẩu</strong> (<code>failCount</code>, <code>lockUntil</code>)</span>
+                    <span data-lang="en" hidden><strong>Brute-Force Lockout State</strong> (<code>failCount</code>, <code>lockUntil</code>)</span>
+                  </td>
+                  <td data-label="Trạng thái lưu trữ" data-label-vi="Trạng thái lưu trữ" data-label-en="Storage State">
+                    <span data-lang="vi">Bộ đếm &amp; mốc thời gian trong <code>auth_security</code></span>
+                    <span data-lang="en" hidden>Counters &amp; timestamp in <code>auth_security</code></span>
+                  </td>
+                  <td data-label="Mục đích sử dụng" data-label-vi="Mục đích sử dụng" data-label-en="Purpose of Use">
+                    <span data-lang="vi">Tạm khóa bảo mật (3 phút) khi nhập sai Mật khẩu chính vượt mức cho phép (<code>5</code> lần), đồng bộ trên các thiết bị.</span>
+                    <span data-lang="en" hidden>Temporarily lock unlocking (3 minutes) after exceeding allowed failed Master Password attempts (<code>5</code> tries), synced across devices.</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Loại dữ liệu" data-label-vi="Loại dữ liệu" data-label-en="Data Type">
+                    <span data-lang="vi"><strong>Tệp sao lưu đám mây</strong> (<code>EncyAuth_*.json</code>)</span>
+                    <span data-lang="en" hidden><strong>Cloud Backup Files</strong> (<code>EncyAuth_*.json</code>)</span>
+                  </td>
+                  <td data-label="Trạng thái lưu trữ" data-label-vi="Trạng thái lưu trữ" data-label-en="Storage State">
+                    <span data-lang="vi"><strong>Đã mã hóa toàn bộ</strong> tại <code>auth_backups/shared/</code></span>
+                    <span data-lang="en" hidden><strong>Fully Encrypted</strong> at <code>auth_backups/shared/</code></span>
+                  </td>
+                  <td data-label="Mục đích sử dụng" data-label-vi="Mục đích sử dụng" data-label-en="Purpose of Use">
+                    <span data-lang="vi">Sao lưu và khôi phục bản chụp dữ liệu trên Firebase Storage khi Quản trị viên (<code>ADMIN</code>) thực hiện hoặc tự động sao lưu sau khi thêm/sửa tài khoản.</span>
+                    <span data-lang="en" hidden>Backup and restore encrypted snapshots on Firebase Storage when initiated by an Administrator (<code>ADMIN</code>) or automatically after adding/editing accounts.</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- MỤC 3 -->
+        <section class="card" id="muc-3" aria-labelledby="heading-3">
+          <div class="step-header">
+            <div class="step-num" aria-hidden="true">3</div>
+            <h2 id="heading-3">
+              <span data-lang="vi">Tiêu chuẩn mã hóa &amp; Cơ chế tự bảo vệ</span>
+              <span data-lang="en" hidden>Encryption Standards &amp; Safeguards</span>
+            </h2>
+          </div>
+
+          <ul>
+            <li>
+              <span data-lang="vi"><strong>Dẫn xuất khóa PBKDF2-HMAC-SHA256:</strong> Sử dụng <code>800.000</code> vòng lặp kèm Salt ngẫu nhiên 16 bytes để tăng chi phí tính toán trước các cuộc tấn công dò đoán (brute-force).</span>
+              <span data-lang="en" hidden><strong>PBKDF2-HMAC-SHA256 Key Derivation:</strong> Uses <code>800,000</code> iterations with a random 16-byte Salt to increase computational cost against brute-force attacks.</span>
+            </li>
+            <li>
+              <span data-lang="vi"><strong>Mã hóa xác thực AES-GCM 256-bit:</strong> Dữ liệu nhạy cảm (tên dịch vụ, khóa bí mật 2FA) được mã hóa bằng Khóa dữ liệu (DEK) với IV ngẫu nhiên 12 bytes (96-bit) cho từng lần mã hóa.</span>
+              <span data-lang="en" hidden><strong>AES-GCM 256-bit Authenticated Encryption:</strong> Sensitive fields (service labels, 2FA secret keys) are encrypted using a Data Encryption Key (DEK) with a unique random 12-byte (96-bit) IV per encryption.</span>
+            </li>
+            <li>
+              <span data-lang="vi"><strong>Tự động khóa &amp; ẩn mã 2FA:</strong> Tự khóa kho dữ liệu và xóa DEK khỏi RAM sau <code>3 phút</code> không thao tác; chỉ giải mã từng tài khoản đang xem và tự ẩn mã 2FA sau <code>15 giây</code> hoặc ngay khi ứng dụng/tab chuyển sang trạng thái ẩn (<code>hidden</code>) hay khóa kho.</span>
+              <span data-lang="en" hidden><strong>Auto-Lock &amp; Auto-Hide 2FA Codes:</strong> Automatically locks the vault and clears the DEK from RAM after <code>3 minutes</code> of inactivity; decrypts one active entry at a time and hides revealed 2FA codes after <code>15 seconds</code> or immediately when the page/tab becomes <code>hidden</code> or locks.</span>
+            </li>
+            <li>
+              <span data-lang="vi"><strong>Bảo vệ ngữ cảnh &amp; trường nhập liệu:</strong> Yêu cầu ngữ cảnh bảo mật <strong>HTTPS (Secure Context)</strong>, áp dụng chính sách bảo mật nội dung (CSP), tắt gợi ý tự động điền (autofill) trên các ô nhập nhạy cảm và dọn dẹp dữ liệu đang nhập dở khi khóa kho.</span>
+              <span data-lang="en" hidden><strong>Context &amp; Input Hardening:</strong> Requires a secure <strong>HTTPS (Secure Context)</strong>, enforces Content Security Policy (CSP) rules, disables browser autofill on sensitive inputs, and wipes in-progress form data when locking the vault.</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- MỤC 4 -->
+        <section class="card" id="muc-4" aria-labelledby="heading-4">
+          <div class="step-header">
+            <div class="step-num" aria-hidden="true">4</div>
+            <h2 id="heading-4">
+              <span data-lang="vi">Hạ tầng lưu trữ &amp; Tính minh bạch mã nguồn</span>
+              <span data-lang="en" hidden>Storage Infrastructure &amp; Open-Source Transparency</span>
+            </h2>
+          </div>
+
+          <p data-lang="vi">EncyAuth không bán, cho thuê hoặc chia sẻ dữ liệu người dùng cho bên thứ ba. Mã nguồn được công bố công khai để bạn tự kiểm chứng và tự triển khai trên hạ tầng <strong>Google Firebase</strong>:</p>
+          <p data-lang="en" hidden>EncyAuth never sells, rents, or shares user data with third parties. The source code is publicly available so you can audit it and self-host on <strong>Google Firebase</strong> infrastructure:</p>
+
+          <ul>
+            <li>
+              <span data-lang="vi"><strong>Mã nguồn mở (Giấy phép MIT):</strong> Toàn bộ mã nguồn và tài liệu hướng dẫn được chia sẻ tại <a href="https://github.com/encyauth/encyauth.github.io" target="_blank" rel="noopener noreferrer">GitHub Repository</a> và <a href="https://github.com/encyauth/encyauth.github.io/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>, cho phép bạn tự kiểm tra hoặc tự triển khai (Self-Hosted) trên dự án Firebase riêng.</span>
+              <span data-lang="en" hidden><strong>Open Source (MIT License):</strong> Source code and deployment guides are available at <a href="https://github.com/encyauth/encyauth.github.io" target="_blank" rel="noopener noreferrer">GitHub Repository</a> and <a href="https://github.com/encyauth/encyauth.github.io/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>, allowing independent review or self-hosting on your own Firebase project.</span>
+            </li>
+            <li>
+              <span data-lang="vi"><strong>Firebase Authentication:</strong> Hỗ trợ đăng nhập Google; ứng dụng không lưu mật khẩu tài khoản Google của người dùng.</span>
+              <span data-lang="en" hidden><strong>Firebase Authentication:</strong> Supports Google sign-in; the app never stores your Google account password.</span>
+            </li>
+            <li>
+              <span data-lang="vi"><strong>Cloud Firestore &amp; Cloud Storage:</strong> Lưu trữ các bản ghi và tệp sao lưu đã được mã hóa trên thiết bị, đi kèm quy tắc bảo mật phía máy chủ (Firestore / Storage Security Rules).</span>
+              <span data-lang="en" hidden><strong>Cloud Firestore &amp; Cloud Storage:</strong> Stores client-encrypted records and backup files, governed by server-side Firestore and Storage Security Rules.</span>
+            </li>
+            <li>
+              <span data-lang="vi"><strong>Lưu trữ cục bộ cho chế độ ngoại tuyến:</strong> Sử dụng bộ nhớ trình duyệt (IndexedDB / <code>persistentLocalCache</code>, Service Worker Cache Storage và <code>localStorage</code> cho tùy chọn ngôn ngữ) để hỗ trợ sinh mã 2FA ngoại tuyến; dữ liệu phiên và bộ nhớ đệm cơ sở dữ liệu được dọn dẹp khi đăng xuất.</span>
+              <span data-lang="en" hidden><strong>Local Storage for Offline Mode:</strong> Uses browser storage (IndexedDB / <code>persistentLocalCache</code>, Service Worker Cache Storage, and <code>localStorage</code> for language preferences) to enable offline 2FA generation; session data and database caches are cleared upon sign-out.</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- MỤC 5 -->
+        <section class="card" id="muc-5" aria-labelledby="heading-5">
+          <div class="step-header">
+            <div class="step-num" aria-hidden="true">5</div>
+            <h2 id="heading-5">
+              <span data-lang="vi">Quyền kiểm soát &amp; Quản lý dữ liệu của người dùng</span>
+              <span data-lang="en" hidden>User Data Control &amp; Management Rights</span>
+            </h2>
+          </div>
+
+          <p data-lang="vi">Bạn chủ động quản lý dữ liệu của mình thông qua các chức năng tích hợp sẵn trong ứng dụng:</p>
+          <p data-lang="en" hidden>You manage your vault data directly through built-in application controls:</p>
+
+          <ul>
+            <li>
+              <span data-lang="vi"><strong>Sao lưu &amp; khôi phục dữ liệu:</strong> Xuất tệp sao lưu mã hóa <code>EncyAuth_*.json</code> hoặc khôi phục từ tệp / bản sao lưu trên Cloud khi cần dự phòng hoặc chuyển đổi.</span>
+              <span data-lang="en" hidden><strong>Backup &amp; Restore:</strong> Export encrypted <code>EncyAuth_*.json</code> backups or restore from a file or Cloud backup for safekeeping or migration.</span>
+            </li>
+            <li>
+              <span data-lang="vi"><strong>Đổi Mật khẩu chính:</strong> Quản trị viên (<code>ADMIN</code>) có thể đổi <em>Mật khẩu chính</em> trong mục Công cụ để bọc lại khóa DEK bằng mật khẩu mới.</span>
+              <span data-lang="en" hidden><strong>Master Password Rotation:</strong> Administrators (<code>ADMIN</code>) can change the <em>Master Password</em> under Tools to re-wrap the DEK with a new password.</span>
+            </li>
+            <li>
+              <span data-lang="vi"><strong>Xóa dữ liệu:</strong> Quản trị viên (<code>ADMIN</code>) có thể xóa từng mục tài khoản 2FA hoặc dùng <em>Xóa tất cả dữ liệu</em> để xóa dữ liệu trong kho và khóa xác thực trên hệ thống.</span>
+              <span data-lang="en" hidden><strong>Data Deletion:</strong> Administrators (<code>ADMIN</code>) can delete individual 2FA entries or use <em>Delete All Data</em> to remove vault entries and the verification key from the system.</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- MỤC 6 -->
+        <section class="card" id="muc-6" aria-labelledby="heading-6">
+          <div class="step-header">
+            <div class="step-num" aria-hidden="true">6</div>
+            <h2 id="heading-6">
+              <span data-lang="vi">Điều khoản sử dụng &amp; Từ chối trách nhiệm pháp lý</span>
+              <span data-lang="en" hidden>Terms of Use &amp; Legal Disclaimer</span>
+            </h2>
+          </div>
+
+          <div class="callout danger">
+            <div data-lang="vi">
+              <span class="callout-title">Người dùng tự chịu trách nhiệm hoàn toàn với dữ liệu, khóa bí mật 2FA &amp; Mật khẩu chính:</span>
+              • <strong>Không khôi phục Mật khẩu chính:</strong> Do kiến trúc Zero-Knowledge, <strong>không có cơ chế khôi phục Mật khẩu chính</strong> từ máy chủ hay tác giả. Nếu quên hoặc làm thất lạc Mật khẩu chính mà không có khóa bí mật gốc (Base32 hoặc URI <code>otpauth://</code>) hay bản sao lưu hợp lệ, dữ liệu mã hóa sẽ <strong>vĩnh viễn không thể giải mã</strong>.<br>
+              • <strong>Tự quản lý sao lưu &amp; hạ tầng tự cài đặt:</strong> Người dùng tự chịu trách nhiệm lưu trữ an toàn các tệp sao lưu <code>EncyAuth_*.json</code>, cấu hình quyền truy cập Firebase (Authentication, Firestore, Storage Security Rules) và quản lý tài khoản/thành viên khi tự triển khai.
+            </div>
+            <div data-lang="en" hidden>
+              <span class="callout-title">Full User Responsibility for Data, 2FA Secrets &amp; Master Password:</span>
+              • <strong>No Master Password Recovery:</strong> Due to the Zero-Knowledge architecture, <strong>there is no Master Password recovery</strong> from the server or the author. If you forget or lose your Master Password without original secret keys (Base32 or <code>otpauth://</code> URIs) or a valid backup, encrypted data will be <strong>permanently undecryptable</strong>.<br>
+              • <strong>Self-Managed Backups &amp; Self-Hosted Infrastructure:</strong> Users are solely responsible for safely storing <code>EncyAuth_*.json</code> backups, configuring Firebase access controls (Authentication, Firestore, and Storage Security Rules), and managing user/member accounts when self-hosting.
+            </div>
+          </div>
+
+          <ul>
+            <li>
+              <span data-lang="vi"><strong>Tác giả từ chối trách nhiệm pháp lý:</strong> Trong phạm vi tối đa được pháp luật cho phép, <strong>tác giả Hoàng Đợi từ chối mọi trách nhiệm pháp lý</strong> — bao gồm nhưng không giới hạn ở thiệt hại trực tiếp, gián tiếp, ngẫu nhiên, đặc biệt hoặc do hậu quả, mất mát dữ liệu, gián đoạn dịch vụ, rò rỉ thông tin hoặc tổn thất tài chính phát sinh từ việc sử dụng, không thể sử dụng, cấu hình sai hoặc triển khai mã nguồn EncyAuth.</span>
+              <span data-lang="en" hidden><strong>Legal Disclaimer by Author:</strong> To the maximum extent permitted by applicable law, <strong>author Hoàng Đợi disclaims all legal liability</strong> — including without limitation direct, indirect, incidental, special, or consequential damages, data loss, service interruption, information exposure, or financial loss arising out of or related to the use, inability to use, misconfiguration, or deployment of EncyAuth.</span>
+            </li>
+            <li>
+              <span data-lang="vi"><strong>Cung cấp nguyên trạng theo Giấy phép MIT:</strong> EncyAuth được phát hành miễn phí theo <a href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">Giấy phép MIT</a> trên cơ sở <strong>"AS IS" (nguyên trạng)</strong> và <strong>"AS AVAILABLE" (sẵn có)</strong>, không kèm theo bất kỳ bảo đảm rõ ràng hoặc ngầm định nào về tính liên tục, không lỗi hoặc phù hợp cho một mục đích cụ thể.</span>
+              <span data-lang="en" hidden><strong>Provided "AS IS" Under MIT License:</strong> EncyAuth is provided free of charge under the <a href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">MIT License</a> on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis, without warranty of any kind, express or implied, regarding uninterrupted operation, error-free execution, or fitness for a particular purpose.</span>
+            </li>
+            <li>
+              <span data-lang="vi"><strong>Trách nhiệm bảo mật thiết bị, đồng hồ UTC &amp; tài khoản:</strong> Người dùng tự chịu trách nhiệm bảo vệ thiết bị cá nhân khỏi mã độc, phần mềm gián điệp (keylogger, trojan), trình duyệt/tiện ích không tin cậy và truy cập vật lý trái phép, đồng bộ chuẩn xác thời gian UTC trên thiết bị cho mã TOTP và bảo mật tài khoản Google dùng để đăng nhập.</span>
+              <span data-lang="en" hidden><strong>Endpoint, UTC Clock &amp; Account Responsibility:</strong> Users are solely responsible for protecting their devices against malware, spyware (keyloggers, trojans), untrusted browsers/extensions, and unauthorized physical access, keeping device UTC time accurate for TOTP codes, and securing the Google account used for sign-in.</span>
+            </li>
+            <li>
+              <span data-lang="vi"><strong>Tuân thủ pháp luật khi sử dụng:</strong> Người dùng tự chịu trách nhiệm pháp lý đối với nội dung mình lưu trữ và cam kết sử dụng EncyAuth hợp pháp, tuân thủ quy định pháp luật hiện hành tại quốc gia hoặc khu vực của mình.</span>
+              <span data-lang="en" hidden><strong>Lawful Use Responsibility:</strong> Users bear legal responsibility for the content they store and agree to use EncyAuth lawfully in compliance with applicable laws in their jurisdiction.</span>
+            </li>
+            <li>
+              <span data-lang="vi"><strong>Cập nhật điều khoản:</strong> Điều khoản này có thể được cập nhật theo sự phát triển của dự án; ngày cập nhật mới nhất luôn hiển thị ở đầu trang.</span>
+              <span data-lang="en" hidden><strong>Policy Updates:</strong> These terms may be updated as the project evolves; the latest revision date is always shown at the top of the page.</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- MỤC 7 -->
+        <section class="card" id="muc-7" aria-labelledby="heading-7">
+          <div class="step-header">
+            <div class="step-num" aria-hidden="true">7</div>
+            <h2 id="heading-7">
+              <span data-lang="vi">Thông tin liên hệ &amp; Giải đáp thắc mắc</span>
+              <span data-lang="en" hidden>Contact Information &amp; Inquiries</span>
+            </h2>
+          </div>
+
+          <p data-lang="vi">Nếu bạn có câu hỏi về Chính sách Bảo mật, cách vận hành mã nguồn hoặc quyền riêng tư trên EncyAuth, vui lòng truy cập <a href="/author.html">trang tác giả Hoàng Đợi</a> hoặc liên hệ qua <a href="/author.html#muc-4">kênh liên hệ trực tiếp</a>.</p>
+          <p data-lang="en" hidden>If you have questions about this Privacy Policy, how the codebase works, or privacy on EncyAuth, please visit <a href="/author.html?lang=en">author Hoàng Đợi's page</a> or reach out via <a href="/author.html?lang=en#muc-4">direct contact channels</a>.</p>
+        </section>
+
+      </article>
+    </main>
+  </div>
+
+  <button type="button" class="back-top" id="back-top" aria-label="Cuộn lên đầu trang" title="Lên đầu trang">↑</button>
+
+  <footer class="site-footer">
+    <div class="footer-inner" data-lang="vi">
+      <div class="footer-brand">
+        <strong>EncyAuth</strong> — Trình xác thực 2 bước (2FA / TOTP) • Phát triển bởi <strong><a href="/author.html">Hoàng Đợi</a></strong>
+      </div>
+      <nav class="footer-nav" aria-label="Liên kết chân trang">
+        <a href="/">Ứng dụng</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="https://github.com/encyauth/encyauth.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/about.html">Giới thiệu</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/changelog.html">Lịch sử</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/deployment-guide.html">Triển khai</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/faq.html">Hỏi đáp</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/author.html">Tác giả</a>
+      </nav>
+    </div>
+
+    <div class="footer-inner" data-lang="en" hidden>
+      <div class="footer-brand">
+        <strong>EncyAuth</strong> — 2FA / TOTP Authenticator • Developed by <strong><a href="/author.html?lang=en">Hoàng Đợi</a></strong>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="/?lang=en">App</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="https://github.com/encyauth/encyauth.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/about.html?lang=en">About</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/changelog.html?lang=en">Changelog</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/deployment-guide.html?lang=en">Deployment</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/faq.html?lang=en">FAQ</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/author.html?lang=en">Author</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // 0. Quản lý chuyển đổi ngôn ngữ & đồng bộ thẻ SEO động (VI / EN)
+    const LANG_STORAGE_KEY = 'encyauth_docs_lang';
+    const I18N = {
+      vi: {
+        title: 'Chính sách Bảo mật & Điều khoản Sử dụng | EncyAuth',
+        heading: 'Chính sách Bảo mật & Điều khoản Sử dụng',
+        description: 'Chính sách bảo mật, kiến trúc Zero-Knowledge, mã hóa AES-GCM 256-bit với PBKDF2 800.000 vòng lặp, trách nhiệm người dùng và điều khoản sử dụng của EncyAuth (giấy phép MIT).',
+        ogDescription: 'Cam kết bảo mật Zero-Knowledge: khóa bí mật 2FA và thông tin dịch vụ được mã hóa AES-GCM 256-bit trực tiếp trên trình duyệt trước khi đồng bộ lên đám mây.',
+        imageAlt: 'EncyAuth — Trình xác thực 2 bước (2FA / TOTP) mã nguồn mở bảo mật Zero-Knowledge',
+        schemaPageName: 'Chính sách Bảo mật & Điều khoản Sử dụng | EncyAuth',
+        schemaPageDesc: 'Chính sách bảo mật, kiến trúc mã hóa Zero-Knowledge, trách nhiệm người dùng và điều khoản sử dụng của trình xác thực 2FA / TOTP mã nguồn mở miễn phí EncyAuth (giấy phép MIT).',
+        breadcrumbPolicy: 'Chính sách Bảo mật & Điều khoản',
+        canonical: 'https://encyauth.github.io/policy.html',
+        homeUrl: 'https://encyauth.github.io/',
+        ogLocale: 'vi_VN',
+        ogLocaleAlt: 'en_US',
+        schemaLang: 'vi-VN',
+        backTop: 'Cuộn lên đầu trang',
+        navQuick: 'Điều hướng nhanh',
+        navToc: 'Mục lục nội dung',
+        navLang: 'Chuyển đổi ngôn ngữ'
+      },
+      en: {
+        title: 'Privacy Policy & Terms of Service | EncyAuth',
+        heading: 'Privacy Policy & Terms of Service',
+        description: 'Privacy policy, Zero-Knowledge architecture, AES-GCM 256-bit encryption with 800,000 PBKDF2 iterations, user responsibility, and terms of use for EncyAuth (MIT License).',
+        ogDescription: 'Zero-Knowledge security commitment: 2FA secrets and service data are encrypted with AES-GCM 256-bit directly in your browser before syncing to the cloud.',
+        imageAlt: 'EncyAuth — Open-Source Zero-Knowledge 2FA / TOTP Authenticator',
+        schemaPageName: 'Privacy Policy & Terms of Service | EncyAuth',
+        schemaPageDesc: 'Privacy policy, Zero-Knowledge encryption architecture, user responsibility, and terms of use for the free, open-source EncyAuth 2FA / TOTP authenticator (MIT License).',
+        breadcrumbPolicy: 'Privacy Policy & Terms',
+        canonical: 'https://encyauth.github.io/policy.html?lang=en',
+        homeUrl: 'https://encyauth.github.io/?lang=en',
+        ogLocale: 'en_US',
+        ogLocaleAlt: 'vi_VN',
+        schemaLang: 'en-US',
+        backTop: 'Scroll to top',
+        navQuick: 'Quick Navigation',
+        navToc: 'Table of Contents',
+        navLang: 'Language Switcher'
+      }
+    };
+
+    function getCurrentLang() {
+      return document.documentElement.lang === 'en' ? 'en' : 'vi';
+    }
+
+    const schemaEl = document.getElementById('jsonld-schema');
+    let schemaData = null;
+    if (schemaEl) {
+      try {
+        schemaData = JSON.parse(schemaEl.textContent);
+      } catch {}
+    }
+
+    function syncSchemaLanguage(lang) {
+      if (!schemaEl || !schemaData) return;
+      const dict = I18N[lang];
+      if (Array.isArray(schemaData['@graph'])) {
+        schemaData['@graph'].forEach(node => {
+          if (node['@type'] === 'WebPage') {
+            node.inLanguage = dict.schemaLang;
+            node.url = dict.canonical;
+            node.name = dict.schemaPageName;
+            node.description = dict.schemaPageDesc;
+          } else if (node['@type'] === 'SoftwareApplication') {
+            node.inLanguage = dict.schemaLang;
+            node.url = dict.homeUrl;
+          } else if (node['@type'] === 'BreadcrumbList' && Array.isArray(node.itemListElement)) {
+            if (node.itemListElement[0]) node.itemListElement[0].item = dict.homeUrl;
+            if (node.itemListElement[1]) {
+              node.itemListElement[1].name = dict.breadcrumbPolicy;
+              node.itemListElement[1].item = dict.canonical;
+            }
+          }
+        });
+      }
+      schemaEl.textContent = JSON.stringify(schemaData);
+    }
+
+    function applyLanguage(lang, updateHistory = false) {
+      const normalized = lang === 'en' ? 'en' : 'vi';
+      const dict = I18N[normalized];
+      document.documentElement.lang = normalized;
+      document.title = dict.title;
+
+      const pageHeading = document.getElementById('page-heading');
+      if (pageHeading) pageHeading.textContent = dict.heading;
+
+      const policyHeroImage = document.getElementById('policy-hero-image');
+      if (policyHeroImage) policyHeroImage.setAttribute('alt', dict.imageAlt);
+
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute('content', dict.description);
+
+      const ogTitle = document.getElementById('og-title');
+      if (ogTitle) ogTitle.setAttribute('content', dict.title);
+
+      const ogDesc = document.getElementById('og-description');
+      if (ogDesc) ogDesc.setAttribute('content', dict.ogDescription);
+
+      const ogImageAlt = document.getElementById('og-image-alt');
+      if (ogImageAlt) ogImageAlt.setAttribute('content', dict.imageAlt);
+
+      const ogLocale = document.querySelector('meta[property="og:locale"]');
+      if (ogLocale) ogLocale.setAttribute('content', dict.ogLocale);
+
+      const ogLocaleAlt = document.querySelector('meta[property="og:locale:alternate"]');
+      if (ogLocaleAlt) ogLocaleAlt.setAttribute('content', dict.ogLocaleAlt);
+
+      const twTitle = document.getElementById('twitter-title');
+      if (twTitle) twTitle.setAttribute('content', dict.title);
+
+      const twDesc = document.getElementById('twitter-description');
+      if (twDesc) twDesc.setAttribute('content', dict.ogDescription);
+
+      const twImageAlt = document.getElementById('twitter-image-alt');
+      if (twImageAlt) twImageAlt.setAttribute('content', dict.imageAlt);
+
+      const ogUrl = document.getElementById('og-url');
+      if (ogUrl) ogUrl.setAttribute('content', dict.canonical);
+
+      const canonicalLink = document.getElementById('canonical-link');
+      if (canonicalLink) canonicalLink.setAttribute('href', dict.canonical);
+
+      syncSchemaLanguage(normalized);
+
+      document.querySelectorAll('[data-lang]').forEach(el => {
+        el.hidden = el.getAttribute('data-lang') !== normalized;
+      });
+
+      document.querySelectorAll('[data-set-lang]').forEach(btn => {
+        const isActive = btn.getAttribute('data-set-lang') === normalized;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+
+      document.querySelectorAll('td[data-label-vi]').forEach(td => {
+        const label = normalized === 'en'
+          ? td.getAttribute('data-label-en')
+          : td.getAttribute('data-label-vi');
+        if (label) td.setAttribute('data-label', label);
+      });
+
+      const mobileNav = document.querySelector('.mobile-nav');
+      if (mobileNav) mobileNav.setAttribute('aria-label', dict.navQuick);
+
+      const sidebarNav = document.querySelector('.sidebar nav');
+      if (sidebarNav) sidebarNav.setAttribute('aria-label', dict.navToc);
+
+      document.querySelectorAll('.lang-switcher, .mobile-lang-switcher').forEach(el => {
+        el.setAttribute('aria-label', dict.navLang);
+      });
+
+      const backTop = document.getElementById('back-top');
+      if (backTop) {
+        backTop.setAttribute('aria-label', dict.backTop);
+        backTop.setAttribute('title', dict.backTop);
+      }
+
+      try {
+        localStorage.setItem(LANG_STORAGE_KEY, normalized);
+        if (updateHistory) {
+          const url = new URL(window.location.href);
+          if (normalized === 'en') {
+            url.searchParams.set('lang', 'en');
+          } else {
+            url.searchParams.delete('lang');
+          }
+          window.history.replaceState({}, '', url.toString());
+        }
+      } catch {}
+    }
+
+    document.querySelectorAll('[data-set-lang]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyLanguage(btn.getAttribute('data-set-lang'), true);
+      });
+    });
+
+    applyLanguage(getCurrentLang(), false);
+
+    // 1. Scroll-Spy (tối ưu với requestAnimationFrame) & Nút cuộn lên đầu trang
+    const sections = document.querySelectorAll('main .card[id]');
+    const mobilePillsContainer = document.getElementById('mobile-pills');
+    const mobileLinks = document.querySelectorAll('#mobile-pills a');
+    const desktopLinks = document.querySelectorAll('#desktop-toc a');
+    const backTopBtn = document.getElementById('back-top');
+    let isManualNav = false;
+    let manualNavTimer = null;
+    let ticking = false;
+
+    mobileLinks.forEach(a => {
+      a.addEventListener('click', () => {
+        isManualNav = true;
+        clearTimeout(manualNavTimer);
+        manualNavTimer = setTimeout(() => { isManualNav = false; }, 650);
+      });
+    });
+
+    function onScrollSpy() {
+      const scrollY = window.scrollY;
+      if (backTopBtn) {
+        backTopBtn.classList.toggle('visible', scrollY > 360);
+      }
+
+      let currentId = '';
+      const offset = window.innerWidth <= 820 ? 140 : 100;
+      sections.forEach(sec => {
+        if (scrollY >= sec.offsetTop - offset) {
+          currentId = sec.id;
+        }
+      });
+
+      if (!currentId && sections.length) currentId = sections[0].id;
+
+      desktopLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === `#${currentId}`);
+      });
+
+      mobileLinks.forEach(a => {
+        const isActive = a.getAttribute('href') === `#${currentId}`;
+        a.classList.toggle('active', isActive);
+        if (isActive && mobilePillsContainer && !isManualNav) {
+          const left = a.offsetLeft - mobilePillsContainer.clientWidth / 2 + a.clientWidth / 2;
+          mobilePillsContainer.scrollTo({ left, behavior: 'smooth' });
+        }
+      });
+    }
+
+    function requestScrollSpy() {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          onScrollSpy();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }
+
+    window.addEventListener('scroll', requestScrollSpy, { passive: true });
+    window.addEventListener('resize', requestScrollSpy, { passive: true });
+    onScrollSpy();
+
+    if (backTopBtn) {
+      backTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+  </script>
+</body>
+</html>

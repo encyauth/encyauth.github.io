@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <!-- 1. Meta cơ bản & Chuẩn SEO (Google Search Central) -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Câu hỏi thường gặp (FAQ) | EncyAuth — Trình xác thực 2FA / TOTP</title>
+  <meta name="description" content="Giải đáp các câu hỏi thường gặp về EncyAuth: Mật khẩu chính, mã hóa Zero-Knowledge AES-GCM 256-bit, phân quyền ADMIN/MEMBER, sao lưu EncyAuth_*.json, chế độ ngoại tuyến và hỗ trợ đa ngôn ngữ.">
+
+  <!-- 2. Canonical, Hreflang & Manifest -->
+  <link id="canonical-link" rel="canonical" href="https://encyauth.github.io/faq.html">
+  <link rel="alternate" hreflang="vi" href="https://encyauth.github.io/faq.html">
+  <link rel="alternate" hreflang="en" href="https://encyauth.github.io/faq.html?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://encyauth.github.io/faq.html">
+  <link rel="manifest" href="/manifest.json">
+
+  <!-- 3. Biểu tượng & Giao diện trình duyệt -->
+  <meta name="theme-color" content="#0d9488">
+  <meta name="application-name" content="EncyAuth">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png">
+
+  <!-- 4. Open Graph (ogp.me) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="EncyAuth">
+  <meta id="og-title" property="og:title" content="Câu hỏi thường gặp (FAQ) | EncyAuth — Trình xác thực 2FA / TOTP">
+  <meta id="og-description" property="og:description" content="Tổng hợp câu trả lời chi tiết về bảo mật Zero-Knowledge, Mật khẩu chính, phân quyền tài khoản, sao lưu khôi phục và sử dụng ngoại tuyến trên EncyAuth.">
+  <meta id="og-url" property="og:url" content="https://encyauth.github.io/faq.html">
+  <meta property="og:image" content="https://encyauth.github.io/images/faq-thumbnail.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1672">
+  <meta property="og:image:height" content="941">
+  <meta id="og-image-alt" property="og:image:alt" content="EncyAuth — Câu hỏi thường gặp về trình xác thực 2 bước (2FA / TOTP)">
+
+  <!-- 5. Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta id="twitter-title" name="twitter:title" content="Câu hỏi thường gặp (FAQ) | EncyAuth — Trình xác thực 2FA / TOTP">
+  <meta id="twitter-description" name="twitter:description" content="Giải đáp thắc mắc về Mật khẩu chính, mã hóa Zero-Knowledge, phân quyền ADMIN/MEMBER, sao lưu JSON và hoạt động ngoại tuyến trên EncyAuth.">
+  <meta name="twitter:image" content="https://encyauth.github.io/images/faq-thumbnail.webp">
+  <meta id="twitter-image-alt" name="twitter:image:alt" content="EncyAuth — Câu hỏi thường gặp về trình xác thực 2 bước (2FA / TOTP)">
+
+  <!-- 6. Khởi tạo ngôn ngữ & Đồng bộ Canonical trong <head> -->
+  <script>
+    (function () {
+      var BASE_URL = 'https://encyauth.github.io/faq.html';
+      var lang = 'vi';
+      try {
+        var params = new URLSearchParams(window.location.search);
+        if (params.has('lang')) {
+          var qLang = (params.get('lang') || '').trim().toLowerCase();
+          lang = qLang === 'vi' ? 'vi' : 'en';
+          if (lang === 'en' && qLang !== 'en') {
+            params.set('lang', 'en');
+            window.history.replaceState({}, '', window.location.pathname + '?' + params.toString() + window.location.hash);
+          }
+        }
+      } catch (e) {}
+
+      document.documentElement.lang = lang;
+      var canonicalEl = document.getElementById('canonical-link');
+      if (canonicalEl) {
+        canonicalEl.href = lang === 'en' ? BASE_URL + '?lang=en' : BASE_URL;
+      }
+    })();
+  </script>
+
+  <!-- 7. Dữ liệu có cấu trúc Schema.org (FAQPage) -->
+  <script id="jsonld-schema" type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://encyauth.github.io/#website",
+        "url": "https://encyauth.github.io/",
+        "name": "EncyAuth",
+        "inLanguage": ["vi-VN", "en-US"]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://encyauth.github.io/faq.html#webpage",
+        "url": "https://encyauth.github.io/faq.html",
+        "name": "Câu hỏi thường gặp (FAQ) | EncyAuth — Trình xác thực 2FA / TOTP",
+        "description": "Giải đáp các câu hỏi thường gặp về EncyAuth: Mật khẩu chính, mã hóa Zero-Knowledge, phân quyền tài khoản, sao lưu JSON và sử dụng ngoại tuyến.",
+        "inLanguage": "vi-VN",
+        "datePublished": "2026-12-08T00:00:00+07:00",
+        "dateModified": "2026-12-08T00:00:00+07:00",
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://encyauth.github.io/images/faq-thumbnail.webp",
+          "width": 1672,
+          "height": 941
+        },
+        "isPartOf": {
+          "@id": "https://encyauth.github.io/#website"
+        },
+        "about": {
+          "@id": "https://encyauth.github.io/#software"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Hoàng Đợi",
+          "url": "https://encyauth.github.io/author.html"
+        },
+        "breadcrumb": {
+          "@id": "https://encyauth.github.io/faq.html#breadcrumb"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Nếu quên Mật khẩu chính thì có khôi phục lại được dữ liệu 2FA không?",
+            "acceptedAnswer": {
+              "@type': 'Answer",
+              text: 'Không. Vì EncyAuth hoạt động theo kiến trúc Zero-Knowledge, Mật khẩu chính không bao giờ được lưu trữ hay gửi lên máy chủ. Nếu quên Mật khẩu chính và không còn lưu giữ khóa bí mật gốc (Base32 hoặc chuỗi otpauth://), không ai có thể giải mã kho dữ liệu của bạn.'
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Mật khẩu chính của EncyAuth yêu cầu độ mạnh như thế nào?",
+            "acceptedAnswer": {
+              "@type': 'Answer',
+              text: 'Mật khẩu chính bắt buộc dài tối thiểu 12 ký tự và phải bao gồm đầy đủ 4 nhóm ký tự: chữ hoa (A-Z), chữ thường (a-z), chữ số (0-9) và ký tự đặc biệt. Khóa bọc KEK được dẫn xuất bằng PBKDF2-HMAC-SHA256 với 800.000 vòng lặp.'
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Điều gì xảy ra nếu nhập sai Mật khẩu chính nhiều lần?",
+            "acceptedAnswer": {
+              "@type': 'Answer',
+              text: 'Để chống tấn công dò mật khẩu (brute-force), nếu nhập sai Mật khẩu chính 5 lần liên tiếp, EncyAuth sẽ tạm khóa quyền mở kho trong 3 phút và đồng bộ trạng thái khóa này lên Cloud Firestore.'
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Sự khác biệt giữa vai trò ADMIN và MEMBER là gì?",
+            "acceptedAnswer": {
+              "@type': 'Answer',
+              text: 'Thành viên (MEMBER) có thể xem danh sách dịch vụ, giải mã lấy mã 2FA, thêm tài khoản mới và chỉnh sửa tài khoản hiện có. Quản trị viên (ADMIN) có toàn quyền của MEMBER, đồng thời được phép xóa bản ghi, đổi Mật khẩu chính, tạo/khôi phục bản sao lưu đám mây hoặc tệp JSON và xóa toàn bộ dữ liệu.'
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "EncyAuth có hoạt động khi mất kết nối Internet không?",
+            "acceptedAnswer": {
+              "@type': 'Answer',
+              text: 'Có. Sau lần đăng nhập và mở kho đầu tiên khi có mạng, toàn bộ tài nguyên giao diện (Service Worker) và dữ liệu mã hóa (Firestore persistentLocalCache) được lưu đệm trên thiết bị. Bạn vẫn có thể mở khóa kho, sinh mã 2FA, thêm hoặc sửa tài khoản ngoại tuyến; mọi thay đổi sẽ tự động đồng bộ lên Firebase ngay khi có mạng trở lại.'
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Cơ chế sao lưu đám mây và tệp EncyAuth_*.json hoạt động ra sao?",
+            "acceptedAnswer": {
+              "@type': 'Answer',
+              text: 'Khi quản trị viên thực hiện sao lưu thủ công hoặc khi hệ thống tự động sao lưu sau lúc thêm/sửa tài khoản, dữ liệu đã mã hóa sẽ được tải lên Firebase Storage (thư mục auth_backups/shared) nếu trực tuyến, hoặc tự động tải tệp EncyAuth_*.json về thiết bị nếu đang ngoại tuyến. Tệp sao lưu vẫn giữ nguyên lớp mã hóa AES-GCM 256-bit.'
+            }
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://encyauth.github.io/#software",
+        "name": "EncyAuth",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Web, Android, iOS, Windows, macOS, Linux",
+        "inLanguage": "vi-VN",
+        "license": "https://opensource.org/license/mit",
+        "codeRepository": "https://github.com/encyauth/encyauth.github.io",
+        "url": "https://encyauth.github.io/",
+        "image": "https://encyauth.github.io/images/faq-thumbnail.webp",
+        "isAccessibleForFree": true,
+        "author": {
+          "@type": "Person",
+          "name": "Hoàng Đợi",
+          "url": "https://encyauth.github.io/author.html"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://encyauth.github.io/faq.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "EncyAuth",
+            "item": "https://encyauth.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Câu hỏi thường gặp",
+            "item": "https://encyauth.github.io/faq.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="/libs/style.css">
+</head>
+<body>
+
+  <header class="hero" id="top">
+    <div class="hero-topbar">
+      <div class="lang-switcher" role="group" aria-label="Chuyển đổi ngôn ngữ">
+        <button type="button" class="lang-btn" data-set-lang="vi">🇻🇳 Tiếng Việt</button>
+        <button type="button" class="lang-btn" data-set-lang="en">🇬🇧 English</button>
+      </div>
+    </div>
+
+    <div class="hero-badge">
+      <span data-lang="vi">Hỏi đáp &amp; Hướng dẫn sử dụng • EncyAuth</span>
+      <span data-lang="en" hidden>FAQ &amp; User Help • EncyAuth</span>
+    </div>
+    <h1 id="page-heading">Câu hỏi thường gặp (FAQ)</h1>
+    <p>
+      <span data-lang="vi">Giải đáp chi tiết các thắc mắc phổ biến về Mật khẩu chính, cơ chế bảo mật Zero-Knowledge, phân quyền tài khoản, sao lưu dữ liệu và chế độ ngoại tuyến trên EncyAuth.</span>
+      <span data-lang="en" hidden>Detailed answers to common questions about Master Password rules, Zero-Knowledge encryption, account roles, backup recovery, and offline operation on EncyAuth.</span>
+    </p>
+    <div class="hero-meta">
+      <span data-lang="vi">Giấy phép MIT • Giao diện đa ngôn ngữ • Phát triển bởi Hoàng Đợi</span>
+      <span data-lang="en" hidden>MIT License • Multi-Language Interface • Developed by Hoàng Đợi</span>
+    </div>
+  </header>
+
+  <!-- Thanh điều hướng nhanh ghim cố định trên Mobile -->
+  <nav class="mobile-nav" aria-label="Điều hướng nhanh">
+    <div class="mobile-nav-top">
+      <span class="mobile-nav-title">
+        <span data-lang="vi">Câu hỏi thường gặp</span>
+        <span data-lang="en" hidden>FAQ</span>
+      </span>
+      <div class="mobile-lang-switcher" role="group" aria-label="Chuyển đổi ngôn ngữ">
+        <button type="button" class="lang-btn" data-set-lang="vi">VI</button>
+        <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+      </div>
+    </div>
+    <div class="mobile-pills" id="mobile-pills">
+      <a href="#nhom-1"><span data-lang="vi">1. Mật khẩu &amp; Mã hóa</span><span data-lang="en" hidden>1. Password &amp; Crypto</span></a>
+      <a href="#nhom-2"><span data-lang="vi">2. Tạo mã &amp; Sử dụng</span><span data-lang="en" hidden>2. OTP &amp; Usage</span></a>
+      <a href="#nhom-3"><span data-lang="vi">3. Tài khoản &amp; Phân quyền</span><span data-lang="en" hidden>3. Roles &amp; Access</span></a>
+      <a href="#nhom-4"><span data-lang="vi">4. Sao lưu &amp; Ngoại tuyến</span><span data-lang="en" hidden>4. Backup &amp; Offline</span></a>
+      <a href="#nhom-5"><span data-lang="vi">5. Ngôn ngữ &amp; Tự cài đặt</span><span data-lang="en" hidden>5. Languages &amp; Hosting</span></a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Mục lục điều hướng (Desktop) -->
+    <aside class="sidebar">
+      <nav aria-label="Chủ đề câu hỏi">
+        <h2>
+          <span data-lang="vi">Nhóm câu hỏi</span>
+          <span data-lang="en" hidden>Question Topics</span>
+        </h2>
+        <ul class="toc" id="desktop-toc">
+          <li><a href="#nhom-1"><span data-lang="vi">1. Mật khẩu chính &amp; Bảo mật</span><span data-lang="en" hidden>1. Master Password &amp; Security</span></a></li>
+          <li><a href="#nhom-2"><span data-lang="vi">2. Thêm tài khoản &amp; Lấy mã 2FA</span><span data-lang="en" hidden>2. Adding Accounts &amp; OTP</span></a></li>
+          <li><a href="#nhom-3"><span data-lang="vi">3. Đăng nhập &amp; Phân quyền</span><span data-lang="en" hidden>3. Sign-In &amp; Roles</span></a></li>
+          <li><a href="#nhom-4"><span data-lang="vi">4. Sao lưu, Khôi phục &amp; Ngoại tuyến</span><span data-lang="en" hidden>4. Backup, Restore &amp; Offline</span></a></li>
+          <li><a href="#nhom-5"><span data-lang="vi">5. Đa ngôn ngữ &amp; Tự triển khai</span><span data-lang="en" hidden>5. Localization &amp; Self-Hosting</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="/" class="sidebar-ext-link" data-lang="vi">
+          <span>Mở ứng dụng EncyAuth</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
+          <span>Open EncyAuth App</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/about.html" class="sidebar-ext-link" data-lang="vi">
+          <span>Giới thiệu EncyAuth</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/about.html?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
+          <span>About EncyAuth</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/changelog.html" class="sidebar-ext-link" data-lang="vi">
+          <span>Lịch sử phát triển</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/changelog.html?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
+          <span>Development History</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/deployment-guide.html" class="sidebar-ext-link" data-lang="vi">
+          <span>Hướng dẫn tự cài đặt</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/deployment-guide.html?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
+          <span>Deployment Guide</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/policy.html" class="sidebar-ext-link" data-lang="vi">
+          <span>Chính sách &amp; Điều khoản</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/policy.html?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
+          <span>Policy &amp; Terms</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/author.html" class="sidebar-ext-link" data-lang="vi">
+          <span>Tác giả Hoàng Đợi</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/author.html?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
+          <span>Author Hoàng Đợi</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Nội dung chính -->
+    <main class="content">
+      <article class="doc-article">
+
+        <!-- Ảnh bìa Câu hỏi thường gặp EncyAuth -->
+        <figure class="article-cover">
+          <img
+            id="faq-hero-image"
+            src="/images/faq-thumbnail.webp"
+            alt="EncyAuth — Câu hỏi thường gặp về trình xác thực 2 bước (2FA / TOTP)"
+            width="1672"
+            height="941"
+            fetchpriority="high"
+            decoding="sync">
+          <figcaption>
+            <span data-lang="vi">EncyAuth — Giải đáp các câu hỏi thường gặp về bảo mật Zero-Knowledge, Mật khẩu chính, sao lưu khôi phục và hoạt động ngoại tuyến.</span>
+            <span data-lang="en" hidden>EncyAuth — Answers to frequently asked questions about Zero-Knowledge security, Master Password rules, backup recovery, and offline mode.</span>
+          </figcaption>
+        </figure>
+
+        <!-- NHÓM 1 -->
+        <section class="card" id="nhom-1" aria-labelledby="heading-1">
+          <div class="step-header">
+            <div class="step-num" aria-hidden="true">1</div>
+            <h2 id="heading-1">
+              <span data-lang="vi">Mật khẩu chính &amp; Bảo mật Zero-Knowledge</span>
+              <span data-lang="en" hidden>Master Password &amp; Zero-Knowledge Security</span>
+            </h2>
+          </div>
+
+          <h3>
+            <span data-lang="vi">1.1. Nếu quên Mật khẩu chính thì có khôi phục lại được dữ liệu 2FA không?</span>
+            <span data-lang="en" hidden>1.1. Can I recover my 2FA data if I forget my Master Password?</span>
+          </h3>
+          <p data-lang="vi"><strong>Không thể khôi phục.</strong> EncyAuth áp dụng kiến trúc bảo mật <strong>Zero-Knowledge</strong>: Mật khẩu chính không bao giờ được lưu trữ trên thiết bị hay gửi lên máy chủ. Khóa giải mã dữ liệu (<code>DEK</code>) chỉ mở được khi bạn nhập đúng Mật khẩu chính. Vì vậy, hãy lưu giữ Mật khẩu chính (và gợi ý mật khẩu nếu có) ở nơi an toàn.</p>
+          <p data-lang="en" hidden><strong>No, it cannot be recovered.</strong> EncyAuth follows a strict <strong>Zero-Knowledge</strong> architecture: your Master Password is never stored on disk or transmitted to any server. The Data Encryption Key (<code>DEK</code>) can only be unwrapped with the exact Master Password, so keep it backed up securely.</p>
+
+          <h3>
+            <span data-lang="vi">1.2. Mật khẩu chính cần đáp ứng điều kiện gì?</span>
+            <span data-lang="en" hidden>1.2. What are the Master Password requirements?</span>
+          </h3>
+          <p data-lang="vi">Khi khởi tạo kho lần đầu hoặc khi đổi Mật khẩu chính, hệ thống bắt buộc mật khẩu dài <strong>tối thiểu 12 ký tự</strong> và có đủ 4 loại ký tự: <strong>chữ Hoa</strong> (<code>A-Z</code>), <strong>chữ thường</strong> (<code>a-z</code>), <strong>chữ số</strong> (<code>0-9</code>) và <strong>ký tự đặc biệt</strong>. Mật khẩu này được băm qua <code>PBKDF2-HMAC-SHA256</code> với <strong>800.000 vòng lặp</strong> trên trình duyệt để tạo khóa bọc <code>KEK</code>.</p>
+          <p data-lang="en" hidden>When initializing a vault or rotating your Master Password, it must be <strong>at least 12 characters</strong> long and contain all four character classes: <strong>uppercase</strong> (<code>A-Z</code>), <strong>lowercase</strong> (<code>a-z</code>), <strong>digits</strong> (<code>0-9</code>), and <strong>special characters</strong>. It is derived locally using <code>PBKDF2-HMAC-SHA256</code> with <strong>800,000 iterations</strong> to produce the <code>KEK</code>.</p>
+
+          <h3>
+            <span data-lang="vi">1.3. Điều gì xảy ra khi nhập sai Mật khẩu chính nhiều lần?</span>
+            <span data-lang="en" hidden>1.3. What happens if the wrong Master Password is entered repeatedly?</span>
+          </h3>
+          <p data-lang="vi">Nếu nhập sai Mật khẩu chính <strong>5 lần liên tiếp</strong>, cơ chế chống dò mật khẩu (brute-force) sẽ kích hoạt và <strong>tạm khóa quyền mở kho trong 3 phút</strong>. Trạng thái tạm khóa này được lưu và đồng bộ trên Cloud Firestore (<code>auth_security</code>) để ngăn việc tải lại trang nhằm vượt qua giới hạn.</p>
+          <p data-lang="en" hidden>After <strong>5 consecutive failed attempts</strong>, built-in brute-force protection triggers a <strong>3-minute lockout</strong>. The lockout timestamp is persisted and synced in Cloud Firestore (<code>auth_security</code>) so refreshing the page cannot bypass the cooldown.</p>
+
+          <h3>
+            <span data-lang="vi">1.4. Tên dịch vụ có bị lộ trên máy chủ lưu trữ không?</span>
+            <span data-lang="en" hidden>1.4. Are service names visible on the storage server?</span>
+          </h3>
+          <p data-lang="vi"><strong>Không.</strong> Cả <strong>tên dịch vụ</strong> (<code>display</code>) lẫn <strong>khóa bí mật 2FA</strong> (<code>secret</code>) đều được mã hóa bằng <code>AES-GCM 256-bit</code> với vector khởi tạo (IV 96-bit) ngẫu nhiên riêng biệt trước khi gửi lên Cloud Firestore. Trước khi bạn nhập Mật khẩu chính, danh sách chỉ hiển thị các bản ghi ở trạng thái đã khóa.</p>
+          <p data-lang="en" hidden><strong>No.</strong> Both the <strong>service label</strong> (<code>display</code>) and the <strong>2FA secret key</strong> (<code>secret</code>) are encrypted with <code>AES-GCM 256-bit</code> using unique random 96-bit IVs before leaving your browser. Until you unlock the vault, entries remain completely opaque.</p>
+        </section>
+
+        <!-- NHÓM 2 -->
+        <section class="card" id="nhom-2" aria-labelledby="heading-2">
+          <div class="step-header">
+            <div class="step-num" aria-hidden="true">2</div>
+            <h2 id="heading-2">
+              <span data-lang="vi">Thêm tài khoản &amp; Lấy mã xác thực 2FA</span>
+              <span data-lang="en" hidden>Adding Accounts &amp; Generating 2FA Codes</span>
+            </h2>
+          </div>
+
+          <h3>
+            <span data-lang="vi">2.1. EncyAuth hỗ trợ định dạng khóa 2FA nào khi thêm tài khoản?</span>
+            <span data-lang="en" hidden>2.1. Which 2FA secret formats does EncyAuth accept?</span>
+          </h3>
+          <p data-lang="vi">Bạn có thể nhập trực tiếp <strong>chuỗi khóa bí mật Base32</strong> (ví dụ: <code>JBSWY3DPEHPK3PXP</code>) hoặc dán nguyên đường dẫn <strong>URI chuẩn <code>otpauth://totp/...</code></strong> (tối đa 200 ký tự). Ứng dụng sẽ tự động loại bỏ khoảng trắng thừa và chuẩn hóa chữ hoa trước khi kiểm tra tính hợp lệ.</p>
+          <p data-lang="en" hidden>You can enter either a raw <strong>Base32 secret key</strong> (e.g., <code>JBSWY3DPEHPK3PXP</code>) or paste a full <strong><code>otpauth://totp/...</code> URI</strong> (up to 200 characters). The input field automatically trims whitespace and normalizes casing before validation.</p>
+
+          <h3>
+            <span data-lang="vi">2.2. Tại sao mã 2FA tự động ẩn sau 15 giây?</span>
+            <span data-lang="en" hidden>2.2. Why does a revealed 2FA code automatically hide after 15 seconds?</span>
+          </h3>
+          <p data-lang="vi">Để hạn chế nguy cơ nhìn trộm màn hình và giảm thời gian tồn tại của khóa giải mã trong bộ nhớ, tại mỗi thời điểm EncyAuth chỉ giải mã <strong>duy nhất 1 tài khoản</strong> bạn đang xem. Sau <strong>15 giây</strong> (với thanh cảnh báo chuyển sang màu đỏ ở 5 giây cuối), ứng dụng tự động ẩn mã và xóa mảng byte khóa khỏi RAM.</p>
+          <p data-lang="en" hidden>To protect against shoulder-surfing and minimize in-memory secret exposure, EncyAuth decrypts <strong>only one active entry</strong> at a time. After <strong>15 seconds</strong> (with the countdown bar turning red during the final 5 seconds), the code hides automatically and its key bytes are zeroed in RAM.</p>
+
+          <h3>
+            <span data-lang="vi">2.3. Khi nào ứng dụng tự động khóa kho dữ liệu?</span>
+            <span data-lang="en" hidden>2.3. When does the vault automatically lock?</span>
+          </h3>
+          <p data-lang="vi">Kho sẽ tự động khóa và xóa khóa <code>DEK</code> khỏi RAM trong các trường hợp sau: bạn nhấn nút khóa thủ công, không có thao tác nào trong <strong>3 phút</strong>, chuyển sang tab/ứng dụng khác hoặc tắt màn hình thiết bị.</p>
+          <p data-lang="en" hidden>The vault locks automatically and wipes the <code>DEK</code> from RAM when you lock it manually, remain idle for <strong>3 minutes</strong>, switch browser tabs/apps, or turn off your device screen.</p>
+
+          <h3>
+            <span data-lang="vi">2.4. Mã TOTP sinh ra không khớp khi đăng nhập dịch vụ thì xử lý thế nào?</span>
+            <span data-lang="en" hidden>2.4. What if a generated TOTP code is rejected by a service?</span>
+          </h3>
+          <p data-lang="vi">Mã TOTP phụ thuộc vào đồng hồ hệ thống theo chuẩn thời gian UTC. Hãy kiểm tra phần cài đặt ngày giờ trên điện thoại hoặc máy tính và bật chế độ <strong>Đặt thời gian tự động (Automatic date &amp; time)</strong>, sau đó đợi sang chu kỳ 30 giây kế tiếp để lấy mã mới.</p>
+          <p data-lang="en" hidden>TOTP codes depend on your device's UTC clock accuracy. Open your phone or computer date/time settings, enable <strong>Automatic date &amp; time</strong>, and wait for the next 30-second cycle before entering the new code.</p>
+        </section>
+
+        <!-- NHÓM 3 -->
+        <section class="card" id="nhom-3" aria-labelledby="heading-3">
+          <div class="step-header">
+            <div class="step-num" aria-hidden="true">3</div>
+            <h2 id="heading-3">
+              <span data-lang="vi">Đăng nhập Google &amp; Phân quyền tài khoản</span>
+              <span data-lang="en" hidden>Google Sign-In &amp; Account Permissions</span>
+            </h2>
+          </div>
+
+          <h3>
+            <span data-lang="vi">3.1. Tại sao tôi đăng nhập Google thành công nhưng nhận thông báo chưa được cấp quyền?</span>
+            <span data-lang="en" hidden>3.1. Why did Google Sign-In succeed but show an unauthorized access message?</span>
+          </h3>
+          <p data-lang="vi">EncyAuth kiểm soát truy cập thông qua danh sách người dùng được phê duyệt (collection <code>users_list</code> trên Firestore). Nếu triển khai riêng, quản trị viên cần thêm địa chỉ email Google của bạn vào <code>users_list</code> với trạng thái kích hoạt (<code>active: true</code>) và vai trò tương ứng trước khi truy cập kho.</p>
+          <p data-lang="en" hidden>EncyAuth restricts vault access to approved accounts listed in the Firestore <code>users_list</code> collection. On a self-hosted instance, an administrator must add your Google email to <code>users_list</code> with <code>active: true</code> and an assigned role before you can enter the vault.</p>
+
+          <h3>
+            <span data-lang="vi">3.2. Vai trò <code>ADMIN</code> và <code>MEMBER</code> khác nhau những quyền gì?</span>
+            <span data-lang="en" hidden>3.2. What is the difference between <code>ADMIN</code> and <code>MEMBER</code> roles?</span>
+          </h3>
+          <ul>
+            <li>
+              <span data-lang="vi"><strong>Thành viên (<code>MEMBER</code>):</strong> Mở khóa kho bằng Mật khẩu chính, tìm kiếm, xem và sao chép mã 2FA, thêm tài khoản 2FA mới và chỉnh sửa tên/khóa của tài khoản hiện có.</span>
+              <span data-lang="en" hidden><strong>Member (<code>MEMBER</code>):</strong> Unlock the vault with the Master Password, search, reveal and copy 2FA codes, add new 2FA accounts, and edit existing entries.</span>
+            </li>
+            <li>
+              <span data-lang="vi"><strong>Quản trị viên (<code>ADMIN</code>):</strong> Có toàn bộ quyền của <code>MEMBER</code>, đồng thời được phép <strong>xóa từng bản ghi</strong>, <strong>đổi Mật khẩu chính</strong>, <strong>sao lưu/khôi phục</strong> (đám mây và tệp JSON) và <strong>xóa toàn bộ dữ liệu kho</strong>.</span>
+              <span data-lang="en" hidden><strong>Administrator (<code>ADMIN</code>):</strong> Has all <code>MEMBER</code> capabilities plus permission to <strong>delete entries</strong>, <strong>change the Master Password</strong>, <strong>create/restore backups</strong> (cloud &amp; JSON), and <strong>wipe all vault data</strong>.</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- NHÓM 4 -->
+        <section class="card" id="nhom-4" aria-labelledby="heading-4">
+          <div class="step-header">
+            <div class="step-num" aria-hidden="true">4</div>
+            <h2 id="heading-4">
+              <span data-lang="vi">Sao lưu, Khôi phục &amp; Hoạt động ngoại tuyến</span>
+              <span data-lang="en" hidden>Backup, Restore &amp; Offline Operation</span>
+            </h2>
+          </div>
+
+          <h3>
+            <span data-lang="vi">4.1. EncyAuth có dùng được khi mất kết nối mạng không?</span>
+            <span data-lang="en" hidden>4.1. Does EncyAuth work without an Internet connection?</span>
+          </h3>
+          <p data-lang="vi"><strong>Có.</strong> Sau lần đăng nhập và tải dữ liệu đầu tiên khi trực tuyến, Service Worker (<code>sw.js</code>) và bộ nhớ đệm cục bộ của Firestore (<code>persistentLocalCache</code>) lưu toàn bộ giao diện cùng bản ghi đã mã hóa trên thiết bị. Khi mất mạng, bạn vẫn có thể mở khóa kho, lấy mã 2FA, thêm hoặc sửa tài khoản; mọi thay đổi sẽ tự động đồng bộ lên Firebase khi có kết nối trở lại.</p>
+          <p data-lang="en" hidden><strong>Yes.</strong> Once you sign in and load your vault online for the first time, the Service Worker (<code>sw.js</code>) and Cloud Firestore <code>persistentLocalCache</code> store both the UI and your encrypted records locally. While offline, you can still unlock the vault, generate 2FA codes, and add or edit entries—all changes sync automatically once back online.</p>
+
+          <h3>
+            <span data-lang="vi">4.2. Dữ liệu sao lưu đám mây và tệp <code>EncyAuth_*.json</code> có an toàn không?</span>
+            <span data-lang="en" hidden>4.2. Are cloud backups and <code>EncyAuth_*.json</code> files encrypted?</span>
+          </h3>
+          <p data-lang="vi"><strong>Có.</strong> Toàn bộ bản sao lưu đẩy lên Firebase Storage (<code>auth_backups/shared</code>) lẫn tệp <code>EncyAuth_*.json</code> tải về máy đều giữ nguyên các trường đã mã hóa <code>AES-GCM 256-bit</code> (gồm cả bản bọc khóa <code>verify</code> và danh sách bản ghi). Khi khôi phục từ tệp JSON (tối đa 2MB) hoặc từ đám mây, hệ thống kiểm tra tính toàn vẹn cấu trúc trước khi ghi vào kho.</p>
+          <p data-lang="en" hidden><strong>Yes.</strong> Both snapshots uploaded to Firebase Storage (<code>auth_backups/shared</code>) and locally downloaded <code>EncyAuth_*.json</code> files preserve full <code>AES-GCM 256-bit</code> ciphertext (including the wrapped key record <code>verify</code> and all encrypted entries). Restoring from a JSON file (up to 2MB) or cloud snapshot validates schema integrity before writing to the vault.</p>
+
+          <h3>
+            <span data-lang="vi">4.3. Tại sao khi thêm hoặc sửa tài khoản lại tự động tạo bản sao lưu?</span>
+            <span data-lang="en" hidden>4.3. Why does adding or editing an account trigger an automatic backup?</span>
+          </h3>
+          <p data-lang="vi">Từ phiên bản <code>v1.0.4</code>, sau mỗi thao tác thêm mới hoặc chỉnh sửa tài khoản thành công (khi có mạng), EncyAuth tự động tạo một bản sao lưu mã hóa mới nhất lên Firebase Storage để đảm bảo bạn luôn có điểm khôi phục gần nhất nếu cần hoàn tác.</p>
+          <p data-lang="en" hidden>Since <code>v1.0.4</code>, after every successful account creation or edit while online, EncyAuth automatically uploads an updated encrypted snapshot to Firebase Storage so you always have a recent recovery point.</p>
+        </section>
+
+        <!-- NHÓM 5 -->
+        <section class="card" id="nhom-5" aria-labelledby="heading-5">
+          <div class="step-header">
+            <div class="step-num" aria-hidden="true">5</div>
+            <h2 id="heading-5">
+              <span data-lang="vi">Đa ngôn ngữ &amp; Tự triển khai (Self-Host)</span>
+              <span data-lang="en" hidden>Multi-Language &amp; Self-Hosting</span>
+            </h2>
+          </div>
+
+          <h3>
+            <span data-lang="vi">5.1. EncyAuth đang hỗ trợ những ngôn ngữ nào và chuyển đổi ở đâu?</span>
+            <span data-lang="en" hidden>5.1. Which languages are supported and where can I switch them?</span>
+          </h3>
+          <p data-lang="vi">Bạn có thể đổi ngôn ngữ giao diện ngay tại góc trên màn hình đăng nhập hoặc trong menu <strong>Công cụ → Ngôn ngữ</strong> sau khi mở khóa. Từ điển ngôn ngữ được lưu đệm ngoại tuyến theo phiên bản ứng dụng. Danh sách các ngôn ngữ đang hỗ trợ hiện tại:</p>
+          <p data-lang="en" hidden>You can switch the interface language directly from the top bar on the login screen or under <strong>Tools → Language</strong> once unlocked. Language dictionaries are cached offline per app version. Currently supported languages:</p>
+
+          <ul id="supported-locales-list">
+            <li>🇻🇳 <strong>Tiếng Việt</strong> — Vietnamese (<code>vi</code>)</li>
+            <li>🇺🇸 <strong>English (US)</strong> — English (<code>en</code>)</li>
+            <li>🇯🇵 <strong>日本語</strong> — Japanese (<code>ja</code>)</li>
+            <li>🇹🇭 <strong>ไทย</strong> — Thai (<code>th</code>)</li>
+            <li>🇰🇷 <strong>한국어</strong> — Korean (<code>ko</code>)</li>
+            <li>🇫🇷 <strong>Français</strong> — French (<code>fr</code>)</li>
+            <li>🇩🇰 <strong>Dansk</strong> — Danish (<code>da</code>)</li>
+            <li>🇨🇳 <strong>简体中文</strong> — Chinese (<code>zh</code>)</li>
+            <li>🇰🇭 <strong>ខ្មែរ</strong> — Khmer (<code>km</code>)</li>
+            <li>🇱🇦 <strong>ລາວ</strong> — Lao (<code>lo</code>)</li>
+            <li>🇮🇳 <strong>हिन्दी</strong> — Hindi (<code>hi</code>)</li>
+            <li>🇷🇺 <strong>Русский</strong> — Russian (<code>ru</code>)</li>
+          </ul>
+
+          <h3>
+            <span data-lang="vi">5.2. Tôi có thể tự cài đặt EncyAuth lên dự án Firebase riêng không?</span>
+            <span data-lang="en" hidden>5.2. Can I self-host EncyAuth on my own Firebase project?</span>
+          </h3>
+          <p data-lang="vi"><strong>Hoàn toàn được.</strong> EncyAuth là phần mềm mã nguồn mở miễn phí theo giấy phép <strong>MIT</strong>. Bạn có thể tải mã nguồn tại <a href="https://github.com/encyauth/encyauth.github.io" target="_blank" rel="noopener noreferrer">GitHub Repository</a> và làm theo từng bước cấu hình Firebase Authentication, Cloud Firestore, Cloud Storage cùng Security Rules tại trang <a href="/deployment-guide.html">Hướng dẫn tự cài đặt</a>.</p>
+          <p data-lang="en" hidden><strong>Yes, completely.</strong> EncyAuth is free, open-source software licensed under the <strong>MIT License</strong>. Download the source code from the <a href="https://github.com/encyauth/encyauth.github.io" target="_blank" rel="noopener noreferrer">GitHub Repository</a> and follow the step-by-step setup for Firebase Authentication, Cloud Firestore, Cloud Storage, and Security Rules in the <a href="/deployment-guide.html?lang=en">Deployment Guide</a>.</p>
+        </section>
+
+      </article>
+    </main>
+  </div>
+
+  <button type="button" class="back-top" id="back-top" aria-label="Cuộn lên đầu trang" title="Lên đầu trang">↑</button>
+
+  <footer class="site-footer">
+    <div class="footer-inner" data-lang="vi">
+      <div class="footer-brand">
+        <strong>EncyAuth</strong> — Trình xác thực 2 bước (2FA / TOTP) • Phát triển bởi <strong><a href="/author.html">Hoàng Đợi</a></strong>
+      </div>
+      <nav class="footer-nav" aria-label="Liên kết chân trang">
+        <a href="/">Ứng dụng</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/about.html">Giới thiệu</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="https://github.com/encyauth/encyauth.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/changelog.html">Lịch sử</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/deployment-guide.html">Triển khai</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/policy.html">Bảo mật</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/author.html">Tác giả</a>
+      </nav>
+    </div>
+
+    <div class="footer-inner" data-lang="en" hidden>
+      <div class="footer-brand">
+        <strong>EncyAuth</strong> — 2FA / TOTP Authenticator • Developed by <strong><a href="/author.html?lang=en">Hoàng Đợi</a></strong>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="/?lang=en">App</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/about.html?lang=en">About</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="https://github.com/encyauth/encyauth.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/changelog.html?lang=en">Changelog</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/deployment-guide.html?lang=en">Deployment</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/policy.html?lang=en">Privacy</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="/author.html?lang=en">Author</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // 0. Quản lý chuyển đổi ngôn ngữ & đồng bộ thẻ SEO động (VI / EN)
+    const LANG_STORAGE_KEY = 'encyauth_docs_lang';
+
+    const I18N = {
+      vi: {
+        title: 'Câu hỏi thường gặp (FAQ) | EncyAuth — Trình xác thực 2FA / TOTP',
+        heading: 'Câu hỏi thường gặp (FAQ)',
+        description: 'Giải đáp các câu hỏi thường gặp về EncyAuth: Mật khẩu chính, mã hóa Zero-Knowledge AES-GCM 256-bit, phân quyền ADMIN/MEMBER, sao lưu EncyAuth_*.json, chế độ ngoại tuyến và hỗ trợ đa ngôn ngữ.',
+        ogDescription: 'Tổng hợp câu trả lời chi tiết về bảo mật Zero-Knowledge, Mật khẩu chính, phân quyền tài khoản, sao lưu khôi phục và sử dụng ngoại tuyến trên EncyAuth.',
+        imageAlt: 'EncyAuth — Câu hỏi thường gặp về trình xác thực 2 bước (2FA / TOTP)',
+        schemaPageName: 'Câu hỏi thường gặp (FAQ) | EncyAuth — Trình xác thực 2FA / TOTP',
+        schemaPageDesc: 'Giải đáp các câu hỏi thường gặp về EncyAuth: Mật khẩu chính, mã hóa Zero-Knowledge, phân quyền tài khoản, sao lưu JSON và sử dụng ngoại tuyến.',
+        schemaQuestions: [
+          {
+            '@type': 'Question',
+            name: 'Nếu quên Mật khẩu chính thì có khôi phục lại được dữ liệu 2FA không?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Không. Vì EncyAuth hoạt động theo kiến trúc Zero-Knowledge, Mật khẩu chính không bao giờ được lưu trữ hay gửi lên máy chủ. Nếu quên Mật khẩu chính và không còn lưu giữ khóa bí mật gốc (Base32 hoặc chuỗi otpauth://), không ai có thể giải mã kho dữ liệu của bạn.'
+            }
+          },
+          {
+            '@type': 'Question',
+            name: 'Mật khẩu chính của EncyAuth yêu cầu độ mạnh như thế nào?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Mật khẩu chính bắt buộc dài tối thiểu 12 ký tự và phải bao gồm đầy đủ 4 nhóm ký tự: chữ hoa (A-Z), chữ thường (a-z), chữ số (0-9) và ký tự đặc biệt. Khóa bọc KEK được dẫn xuất bằng PBKDF2-HMAC-SHA256 với 800.000 vòng lặp.'
+            }
+          },
+          {
+            '@type': 'Question',
+            name: 'Điều gì xảy ra nếu nhập sai Mật khẩu chính nhiều lần?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Để chống tấn công dò mật khẩu (brute-force), nếu nhập sai Mật khẩu chính 5 lần liên tiếp, EncyAuth sẽ tạm khóa quyền mở kho trong 3 phút và đồng bộ trạng thái khóa này lên Cloud Firestore.'
+            }
+          },
+          {
+            '@type': 'Question',
+            name: 'Sự khác biệt giữa vai trò ADMIN và MEMBER là gì?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Thành viên (MEMBER) có thể xem danh sách dịch vụ, giải mã lấy mã 2FA, thêm tài khoản mới và chỉnh sửa tài khoản hiện có. Quản trị viên (ADMIN) có toàn quyền của MEMBER, đồng thời được phép xóa bản ghi, đổi Mật khẩu chính, tạo/khôi phục bản sao lưu đám mây hoặc tệp JSON và xóa toàn bộ dữ liệu.'
+            }
+          },
+          {
+            '@type': 'Question',
+            name: 'EncyAuth có hoạt động khi mất kết nối Internet không?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Có. Sau lần đăng nhập và mở kho đầu tiên khi có mạng, toàn bộ tài nguyên giao diện (Service Worker) và dữ liệu mã hóa (Firestore persistentLocalCache) được lưu đệm trên thiết bị. Bạn vẫn có thể mở khóa kho, sinh mã 2FA, thêm hoặc sửa tài khoản ngoại tuyến; mọi thay đổi sẽ tự động đồng bộ lên Firebase ngay khi có mạng trở lại.'
+            }
+          },
+          {
+            '@type': 'Question',
+            name: 'Cơ chế sao lưu đám mây và tệp EncyAuth_*.json hoạt động ra sao?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Khi quản trị viên thực hiện sao lưu thủ công hoặc khi hệ thống tự động sao lưu sau lúc thêm/sửa tài khoản, dữ liệu đã mã hóa sẽ được tải lên Firebase Storage (thư mục auth_backups/shared) nếu trực tuyến, hoặc tự động tải tệp EncyAuth_*.json về thiết bị nếu đang ngoại tuyến. Tệp sao lưu vẫn giữ nguyên lớp mã hóa AES-GCM 256-bit.'
+            }
+          }
+        ],
+        breadcrumbLabel: 'Câu hỏi thường gặp',
+        canonical: 'https://encyauth.github.io/faq.html',
+        homeUrl: 'https://encyauth.github.io/',
+        ogLocale: 'vi_VN',
+        ogLocaleAlt: 'en_US',
+        schemaLang: 'vi-VN',
+        backTop: 'Cuộn lên đầu trang',
+        navQuick: 'Điều hướng nhanh',
+        navToc: 'Chủ đề câu hỏi',
+        navLang: 'Chuyển đổi ngôn ngữ'
+      },
+      en: {
+        title: 'Frequently Asked Questions (FAQ) | EncyAuth — 2FA / TOTP Authenticator',
+        heading: 'Frequently Asked Questions (FAQ)',
+        description: 'Answers to common questions about EncyAuth: Master Password rules, Zero-Knowledge AES-GCM 256-bit encryption, ADMIN/MEMBER roles, EncyAuth_*.json backups, offline mode, and multi-language support.',
+        ogDescription: 'Find clear answers on Zero-Knowledge encryption, Master Password recovery, user role permissions, backups, and offline access in EncyAuth.',
+        imageAlt: 'EncyAuth — Frequently Asked Questions for 2FA / TOTP Authenticator',
+        schemaPageName: 'Frequently Asked Questions (FAQ) | EncyAuth — 2FA / TOTP Authenticator',
+        schemaPageDesc: 'Answers to common questions about EncyAuth Master Password rules, Zero-Knowledge encryption, user permissions, JSON backups, and offline operation.',
+        schemaQuestions: [
+          {
+            '@type': 'Question',
+            name: 'Can I recover my 2FA data if I forget my Master Password?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'No. Because EncyAuth uses a Zero-Knowledge architecture, your Master Password is never stored on disk or sent to any server. If you forget it and no longer have your original Base32 secret keys or otpauth:// URIs, nobody can decrypt your vault.'
+            }
+          },
+          {
+            '@type': 'Question',
+            name: 'What are the Master Password requirements?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'The Master Password must be at least 12 characters long and include uppercase letters (A-Z), lowercase letters (a-z), digits (0-9), and special characters. It is derived locally via PBKDF2-HMAC-SHA256 with 800,000 iterations.'
+            }
+          },
+          {
+            '@type': 'Question',
+            name: 'What happens if the wrong Master Password is entered repeatedly?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'To prevent brute-force attacks, 5 consecutive failed Master Password attempts trigger a 3-minute lockout synced across Cloud Firestore.'
+            }
+          },
+          {
+            '@type': 'Question',
+            name: 'What is the difference between ADMIN and MEMBER roles?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'MEMBER users can view services, decrypt and copy 2FA codes, add new accounts, and edit existing ones. ADMIN users have all MEMBER permissions plus deleting entries, changing the Master Password, creating/restoring cloud or JSON backups, and wiping vault data.'
+            }
+          },
+          {
+            '@type': 'Question',
+            name: 'Does EncyAuth work without an Internet connection?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes. After your first online sign-in and vault load, the Service Worker and Cloud Firestore persistentLocalCache store the app assets and encrypted vault locally. You can unlock the vault, generate 2FA codes, and add or edit accounts offline, with automatic sync once back online.'
+            }
+          },
+          {
+            '@type': 'Question',
+            name: 'How do cloud backups and EncyAuth_*.json exports work?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Encrypted snapshots are uploaded to Firebase Storage (auth_backups/shared) when online, or downloaded locally as EncyAuth_*.json files when offline. Backups remain fully encrypted with AES-GCM 256-bit.'
+            }
+          }
+        ],
+        breadcrumbLabel: 'Frequently Asked Questions',
+        canonical: 'https://encyauth.github.io/faq.html?lang=en',
+        homeUrl: 'https://encyauth.github.io/?lang=en',
+        ogLocale: 'en_US',
+        ogLocaleAlt: 'vi_VN',
+        schemaLang: 'en-US',
+        backTop: 'Scroll to top',
+        navQuick: 'Quick Navigation',
+        navToc: 'Question Topics',
+        navLang: 'Language Switcher'
+      }
+    };
+
+    function getCurrentLang() {
+      return document.documentElement.lang === 'en' ? 'en' : 'vi';
+    }
+
+    const schemaEl = document.getElementById('jsonld-schema');
+    let schemaData = null;
+    if (schemaEl) {
+      try {
+        schemaData = JSON.parse(schemaEl.textContent);
+      } catch {}
+    }
+
+    function syncSchemaLanguage(lang) {
+      if (!schemaEl || !schemaData) return;
+      const dict = I18N[lang];
+      if (Array.isArray(schemaData['@graph'])) {
+        schemaData['@graph'].forEach(node => {
+          if (node['@type'] === 'FAQPage') {
+            node.inLanguage = dict.schemaLang;
+            node.url = dict.canonical;
+            node.name = dict.schemaPageName;
+            node.description = dict.schemaPageDesc;
+            node.mainEntity = dict.schemaQuestions;
+          } else if (node['@type'] === 'SoftwareApplication') {
+            node.inLanguage = dict.schemaLang;
+            node.url = dict.homeUrl;
+          } else if (node['@type'] === 'BreadcrumbList' && Array.isArray(node.itemListElement)) {
+            if (node.itemListElement[0]) node.itemListElement[0].item = dict.homeUrl;
+            if (node.itemListElement[1]) {
+              node.itemListElement[1].name = dict.breadcrumbLabel;
+              node.itemListElement[1].item = dict.canonical;
+            }
+          }
+        });
+      }
+      schemaEl.textContent = JSON.stringify(schemaData);
+    }
+
+    function applyLanguage(lang, updateHistory = false) {
+      const normalized = lang === 'en' ? 'en' : 'vi';
+      const dict = I18N[normalized];
+      document.documentElement.lang = normalized;
+      document.title = dict.title;
+
+      const pageHeading = document.getElementById('page-heading');
+      if (pageHeading) pageHeading.textContent = dict.heading;
+
+      const faqHeroImage = document.getElementById('faq-hero-image');
+      if (faqHeroImage) faqHeroImage.setAttribute('alt', dict.imageAlt);
+
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute('content', dict.description);
+
+      const ogTitle = document.getElementById('og-title');
+      if (ogTitle) ogTitle.setAttribute('content', dict.title);
+
+      const ogDesc = document.getElementById('og-description');
+      if (ogDesc) ogDesc.setAttribute('content', dict.ogDescription);
+
+      const ogImageAlt = document.getElementById('og-image-alt');
+      if (ogImageAlt) ogImageAlt.setAttribute('content', dict.imageAlt);
+
+      const ogLocale = document.querySelector('meta[property="og:locale"]');
+      if (ogLocale) ogLocale.setAttribute('content', dict.ogLocale);
+
+      const ogLocaleAlt = document.querySelector('meta[property="og:locale:alternate"]');
+      if (ogLocaleAlt) ogLocaleAlt.setAttribute('content', dict.ogLocaleAlt);
+
+      const twTitle = document.getElementById('twitter-title');
+      if (twTitle) twTitle.setAttribute('content', dict.title);
+
+      const twDesc = document.getElementById('twitter-description');
+      if (twDesc) twDesc.setAttribute('content', dict.ogDescription);
+
+      const twImageAlt = document.getElementById('twitter-image-alt');
+      if (twImageAlt) twImageAlt.setAttribute('content', dict.imageAlt);
+
+      const ogUrl = document.getElementById('og-url');
+      if (ogUrl) ogUrl.setAttribute('content', dict.canonical);
+
+      const canonicalLink = document.getElementById('canonical-link');
+      if (canonicalLink) canonicalLink.setAttribute('href', dict.canonical);
+
+      syncSchemaLanguage(normalized);
+
+      document.querySelectorAll('[data-lang]').forEach(el => {
+        el.hidden = el.getAttribute('data-lang') !== normalized;
+      });
+
+      document.querySelectorAll('[data-set-lang]').forEach(btn => {
+        const isActive = btn.getAttribute('data-set-lang') === normalized;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+
+      const mobileNav = document.querySelector('.mobile-nav');
+      if (mobileNav) mobileNav.setAttribute('aria-label', dict.navQuick);
+
+      const sidebarNav = document.querySelector('.sidebar nav');
+      if (sidebarNav) sidebarNav.setAttribute('aria-label', dict.navToc);
+
+      document.querySelectorAll('.lang-switcher, .mobile-lang-switcher').forEach(el => {
+        el.setAttribute('aria-label', dict.navLang);
+      });
+
+      const backTop = document.getElementById('back-top');
+      if (backTop) {
+        backTop.setAttribute('aria-label', dict.backTop);
+        backTop.setAttribute('title', dict.backTop);
+      }
+
+      try {
+        localStorage.setItem(LANG_STORAGE_KEY, normalized);
+        if (updateHistory) {
+          const url = new URL(window.location.href);
+          if (normalized === 'en') {
+            url.searchParams.set('lang', 'en');
+          } else {
+            url.searchParams.delete('lang');
+          }
+          window.history.replaceState({}, '', url.toString());
+        }
+      } catch {}
+    }
+
+    document.querySelectorAll('[data-set-lang]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyLanguage(btn.getAttribute('data-set-lang'), true);
+      });
+    });
+
+    applyLanguage(getCurrentLang(), false);
+
+    // Tự động đồng bộ danh sách ngôn ngữ từ /locales/languages.json
+    fetch('/locales/languages.json', { cache: 'no-cache' })
+      .then(res => (res.ok ? res.json() : null))
+      .then(data => {
+        if (!data || !Array.isArray(data.locales) || !data.locales.length) return;
+        const listEl = document.getElementById('supported-locales-list');
+        if (!listEl) return;
+
+        const frag = document.createDocumentFragment();
+        data.locales.forEach(item => {
+          if (!item || !item.code) return;
+          const li = document.createElement('li');
+          const flag = item.flag ? `${item.flag} ` : '';
+          const nativeName = item.nativeName || item.name || item.code;
+          const englishName = item.name && item.name !== nativeName ? ` — ${item.name}` : '';
+
+          li.appendChild(document.createTextNode(flag));
+          const strong = document.createElement('strong');
+          strong.textContent = nativeName;
+          li.appendChild(strong);
+          li.appendChild(document.createTextNode(`${englishName} (`));
+          const codeEl = document.createElement('code');
+          codeEl.textContent = item.code;
+          li.appendChild(codeEl);
+          li.appendChild(document.createTextNode(')'));
+          frag.appendChild(li);
+        });
+
+        if (frag.childNodes.length) {
+          listEl.replaceChildren(frag);
+        }
+      })
+      .catch(() => {});
+
+    // 1. Scroll-Spy & Nút cuộn lên đầu trang
+    const sections = document.querySelectorAll('main .card[id]');
+    const mobilePillsContainer = document.getElementById('mobile-pills');
+    const mobileLinks = document.querySelectorAll('#mobile-pills a');
+    const desktopLinks = document.querySelectorAll('#desktop-toc a');
+    const backTopBtn = document.getElementById('back-top');
+    let isManualNav = false;
+    let manualNavTimer = null;
+    let ticking = false;
+
+    mobileLinks.forEach(a => {
+      a.addEventListener('click', () => {
+        isManualNav = true;
+        clearTimeout(manualNavTimer);
+        manualNavTimer = setTimeout(() => { isManualNav = false; }, 650);
+      });
+    });
+
+    function onScrollSpy() {
+      const scrollY = window.scrollY;
+
+      if (backTopBtn) {
+        backTopBtn.classList.toggle('visible', scrollY > 360);
+      }
+
+      let currentId = '';
+      const offset = window.innerWidth <= 820 ? 140 : 100;
+      sections.forEach(sec => {
+        if (scrollY >= sec.offsetTop - offset) {
+          currentId = sec.id;
+        }
+      });
+
+      if (!currentId && sections.length) currentId = sections[0].id;
+
+      desktopLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === `#${currentId}`);
+      });
+
+      mobileLinks.forEach(a => {
+        const isActive = a.getAttribute('href') === `#${currentId}`;
+        a.classList.toggle('active', isActive);
+        if (isActive && mobilePillsContainer && !isManualNav) {
+          const left = a.offsetLeft - mobilePillsContainer.clientWidth / 2 + a.clientWidth / 2;
+          mobilePillsContainer.scrollTo({ left, behavior: 'smooth' });
+        }
+      });
+    }
+
+    function requestScrollSpy() {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          onScrollSpy();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }
+
+    window.addEventListener('scroll', requestScrollSpy, { passive: true });
+    window.addEventListener('resize', requestScrollSpy, { passive: true });
+    onScrollSpy();
+
+    if (backTopBtn) {
+      backTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+  </script>
+</body>
+</html>
