@@ -7,7 +7,7 @@
   <title>Giới thiệu EncyAuth | Trình xác thực 2FA / TOTP Zero-Knowledge</title>
   <meta name="description" content="Giới thiệu EncyAuth — Trình xác thực 2 bước (2FA / TOTP) mã nguồn mở miễn phí (MIT) hỗ trợ đa ngôn ngữ, mã hóa Zero-Knowledge AES-GCM 256-bit (PBKDF2 800.000 vòng lặp), hoạt động ngoại tuyến và đồng bộ trên Firebase.">
 
-  <!-- 2. Canonical, Hreflang & Manifest -->
+  <!-- 2. Canonical, Hreflang & Manifest (Song ngữ Việt - Anh) -->
   <link id="canonical-link" rel="canonical" href="https://encyauth.github.io/about.html">
   <link rel="alternate" hreflang="vi" href="https://encyauth.github.io/about.html">
   <link rel="alternate" hreflang="en" href="https://encyauth.github.io/about.html?lang=en">
@@ -42,7 +42,7 @@
   <meta name="twitter:image" content="https://encyauth.github.io/images/about.webp">
   <meta id="twitter-image-alt" name="twitter:image:alt" content="EncyAuth — Trình xác thực 2 bước (2FA / TOTP) bảo mật Zero-Knowledge đa ngôn ngữ">
 
-  <!-- 6. Khởi tạo ngôn ngữ & Đồng bộ Canonical trong <head> -->
+  <!-- 6. Khởi tạo ngôn ngữ (chỉ nhận ?lang=en, đường dẫn sạch mặc định tiếng Việt) & Đồng bộ Canonical trong <head> -->
   <script>
     (function () {
       var BASE_URL = 'https://encyauth.github.io/about.html';
@@ -51,19 +51,22 @@
         var params = new URLSearchParams(window.location.search);
         if (params.has('lang')) {
           var qLang = (params.get('lang') || '').trim().toLowerCase();
-          lang = qLang === 'vi' ? 'vi' : 'en';
-          if (lang === 'en' && qLang !== 'en') {
-            params.set('lang', 'en');
-            window.history.replaceState({}, '', window.location.pathname + '?' + params.toString() + window.location.hash);
+          if (qLang === 'en') {
+            lang = 'en';
+          } else {
+            params.delete('lang');
+            var cleanSearch = params.toString();
+            window.history.replaceState({}, '', window.location.pathname + (cleanSearch ? '?' + cleanSearch : '') + window.location.hash);
           }
         }
       } catch (e) {}
 
       document.documentElement.lang = lang;
+      var targetUrl = lang === 'en' ? BASE_URL + '?lang=en' : BASE_URL;
       var canonicalEl = document.getElementById('canonical-link');
-      if (canonicalEl) {
-        canonicalEl.href = lang === 'en' ? BASE_URL + '?lang=en' : BASE_URL;
-      }
+      if (canonicalEl) canonicalEl.href = targetUrl;
+      var ogUrlEl = document.getElementById('og-url');
+      if (ogUrlEl) ogUrlEl.setAttribute('content', targetUrl);
     })();
   </script>
 
@@ -647,8 +650,7 @@
   </footer>
 
   <script>
-    // 0. Quản lý chuyển đổi ngôn ngữ & đồng bộ thẻ SEO động (VI / EN)
-    const LANG_STORAGE_KEY = 'encyauth_docs_lang';
+    // 0. Quản lý chuyển đổi ngôn ngữ song ngữ (VI / EN) thuần theo URL & đồng bộ thẻ SEO động
     let liveAppVersion = '';
 
     const I18N = {
@@ -837,9 +839,8 @@
         backTop.setAttribute('title', dict.backTop);
       }
 
-      try {
-        localStorage.setItem(LANG_STORAGE_KEY, normalized);
-        if (updateHistory) {
+      if (updateHistory) {
+        try {
           const url = new URL(window.location.href);
           if (normalized === 'en') {
             url.searchParams.set('lang', 'en');
@@ -847,8 +848,8 @@
             url.searchParams.delete('lang');
           }
           window.history.replaceState({}, '', url.toString());
-        }
-      } catch {}
+        } catch {}
+      }
     }
 
     document.querySelectorAll('[data-set-lang]').forEach(btn => {
@@ -859,13 +860,23 @@
 
     applyLanguage(getCurrentLang(), false);
 
-    // Đồng bộ động số phiên bản hiện hành từ /version.json nếu có
+    // Đồng bộ động số phiên bản hiện hành từ /version.json
     fetch('/version.json', { cache: 'no-cache' })
       .then(res => (res.ok ? res.json() : null))
       .then(data => {
-        const rawVer = data && typeof data.version === 'string' ? data.version.trim().replace(/^v/i, '') : '';
+        if (!data) return;
+        let verStr = '';
+        if (data.latest && (typeof data.latest.version === 'string' || typeof data.latest === 'string')) {
+          verStr = data.latest.version || String(data.latest);
+        } else if (typeof data.version === 'string') {
+          verStr = data.version;
+        } else if (Array.isArray(data.changelog) && data.changelog[0] && data.changelog[0].version) {
+          verStr = String(data.changelog[0].version);
+        }
+
+        const rawVer = verStr.trim().replace(/^v/i, '');
         if (!rawVer) return;
-        liveAppVersion = rawVer;
+        liveAppVersion = `v${rawVer}`;
 
         const metaVi = document.getElementById('hero-meta-vi');
         if (metaVi) metaVi.textContent = `Phiên bản hiện hành: v${rawVer} • Giao diện đa ngôn ngữ • Phát triển bởi Hoàng Đợi`;
@@ -877,16 +888,17 @@
       })
       .catch(() => {});
 
-    // Tự động đồng bộ danh sách ngôn ngữ từ /locales/languages.json khi bổ sung ngôn ngữ mới
+    // Tự động đồng bộ danh sách ngôn ngữ của ứng dụng từ /locales/languages.json
     fetch('/locales/languages.json', { cache: 'no-cache' })
       .then(res => (res.ok ? res.json() : null))
       .then(data => {
-        if (!data || !Array.isArray(data.locales) || !data.locales.length) return;
+        const locales = Array.isArray(data) ? data : (data && Array.isArray(data.locales) ? data.locales : null);
+        if (!locales || !locales.length) return;
         const listEl = document.getElementById('supported-locales-list');
         if (!listEl) return;
 
         const frag = document.createDocumentFragment();
-        data.locales.forEach(item => {
+        locales.forEach(item => {
           if (!item || !item.code) return;
           const li = document.createElement('li');
           const flag = item.flag ? `${item.flag} ` : '';

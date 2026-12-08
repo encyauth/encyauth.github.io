@@ -7,7 +7,7 @@
   <title>Chính sách Bảo mật &amp; Điều khoản Sử dụng | EncyAuth</title>
   <meta name="description" content="Chính sách bảo mật, kiến trúc Zero-Knowledge, mã hóa AES-GCM 256-bit với PBKDF2 800.000 vòng lặp, trách nhiệm người dùng và điều khoản sử dụng của EncyAuth (giấy phép MIT).">
 
-  <!-- 2. Canonical, Hreflang & Manifest -->
+  <!-- 2. Canonical, Hreflang & Manifest (Song ngữ Việt - Anh) -->
   <link id="canonical-link" rel="canonical" href="https://encyauth.github.io/policy.html">
   <link rel="alternate" hreflang="vi" href="https://encyauth.github.io/policy.html">
   <link rel="alternate" hreflang="en" href="https://encyauth.github.io/policy.html?lang=en">
@@ -42,7 +42,7 @@
   <meta name="twitter:image" content="https://encyauth.github.io/images/policy-thumbnail.webp">
   <meta id="twitter-image-alt" name="twitter:image:alt" content="EncyAuth — Trình xác thực 2 bước (2FA / TOTP) mã nguồn mở bảo mật Zero-Knowledge">
 
-  <!-- 6. Khởi tạo ngôn ngữ & Đồng bộ Canonical trong <head> -->
+  <!-- 6. Khởi tạo ngôn ngữ (chỉ nhận ?lang=en, đường dẫn sạch mặc định tiếng Việt) & Đồng bộ Canonical trong <head> -->
   <script>
     (function () {
       var BASE_URL = 'https://encyauth.github.io/policy.html';
@@ -51,19 +51,22 @@
         var params = new URLSearchParams(window.location.search);
         if (params.has('lang')) {
           var qLang = (params.get('lang') || '').trim().toLowerCase();
-          lang = qLang === 'vi' ? 'vi' : 'en';
-          if (lang === 'en' && qLang !== 'en') {
-            params.set('lang', 'en');
-            window.history.replaceState({}, '', window.location.pathname + '?' + params.toString() + window.location.hash);
+          if (qLang === 'en') {
+            lang = 'en';
+          } else {
+            params.delete('lang');
+            var cleanSearch = params.toString();
+            window.history.replaceState({}, '', window.location.pathname + (cleanSearch ? '?' + cleanSearch : '') + window.location.hash);
           }
         }
       } catch (e) {}
 
       document.documentElement.lang = lang;
+      var targetUrl = lang === 'en' ? BASE_URL + '?lang=en' : BASE_URL;
       var canonicalEl = document.getElementById('canonical-link');
-      if (canonicalEl) {
-        canonicalEl.href = lang === 'en' ? BASE_URL + '?lang=en' : BASE_URL;
-      }
+      if (canonicalEl) canonicalEl.href = targetUrl;
+      var ogUrlEl = document.getElementById('og-url');
+      if (ogUrlEl) ogUrlEl.setAttribute('content', targetUrl);
     })();
   </script>
 
@@ -496,8 +499,8 @@
               <span data-lang="en" hidden><strong>Cloud Firestore &amp; Cloud Storage:</strong> Stores client-encrypted records and backup files, governed by server-side Firestore and Storage Security Rules.</span>
             </li>
             <li>
-              <span data-lang="vi"><strong>Lưu trữ cục bộ cho chế độ ngoại tuyến:</strong> Sử dụng bộ nhớ trình duyệt (IndexedDB / <code>persistentLocalCache</code>, Service Worker Cache Storage và <code>localStorage</code> cho tùy chọn ngôn ngữ) để hỗ trợ sinh mã 2FA ngoại tuyến; dữ liệu phiên và bộ nhớ đệm cơ sở dữ liệu được dọn dẹp khi đăng xuất.</span>
-              <span data-lang="en" hidden><strong>Local Storage for Offline Mode:</strong> Uses browser storage (IndexedDB / <code>persistentLocalCache</code>, Service Worker Cache Storage, and <code>localStorage</code> for language preferences) to enable offline 2FA generation; session data and database caches are cleared upon sign-out.</span>
+              <span data-lang="vi"><strong>Lưu trữ cục bộ cho chế độ ngoại tuyến:</strong> Sử dụng bộ nhớ trình duyệt (IndexedDB / <code>persistentLocalCache</code>, Service Worker Cache Storage và <code>localStorage</code> cho tùy chọn ngôn ngữ của ứng dụng) để hỗ trợ sinh mã 2FA ngoại tuyến; dữ liệu phiên và bộ nhớ đệm cơ sở dữ liệu được dọn dẹp khi đăng xuất.</span>
+              <span data-lang="en" hidden><strong>Local Storage for Offline Mode:</strong> Uses browser storage (IndexedDB / <code>persistentLocalCache</code>, Service Worker Cache Storage, and <code>localStorage</code> for application language preferences) to enable offline 2FA generation; session data and database caches are cleared upon sign-out.</span>
             </li>
           </ul>
         </section>
@@ -643,8 +646,7 @@
   </footer>
 
   <script>
-    // 0. Quản lý chuyển đổi ngôn ngữ & đồng bộ thẻ SEO động (VI / EN)
-    const LANG_STORAGE_KEY = 'encyauth_docs_lang';
+    // 0. Quản lý chuyển đổi ngôn ngữ song ngữ (VI / EN) thuần theo URL & đồng bộ thẻ SEO động
     const I18N = {
       vi: {
         title: 'Chính sách Bảo mật & Điều khoản Sử dụng | EncyAuth',
@@ -803,9 +805,8 @@
         backTop.setAttribute('title', dict.backTop);
       }
 
-      try {
-        localStorage.setItem(LANG_STORAGE_KEY, normalized);
-        if (updateHistory) {
+      if (updateHistory) {
+        try {
           const url = new URL(window.location.href);
           if (normalized === 'en') {
             url.searchParams.set('lang', 'en');
@@ -813,8 +814,8 @@
             url.searchParams.delete('lang');
           }
           window.history.replaceState({}, '', url.toString());
-        }
-      } catch {}
+        } catch {}
+      }
     }
 
     document.querySelectorAll('[data-set-lang]').forEach(btn => {

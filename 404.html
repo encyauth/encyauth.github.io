@@ -3,9 +3,9 @@
 <head>
   <!-- 1. Meta cơ bản & Không lập chỉ mục trang lỗi -->
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>404 — Không tìm thấy trang | EncyAuth</title>
-  <meta name="description" content="Không tìm thấy trang bạn yêu cầu trên EncyAuth — Trình xác thực 2 bước (2FA/TOTP) mã hóa chuẩn Zero-Knowledge.">
+  <meta name="description" content="Không tìm thấy trang bạn yêu cầu trên EncyAuth — Trình xác thực 2 bước (2FA / TOTP) mã hóa chuẩn Zero-Knowledge.">
   <meta name="author" content="Hoàng Đợi">
   <meta name="robots" content="noindex, nofollow">
   <meta name="googlebot" content="noindex, nofollow">
@@ -14,26 +14,30 @@
   <meta name="theme-color" content="#0d9488">
   <meta name="color-scheme" content="light">
   <meta name="application-name" content="EncyAuth">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="EncyAuth">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="format-detection" content="telephone=no">
   <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png">
 
-  <!-- Khởi tạo ngôn ngữ trước khi render để tránh nhấp nháy giao diện -->
+  <!-- 3. Khởi tạo ngôn ngữ (chỉ nhận ?lang=en, đường dẫn sạch mặc định tiếng Việt) -->
   <script>
     (function () {
+      var lang = 'vi';
       try {
         var params = new URLSearchParams(window.location.search);
-        var qLang = params.get('lang');
-        var saved = localStorage.getItem('encyauth_docs_lang');
-        var lang = (qLang === 'en' || qLang === 'vi') ? qLang : ((saved === 'en' || saved === 'vi') ? saved : 'vi');
-        document.documentElement.lang = lang;
-      } catch (e) {
-        document.documentElement.lang = 'vi';
-      }
+        if (params.has('lang')) {
+          var qLang = (params.get('lang') || '').trim().toLowerCase();
+          if (qLang === 'en') {
+            lang = 'en';
+          } else {
+            params.delete('lang');
+            var cleanSearch = params.toString();
+            window.history.replaceState({}, '', window.location.pathname + (cleanSearch ? '?' + cleanSearch : '') + window.location.hash);
+          }
+        }
+      } catch (e) {}
+
+      document.documentElement.lang = lang;
     })();
   </script>
 
@@ -43,7 +47,7 @@
 
   <header class="hero" id="top">
     <div class="hero-topbar">
-      <div class="lang-switcher" role="group" aria-label="Chuyển đổi ngôn ngữ / Language Switcher">
+      <div class="lang-switcher" role="group" aria-label="Chuyển đổi ngôn ngữ">
         <button type="button" class="lang-btn" data-set-lang="vi">🇻🇳 Tiếng Việt</button>
         <button type="button" class="lang-btn" data-set-lang="en">🇬🇧 English</button>
       </div>
@@ -51,53 +55,53 @@
 
     <div class="hero-badge">
       <span data-lang="vi">Lỗi 404 • Không tìm thấy trang</span>
-      <span data-lang="en">Error 404 • Page Not Found</span>
+      <span data-lang="en" hidden>Error 404 • Page Not Found</span>
     </div>
     <h1 id="page-heading">404 — Không tìm thấy trang</h1>
     <p>
       <span data-lang="vi">Đường dẫn bạn truy cập không tồn tại, đã được di chuyển hoặc đã bị xóa khỏi EncyAuth.</span>
-      <span data-lang="en">The URL you accessed does not exist, has been moved, or has been removed from EncyAuth.</span>
+      <span data-lang="en" hidden>The URL you accessed does not exist, has been moved, or has been removed from EncyAuth.</span>
     </p>
     <div class="hero-meta">
       <span data-lang="vi">EncyAuth • Phát triển bởi Hoàng Đợi</span>
-      <span data-lang="en">EncyAuth • Developed by Hoàng Đợi</span>
+      <span data-lang="en" hidden>EncyAuth • Developed by Hoàng Đợi</span>
     </div>
   </header>
 
   <!-- Thanh điều hướng nhanh ghim cố định trên Mobile -->
-  <nav class="mobile-nav" aria-label="Điều hướng nhanh / Quick Navigation">
+  <nav class="mobile-nav" aria-label="Điều hướng nhanh">
     <div class="mobile-nav-top">
       <span class="mobile-nav-title">
         <span data-lang="vi">Lỗi 404 • EncyAuth</span>
-        <span data-lang="en">Error 404 • EncyAuth</span>
+        <span data-lang="en" hidden>Error 404 • EncyAuth</span>
       </span>
-      <div class="mobile-lang-switcher" role="group" aria-label="Chuyển đổi ngôn ngữ / Mobile Language Switcher">
+      <div class="mobile-lang-switcher" role="group" aria-label="Chuyển đổi ngôn ngữ">
         <button type="button" class="lang-btn" data-set-lang="vi">VI</button>
         <button type="button" class="lang-btn" data-set-lang="en">EN</button>
       </div>
     </div>
     <div class="mobile-pills" id="mobile-pills">
-      <a href="/"><span data-lang="vi">Ứng dụng</span><span data-lang="en">App</span></a>
-      <a href="/about.html"><span data-lang="vi">Giới thiệu</span><span data-lang="en">About</span></a>
-      <a href="/changelog.html"><span data-lang="vi">Lịch sử</span><span data-lang="en">Changelog</span></a>
-      <a href="/deployment-guide.html"><span data-lang="vi">Triển khai</span><span data-lang="en">Deployment</span></a>
-      <a href="/policy.html"><span data-lang="vi">Bảo mật</span><span data-lang="en">Privacy</span></a>
-      <a href="/faq.html"><span data-lang="vi">Hỏi đáp</span><span data-lang="en">FAQ</span></a>
-      <a href="/author.html"><span data-lang="vi">Tác giả</span><span data-lang="en">Author</span></a>
+      <a href="/"><span data-lang="vi">Ứng dụng</span><span data-lang="en" hidden>App</span></a>
+      <a href="/about.html"><span data-lang="vi">Giới thiệu</span><span data-lang="en" hidden>About</span></a>
+      <a href="/changelog.html"><span data-lang="vi">Lịch sử</span><span data-lang="en" hidden>Changelog</span></a>
+      <a href="/deployment-guide.html"><span data-lang="vi">Triển khai</span><span data-lang="en" hidden>Deployment</span></a>
+      <a href="/policy.html"><span data-lang="vi">Bảo mật</span><span data-lang="en" hidden>Privacy</span></a>
+      <a href="/faq.html"><span data-lang="vi">Hỏi đáp</span><span data-lang="en" hidden>FAQ</span></a>
+      <a href="/author.html"><span data-lang="vi">Tác giả</span><span data-lang="en" hidden>Author</span></a>
     </div>
   </nav>
 
   <div class="container">
     <!-- Thanh điều hướng bên trái (Desktop) đồng bộ với hệ thống tài liệu -->
     <aside class="sidebar">
-      <nav aria-label="Điều hướng hệ thống / System Navigation">
+      <nav aria-label="Điều hướng hệ thống">
         <h2>
           <span data-lang="vi">Điều hướng nhanh</span>
-          <span data-lang="en">Quick Navigation</span>
+          <span data-lang="en" hidden>Quick Navigation</span>
         </h2>
         <ul class="toc" id="desktop-toc">
-          <li><a href="#chi-tiet-loi"><span data-lang="vi">1. Chi tiết lỗi</span><span data-lang="en">1. Error Details</span></a></li>
-          <li><a href="#lien-ket-huu-ich"><span data-lang="vi">2. Các trang chính</span><span data-lang="en">2. Key Pages</span></a></li>
+          <li><a href="#chi-tiet-loi"><span data-lang="vi">1. Chi tiết lỗi</span><span data-lang="en" hidden>1. Error Details</span></a></li>
+          <li><a href="#lien-ket-huu-ich"><span data-lang="vi">2. Các trang chính</span><span data-lang="en" hidden>2. Key Pages</span></a></li>
         </ul>
       </nav>
 
@@ -106,7 +110,7 @@
           <span>Mở ứng dụng EncyAuth</span>
           <span aria-hidden="true">→</span>
         </a>
-        <a href="/?lang=en" class="sidebar-ext-link" data-lang="en">
+        <a href="/?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
           <span>Open EncyAuth App</span>
           <span aria-hidden="true">→</span>
         </a>
@@ -114,7 +118,7 @@
           <span>Giới thiệu EncyAuth</span>
           <span aria-hidden="true">→</span>
         </a>
-        <a href="/about.html?lang=en" class="sidebar-ext-link" data-lang="en">
+        <a href="/about.html?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
           <span>About EncyAuth</span>
           <span aria-hidden="true">→</span>
         </a>
@@ -122,7 +126,7 @@
           <span>Lịch sử phát triển</span>
           <span aria-hidden="true">→</span>
         </a>
-        <a href="/changelog.html?lang=en" class="sidebar-ext-link" data-lang="en">
+        <a href="/changelog.html?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
           <span>Development History</span>
           <span aria-hidden="true">→</span>
         </a>
@@ -130,7 +134,7 @@
           <span>Tài liệu triển khai</span>
           <span aria-hidden="true">→</span>
         </a>
-        <a href="/deployment-guide.html?lang=en" class="sidebar-ext-link" data-lang="en">
+        <a href="/deployment-guide.html?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
           <span>Deployment Guide</span>
           <span aria-hidden="true">→</span>
         </a>
@@ -138,7 +142,7 @@
           <span>Chính sách &amp; Điều khoản</span>
           <span aria-hidden="true">→</span>
         </a>
-        <a href="/policy.html?lang=en" class="sidebar-ext-link" data-lang="en">
+        <a href="/policy.html?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
           <span>Policy &amp; Terms</span>
           <span aria-hidden="true">→</span>
         </a>
@@ -146,7 +150,7 @@
           <span>Câu hỏi thường gặp</span>
           <span aria-hidden="true">→</span>
         </a>
-        <a href="/faq.html?lang=en" class="sidebar-ext-link" data-lang="en">
+        <a href="/faq.html?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
           <span>Frequently Asked Questions</span>
           <span aria-hidden="true">→</span>
         </a>
@@ -154,7 +158,7 @@
           <span>Tác giả Hoàng Đợi</span>
           <span aria-hidden="true">→</span>
         </a>
-        <a href="/author.html?lang=en" class="sidebar-ext-link" data-lang="en">
+        <a href="/author.html?lang=en" class="sidebar-ext-link" data-lang="en" hidden>
           <span>Author Hoàng Đợi</span>
           <span aria-hidden="true">→</span>
         </a>
@@ -163,7 +167,7 @@
 
     <!-- Nội dung chính -->
     <main class="content">
-      <article class="content">
+      <article class="doc-article">
 
         <!-- MỤC 1: Chi tiết lỗi 404 -->
         <section class="card" id="chi-tiet-loi" aria-labelledby="heading-1">
@@ -171,12 +175,12 @@
             <div class="step-num" aria-hidden="true">!</div>
             <h2 id="heading-1">
               <span data-lang="vi">Không tìm thấy đường dẫn này</span>
-              <span data-lang="en">This Path Could Not Be Found</span>
+              <span data-lang="en" hidden>This Path Could Not Be Found</span>
             </h2>
           </div>
 
           <p data-lang="vi">Hệ thống không tìm thấy trang tương ứng với đường dẫn bạn vừa truy cập:</p>
-          <p data-lang="en">The system could not find a page matching the URL you just accessed:</p>
+          <p data-lang="en" hidden>The system could not find a page matching the URL you just accessed:</p>
 
           <div class="bad-path-box" role="status">
             <span class="bad-path-badge">404</span>
@@ -190,7 +194,7 @@
               • Nếu truy cập từ dấu trang (Bookmark) cũ, hãy cập nhật lại liên kết mới.<br>
               • Dữ liệu mã xác thực 2FA của bạn hoàn toàn an toàn và không bị ảnh hưởng.
             </div>
-            <div data-lang="en">
+            <div data-lang="en" hidden>
               <span class="callout-title">Troubleshooting Suggestions:</span>
               • Double-check the URL spelling in your browser's address bar.<br>
               • If accessing from an old bookmark, please update it to the new link.<br>
@@ -200,10 +204,10 @@
 
           <div class="error-actions">
             <a href="/" class="btn-primary-teal" data-lang="vi">← Về ứng dụng EncyAuth</a>
-            <a href="/?lang=en" class="btn-primary-teal" data-lang="en">← Back to EncyAuth App</a>
+            <a href="/?lang=en" class="btn-primary-teal" data-lang="en" hidden>← Back to EncyAuth App</a>
             <button type="button" class="btn-secondary-teal" id="btn-go-back">
               <span data-lang="vi">Quay lại trang trước</span>
-              <span data-lang="en">Go Back to Previous Page</span>
+              <span data-lang="en" hidden>Go Back to Previous Page</span>
             </button>
           </div>
         </section>
@@ -214,41 +218,41 @@
             <div class="step-num" aria-hidden="true">→</div>
             <h2 id="heading-2">
               <span data-lang="vi">Các trang chính trên EncyAuth</span>
-              <span data-lang="en">Key Pages on EncyAuth</span>
+              <span data-lang="en" hidden>Key Pages on EncyAuth</span>
             </h2>
           </div>
 
           <p data-lang="vi">Bạn có thể truy cập nhanh ứng dụng và các trang tài liệu chính thức dưới đây:</p>
-          <p data-lang="en">You can quickly access the application and official documentation pages below:</p>
+          <p data-lang="en" hidden>You can quickly access the application and official documentation pages below:</p>
 
           <ul>
             <li>
-              <span data-lang="vi"><strong><a href="/">Ứng dụng EncyAuth</a>:</strong> Đăng nhập bằng Google và mở khóa kho mã xác thực 2FA/TOTP Zero-Knowledge.</span>
-              <span data-lang="en"><strong><a href="/?lang=en">EncyAuth App</a>:</strong> Sign in with Google and unlock your Zero-Knowledge 2FA/TOTP authenticator vault.</span>
+              <span data-lang="vi"><strong><a href="/">Ứng dụng EncyAuth</a>:</strong> Đăng nhập bằng Google và mở khóa kho mã xác thực 2FA / TOTP Zero-Knowledge.</span>
+              <span data-lang="en" hidden><strong><a href="/?lang=en">EncyAuth App</a>:</strong> Sign in with Google and unlock your Zero-Knowledge 2FA / TOTP authenticator vault.</span>
             </li>
             <li>
               <span data-lang="vi"><strong><a href="/about.html">Giới thiệu EncyAuth</a>:</strong> Tổng quan tính năng, kiến trúc mã hóa AES-GCM 256-bit và nền tảng công nghệ.</span>
-              <span data-lang="en"><strong><a href="/about.html?lang=en">About EncyAuth</a>:</strong> Overview of features, AES-GCM 256-bit encryption architecture, and technology stack.</span>
+              <span data-lang="en" hidden><strong><a href="/about.html?lang=en">About EncyAuth</a>:</strong> Overview of features, AES-GCM 256-bit encryption architecture, and technology stack.</span>
             </li>
             <li>
               <span data-lang="vi"><strong><a href="/changelog.html">Lịch sử phát triển (Changelog)</a>:</strong> Nhật ký chi tiết các bản phát hành, nâng cấp bảo mật và tối ưu hiệu suất qua từng phiên bản.</span>
-              <span data-lang="en"><strong><a href="/changelog.html?lang=en">Development History (Changelog)</a>:</strong> Detailed release logs covering security upgrades and performance improvements across versions.</span>
+              <span data-lang="en" hidden><strong><a href="/changelog.html?lang=en">Development History (Changelog)</a>:</strong> Detailed release logs covering security upgrades and performance improvements across versions.</span>
             </li>
             <li>
-              <span data-lang="vi"><strong><a href="/deployment-guide.html">Tài liệu hướng dẫn triển khai</a>:</strong> Hướng dẫn từng bước tự cài đặt EncyAuth lên Firebase và cấu hình Security Rules.</span>
-              <span data-lang="en"><strong><a href="/deployment-guide.html?lang=en">Deployment Guide</a>:</strong> Step-by-step instructions to self-deploy EncyAuth on Firebase and configure Security Rules.</span>
+              <span data-lang="vi"><strong><a href="/deployment-guide.html">Tài liệu hướng dẫn triển khai</a>:</strong> Hướng dẫn từng bước tự cài đặt EncyAuth lên Firebase (trên <a href="/deployment-guide.html">máy tính</a> hoặc <a href="/deploy-termux.html">điện thoại Android qua Termux</a>).</span>
+              <span data-lang="en" hidden><strong><a href="/deployment-guide.html?lang=en">Deployment Guide</a>:</strong> Step-by-step instructions to self-deploy EncyAuth on Firebase (on <a href="/deployment-guide.html?lang=en">Desktop PC</a> or <a href="/deploy-termux.html?lang=en">Android via Termux</a>).</span>
             </li>
             <li>
               <span data-lang="vi"><strong><a href="/policy.html">Chính sách Bảo mật &amp; Điều khoản</a>:</strong> Cam kết kiến trúc Zero-Knowledge, phạm vi dữ liệu và trách nhiệm bảo quản Mật khẩu chính.</span>
-              <span data-lang="en"><strong><a href="/policy.html?lang=en">Privacy Policy &amp; Terms</a>:</strong> Zero-Knowledge architecture commitments, data scope, and Master Password safekeeping responsibilities.</span>
+              <span data-lang="en" hidden><strong><a href="/policy.html?lang=en">Privacy Policy &amp; Terms</a>:</strong> Zero-Knowledge architecture commitments, data scope, and Master Password safekeeping responsibilities.</span>
             </li>
             <li>
               <span data-lang="vi"><strong><a href="/faq.html">Câu hỏi thường gặp (FAQ)</a>:</strong> Giải đáp chi tiết về sao lưu <code>EncyAuth_*.json</code>, chế độ Offline và xử lý sự cố.</span>
-              <span data-lang="en"><strong><a href="/faq.html?lang=en">Frequently Asked Questions (FAQ)</a>:</strong> Detailed answers on <code>EncyAuth_*.json</code> backups, Offline mode, and troubleshooting.</span>
+              <span data-lang="en" hidden><strong><a href="/faq.html?lang=en">Frequently Asked Questions (FAQ)</a>:</strong> Detailed answers on <code>EncyAuth_*.json</code> backups, Offline mode, and troubleshooting.</span>
             </li>
             <li>
               <span data-lang="vi"><strong><a href="/author.html">Tác giả &amp; Nhà phát triển (Hoàng Đợi)</a>:</strong> Thông tin hồ sơ kỹ thuật, định hướng phát triển EncyAuth và <a href="/author.html#muc-4">kênh liên hệ trực tiếp</a>.</span>
-              <span data-lang="en"><strong><a href="/author.html?lang=en">Author &amp; Developer (Hoàng Đợi)</a>:</strong> Technical profile, EncyAuth development direction, and <a href="/author.html?lang=en#muc-4">direct contact channels</a>.</span>
+              <span data-lang="en" hidden><strong><a href="/author.html?lang=en">Author &amp; Developer (Hoàng Đợi)</a>:</strong> Technical profile, EncyAuth development direction, and <a href="/author.html?lang=en#muc-4">direct contact channels</a>.</span>
             </li>
           </ul>
         </section>
@@ -262,7 +266,7 @@
   <footer class="site-footer">
     <div class="footer-inner" data-lang="vi">
       <div class="footer-brand">
-        <strong>EncyAuth</strong> — Trình xác thực 2 bước • Phát triển bởi <strong><a href="/author.html">Hoàng Đợi</a></strong>
+        <strong>EncyAuth</strong> — Trình xác thực 2 bước (2FA / TOTP) • Phát triển bởi <strong><a href="/author.html">Hoàng Đợi</a></strong>
       </div>
       <nav class="footer-nav" aria-label="Liên kết chân trang">
         <a href="/">Ứng dụng</a>
@@ -281,9 +285,9 @@
       </nav>
     </div>
 
-    <div class="footer-inner" data-lang="en">
+    <div class="footer-inner" data-lang="en" hidden>
       <div class="footer-brand">
-        <strong>EncyAuth</strong> — 2-Step Authenticator • Developed by <strong><a href="/author.html?lang=en">Hoàng Đợi</a></strong>
+        <strong>EncyAuth</strong> — 2FA / TOTP Authenticator • Developed by <strong><a href="/author.html?lang=en">Hoàng Đợi</a></strong>
       </div>
       <nav class="footer-nav" aria-label="Footer navigation">
         <a href="/?lang=en">App</a>
@@ -304,7 +308,7 @@
   </footer>
 
   <script>
-    // Hiển thị an toàn đường dẫn gây lỗi 404 (chống XSS qua textContent)
+    // 1. Hiển thị an toàn đường dẫn gây lỗi 404 (chống XSS qua textContent)
     (function () {
       var badPathEl = document.getElementById('bad-path');
       if (badPathEl) {
@@ -312,20 +316,25 @@
       }
     })();
 
-    // Quản lý chuyển đổi ngôn ngữ đồng bộ với hệ thống tài liệu (VI / EN)
-    const LANG_STORAGE_KEY = 'encyauth_docs_lang';
+    // 2. Quản lý chuyển đổi ngôn ngữ song ngữ (VI / EN) thuần theo URL
     const I18N = {
       vi: {
         title: '404 — Không tìm thấy trang | EncyAuth',
         heading: '404 — Không tìm thấy trang',
-        description: 'Không tìm thấy trang bạn yêu cầu trên EncyAuth — Trình xác thực 2 bước (2FA/TOTP) mã hóa chuẩn Zero-Knowledge.',
-        backTop: 'Cuộn lên đầu trang'
+        description: 'Không tìm thấy trang bạn yêu cầu trên EncyAuth — Trình xác thực 2 bước (2FA / TOTP) mã hóa chuẩn Zero-Knowledge.',
+        backTop: 'Cuộn lên đầu trang',
+        navQuick: 'Điều hướng nhanh',
+        navToc: 'Điều hướng hệ thống',
+        navLang: 'Chuyển đổi ngôn ngữ'
       },
       en: {
         title: '404 — Page Not Found | EncyAuth',
         heading: '404 — Page Not Found',
-        description: 'The page you requested was not found on EncyAuth — End-to-End Zero-Knowledge 2FA/TOTP Authenticator.',
-        backTop: 'Scroll to top'
+        description: 'The page you requested was not found on EncyAuth — End-to-End Zero-Knowledge 2FA / TOTP Authenticator.',
+        backTop: 'Scroll to top',
+        navQuick: 'Quick Navigation',
+        navToc: 'System Navigation',
+        navLang: 'Language Switcher'
       }
     };
 
@@ -333,7 +342,7 @@
       return document.documentElement.lang === 'en' ? 'en' : 'vi';
     }
 
-    function applyLanguage(lang, persist = true) {
+    function applyLanguage(lang, updateHistory = false) {
       const normalized = lang === 'en' ? 'en' : 'vi';
       const dict = I18N[normalized];
       document.documentElement.lang = normalized;
@@ -344,6 +353,12 @@
 
       const metaDesc = document.querySelector('meta[name="description"]');
       if (metaDesc) metaDesc.setAttribute('content', dict.description);
+
+      document.querySelectorAll('[data-lang]').forEach(el => {
+        const isMatch = el.getAttribute('data-lang') === normalized;
+        el.hidden = !isMatch;
+        el.setAttribute('aria-hidden', isMatch ? 'false' : 'true');
+      });
 
       document.querySelectorAll('[data-set-lang]').forEach(btn => {
         const isActive = btn.getAttribute('data-set-lang') === normalized;
@@ -357,15 +372,24 @@
         link.setAttribute('href', normalized === 'en' ? `${basePath}?lang=en` : basePath);
       });
 
+      const mobileNav = document.querySelector('.mobile-nav');
+      if (mobileNav) mobileNav.setAttribute('aria-label', dict.navQuick);
+
+      const sidebarNav = document.querySelector('.sidebar nav');
+      if (sidebarNav) sidebarNav.setAttribute('aria-label', dict.navToc);
+
+      document.querySelectorAll('.lang-switcher, .mobile-lang-switcher').forEach(el => {
+        el.setAttribute('aria-label', dict.navLang);
+      });
+
       const backTop = document.getElementById('back-top');
       if (backTop) {
         backTop.setAttribute('aria-label', dict.backTop);
         backTop.setAttribute('title', dict.backTop);
       }
 
-      if (persist) {
+      if (updateHistory) {
         try {
-          localStorage.setItem(LANG_STORAGE_KEY, normalized);
           const url = new URL(window.location.href);
           if (normalized === 'en') {
             url.searchParams.set('lang', 'en');
@@ -385,7 +409,7 @@
 
     applyLanguage(getCurrentLang(), false);
 
-    // Nút quay lại trang trước
+    // 3. Nút quay lại trang trước
     const btnGoBack = document.getElementById('btn-go-back');
     if (btnGoBack) {
       btnGoBack.addEventListener('click', () => {
@@ -397,10 +421,11 @@
       });
     }
 
-    // Scroll-Spy cho mục lục Desktop & Nút cuộn lên đầu trang
+    // 4. Scroll-Spy cho mục lục Desktop (tối ưu với rAF) & Nút cuộn lên đầu trang
     const sections = document.querySelectorAll('main .card[id]');
     const desktopLinks = document.querySelectorAll('#desktop-toc a');
     const backTopBtn = document.getElementById('back-top');
+    let ticking = false;
 
     function onScrollSpy() {
       const scrollY = window.scrollY;
@@ -422,8 +447,18 @@
       });
     }
 
-    window.addEventListener('scroll', onScrollSpy, { passive: true });
-    window.addEventListener('resize', onScrollSpy, { passive: true });
+    function requestScrollSpy() {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          onScrollSpy();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }
+
+    window.addEventListener('scroll', requestScrollSpy, { passive: true });
+    window.addEventListener('resize', requestScrollSpy, { passive: true });
     onScrollSpy();
 
     if (backTopBtn) {

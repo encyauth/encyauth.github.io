@@ -7,7 +7,7 @@
   <title>Câu hỏi thường gặp (FAQ) | EncyAuth — Trình xác thực 2FA / TOTP</title>
   <meta name="description" content="Giải đáp các câu hỏi thường gặp về EncyAuth: Mật khẩu chính, mã hóa Zero-Knowledge AES-GCM 256-bit, phân quyền ADMIN/MEMBER, sao lưu EncyAuth_*.json, chế độ ngoại tuyến và hỗ trợ đa ngôn ngữ.">
 
-  <!-- 2. Canonical, Hreflang & Manifest -->
+  <!-- 2. Canonical, Hreflang & Manifest (Song ngữ Việt - Anh) -->
   <link id="canonical-link" rel="canonical" href="https://encyauth.github.io/faq.html">
   <link rel="alternate" hreflang="vi" href="https://encyauth.github.io/faq.html">
   <link rel="alternate" hreflang="en" href="https://encyauth.github.io/faq.html?lang=en">
@@ -42,7 +42,7 @@
   <meta name="twitter:image" content="https://encyauth.github.io/images/faq-thumbnail.webp">
   <meta id="twitter-image-alt" name="twitter:image:alt" content="EncyAuth — Câu hỏi thường gặp về trình xác thực 2 bước (2FA / TOTP)">
 
-  <!-- 6. Khởi tạo ngôn ngữ & Đồng bộ Canonical trong <head> -->
+  <!-- 6. Khởi tạo ngôn ngữ (chỉ nhận ?lang=en, đường dẫn sạch mặc định tiếng Việt) & Đồng bộ Canonical trong <head> -->
   <script>
     (function () {
       var BASE_URL = 'https://encyauth.github.io/faq.html';
@@ -51,19 +51,22 @@
         var params = new URLSearchParams(window.location.search);
         if (params.has('lang')) {
           var qLang = (params.get('lang') || '').trim().toLowerCase();
-          lang = qLang === 'vi' ? 'vi' : 'en';
-          if (lang === 'en' && qLang !== 'en') {
-            params.set('lang', 'en');
-            window.history.replaceState({}, '', window.location.pathname + '?' + params.toString() + window.location.hash);
+          if (qLang === 'en') {
+            lang = 'en';
+          } else {
+            params.delete('lang');
+            var cleanSearch = params.toString();
+            window.history.replaceState({}, '', window.location.pathname + (cleanSearch ? '?' + cleanSearch : '') + window.location.hash);
           }
         }
       } catch (e) {}
 
       document.documentElement.lang = lang;
+      var targetUrl = lang === 'en' ? BASE_URL + '?lang=en' : BASE_URL;
       var canonicalEl = document.getElementById('canonical-link');
-      if (canonicalEl) {
-        canonicalEl.href = lang === 'en' ? BASE_URL + '?lang=en' : BASE_URL;
-      }
+      if (canonicalEl) canonicalEl.href = targetUrl;
+      var ogUrlEl = document.getElementById('og-url');
+      if (ogUrlEl) ogUrlEl.setAttribute('content', targetUrl);
     })();
   </script>
 
@@ -113,48 +116,48 @@
             "@type": "Question",
             "name": "Nếu quên Mật khẩu chính thì có khôi phục lại được dữ liệu 2FA không?",
             "acceptedAnswer": {
-              "@type': 'Answer",
-              text: 'Không. Vì EncyAuth hoạt động theo kiến trúc Zero-Knowledge, Mật khẩu chính không bao giờ được lưu trữ hay gửi lên máy chủ. Nếu quên Mật khẩu chính và không còn lưu giữ khóa bí mật gốc (Base32 hoặc chuỗi otpauth://), không ai có thể giải mã kho dữ liệu của bạn.'
+              "@type": "Answer",
+              "text": "Không. Vì EncyAuth hoạt động theo kiến trúc Zero-Knowledge, Mật khẩu chính không bao giờ được lưu trữ hay gửi lên máy chủ. Nếu quên Mật khẩu chính và không còn lưu giữ khóa bí mật gốc (Base32 hoặc chuỗi otpauth://), không ai có thể giải mã kho dữ liệu của bạn."
             }
           },
           {
             "@type": "Question",
             "name": "Mật khẩu chính của EncyAuth yêu cầu độ mạnh như thế nào?",
             "acceptedAnswer": {
-              "@type': 'Answer',
-              text: 'Mật khẩu chính bắt buộc dài tối thiểu 12 ký tự và phải bao gồm đầy đủ 4 nhóm ký tự: chữ hoa (A-Z), chữ thường (a-z), chữ số (0-9) và ký tự đặc biệt. Khóa bọc KEK được dẫn xuất bằng PBKDF2-HMAC-SHA256 với 800.000 vòng lặp.'
+              "@type": "Answer",
+              "text": "Mật khẩu chính bắt buộc dài tối thiểu 12 ký tự và phải bao gồm đầy đủ 4 nhóm ký tự: chữ hoa (A-Z), chữ thường (a-z), chữ số (0-9) và ký tự đặc biệt. Khóa bọc KEK được dẫn xuất bằng PBKDF2-HMAC-SHA256 với 800.000 vòng lặp."
             }
           },
           {
             "@type": "Question",
             "name": "Điều gì xảy ra nếu nhập sai Mật khẩu chính nhiều lần?",
             "acceptedAnswer": {
-              "@type': 'Answer',
-              text: 'Để chống tấn công dò mật khẩu (brute-force), nếu nhập sai Mật khẩu chính 5 lần liên tiếp, EncyAuth sẽ tạm khóa quyền mở kho trong 3 phút và đồng bộ trạng thái khóa này lên Cloud Firestore.'
+              "@type": "Answer",
+              "text": "Để chống tấn công dò mật khẩu (brute-force), nếu nhập sai Mật khẩu chính 5 lần liên tiếp, EncyAuth sẽ tạm khóa quyền mở kho trong 3 phút và đồng bộ trạng thái khóa này lên Cloud Firestore."
             }
           },
           {
             "@type": "Question",
             "name": "Sự khác biệt giữa vai trò ADMIN và MEMBER là gì?",
             "acceptedAnswer": {
-              "@type': 'Answer',
-              text: 'Thành viên (MEMBER) có thể xem danh sách dịch vụ, giải mã lấy mã 2FA, thêm tài khoản mới và chỉnh sửa tài khoản hiện có. Quản trị viên (ADMIN) có toàn quyền của MEMBER, đồng thời được phép xóa bản ghi, đổi Mật khẩu chính, tạo/khôi phục bản sao lưu đám mây hoặc tệp JSON và xóa toàn bộ dữ liệu.'
+              "@type": "Answer",
+              "text": "Thành viên (MEMBER) có thể xem danh sách dịch vụ, giải mã lấy mã 2FA, thêm tài khoản mới và chỉnh sửa tài khoản hiện có. Quản trị viên (ADMIN) có toàn quyền của MEMBER, đồng thời được phép xóa bản ghi, đổi Mật khẩu chính, tạo/khôi phục bản sao lưu đám mây hoặc tệp JSON và xóa toàn bộ dữ liệu."
             }
           },
           {
             "@type": "Question",
             "name": "EncyAuth có hoạt động khi mất kết nối Internet không?",
             "acceptedAnswer": {
-              "@type': 'Answer',
-              text: 'Có. Sau lần đăng nhập và mở kho đầu tiên khi có mạng, toàn bộ tài nguyên giao diện (Service Worker) và dữ liệu mã hóa (Firestore persistentLocalCache) được lưu đệm trên thiết bị. Bạn vẫn có thể mở khóa kho, sinh mã 2FA, thêm hoặc sửa tài khoản ngoại tuyến; mọi thay đổi sẽ tự động đồng bộ lên Firebase ngay khi có mạng trở lại.'
+              "@type": "Answer",
+              "text": "Có. Sau lần đăng nhập và mở kho đầu tiên khi có mạng, toàn bộ tài nguyên giao diện (Service Worker) và dữ liệu mã hóa (Firestore persistentLocalCache) được lưu đệm trên thiết bị. Bạn vẫn có thể mở khóa kho, sinh mã 2FA, thêm hoặc sửa tài khoản ngoại tuyến; mọi thay đổi sẽ tự động đồng bộ lên Firebase ngay khi có mạng trở lại."
             }
           },
           {
             "@type": "Question",
             "name": "Cơ chế sao lưu đám mây và tệp EncyAuth_*.json hoạt động ra sao?",
             "acceptedAnswer": {
-              "@type': 'Answer',
-              text: 'Khi quản trị viên thực hiện sao lưu thủ công hoặc khi hệ thống tự động sao lưu sau lúc thêm/sửa tài khoản, dữ liệu đã mã hóa sẽ được tải lên Firebase Storage (thư mục auth_backups/shared) nếu trực tuyến, hoặc tự động tải tệp EncyAuth_*.json về thiết bị nếu đang ngoại tuyến. Tệp sao lưu vẫn giữ nguyên lớp mã hóa AES-GCM 256-bit.'
+              "@type": "Answer",
+              "text": "Khi quản trị viên thực hiện sao lưu thủ công hoặc khi hệ thống tự động sao lưu sau lúc thêm/sửa tài khoản, dữ liệu đã mã hóa sẽ được tải lên Firebase Storage (thư mục auth_backups/shared) nếu trực tuyến, hoặc tự động tải tệp EncyAuth_*.json về thiết bị nếu đang ngoại tuyến. Tệp sao lưu vẫn giữ nguyên lớp mã hóa AES-GCM 256-bit."
             }
           }
         ]
@@ -570,9 +573,7 @@
   </footer>
 
   <script>
-    // 0. Quản lý chuyển đổi ngôn ngữ & đồng bộ thẻ SEO động (VI / EN)
-    const LANG_STORAGE_KEY = 'encyauth_docs_lang';
-
+    // 0. Quản lý chuyển đổi ngôn ngữ song ngữ (VI / EN) thuần theo URL & đồng bộ thẻ SEO động
     const I18N = {
       vi: {
         title: 'Câu hỏi thường gặp (FAQ) | EncyAuth — Trình xác thực 2FA / TOTP',
@@ -825,9 +826,8 @@
         backTop.setAttribute('title', dict.backTop);
       }
 
-      try {
-        localStorage.setItem(LANG_STORAGE_KEY, normalized);
-        if (updateHistory) {
+      if (updateHistory) {
+        try {
           const url = new URL(window.location.href);
           if (normalized === 'en') {
             url.searchParams.set('lang', 'en');
@@ -835,8 +835,8 @@
             url.searchParams.delete('lang');
           }
           window.history.replaceState({}, '', url.toString());
-        }
-      } catch {}
+        } catch {}
+      }
     }
 
     document.querySelectorAll('[data-set-lang]').forEach(btn => {
@@ -847,16 +847,17 @@
 
     applyLanguage(getCurrentLang(), false);
 
-    // Tự động đồng bộ danh sách ngôn ngữ từ /locales/languages.json
+    // Tự động đồng bộ danh sách ngôn ngữ của ứng dụng từ /locales/languages.json
     fetch('/locales/languages.json', { cache: 'no-cache' })
       .then(res => (res.ok ? res.json() : null))
       .then(data => {
-        if (!data || !Array.isArray(data.locales) || !data.locales.length) return;
+        const locales = Array.isArray(data) ? data : (data && Array.isArray(data.locales) ? data.locales : null);
+        if (!locales || !locales.length) return;
         const listEl = document.getElementById('supported-locales-list');
         if (!listEl) return;
 
         const frag = document.createDocumentFragment();
-        data.locales.forEach(item => {
+        locales.forEach(item => {
           if (!item || !item.code) return;
           const li = document.createElement('li');
           const flag = item.flag ? `${item.flag} ` : '';

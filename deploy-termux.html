@@ -58,38 +58,31 @@
   <meta name="twitter:image" content="https://encyauth.github.io/images/deployment-guide-thumbnail.webp">
   <meta id="twitter-image-alt" name="twitter:image:alt" content="EncyAuth — Hướng dẫn triển khai trình xác thực 2FA / TOTP mã nguồn mở Zero-Knowledge lên Firebase trên điện thoại bằng Termux">
 
-  <!-- 6. Khởi tạo ngôn ngữ & Đồng bộ Canonical trong <head> -->
+  <!-- 6. Khởi tạo ngôn ngữ (chỉ nhận ?lang=en, đường dẫn sạch mặc định tiếng Việt) & Đồng bộ Canonical trong <head> -->
   <script>
     (function () {
       var BASE_URL = 'https://encyauth.github.io/deploy-termux.html';
       var lang = 'vi';
       try {
         var params = new URLSearchParams(window.location.search);
-        var hasLangParam = params.has('lang');
-        var qLang = (params.get('lang') || '').trim().toLowerCase();
-
-        if (hasLangParam) {
-          lang = qLang === 'vi' ? 'vi' : 'en';
-          if (lang === 'en' && qLang !== 'en') {
-            params.set('lang', 'en');
-            var newQuery = params.toString();
-            window.history.replaceState({}, '', window.location.pathname + (newQuery ? '?' + newQuery : '') + window.location.hash);
+        if (params.has('lang')) {
+          var qLang = (params.get('lang') || '').trim().toLowerCase();
+          if (qLang === 'en') {
+            lang = 'en';
+          } else {
+            params.delete('lang');
+            var cleanSearch = params.toString();
+            window.history.replaceState({}, '', window.location.pathname + (cleanSearch ? '?' + cleanSearch : '') + window.location.hash);
           }
-          localStorage.setItem('encyauth_docs_lang', lang);
-        } else {
-          var savedLang = localStorage.getItem('encyauth_docs_lang');
-          lang = savedLang === 'en' ? 'en' : 'vi';
         }
-      } catch (e) {
-        lang = 'vi';
-      }
+      } catch (e) {}
 
       document.documentElement.lang = lang;
-
+      var targetUrl = lang === 'en' ? BASE_URL + '?lang=en' : BASE_URL;
       var canonicalEl = document.getElementById('canonical-link');
-      if (canonicalEl) {
-        canonicalEl.href = lang === 'en' ? BASE_URL + '?lang=en' : BASE_URL;
-      }
+      if (canonicalEl) canonicalEl.href = targetUrl;
+      var ogUrlEl = document.getElementById('og-url');
+      if (ogUrlEl) ogUrlEl.setAttribute('content', targetUrl);
     })();
   </script>
 
@@ -942,7 +935,7 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     // ----------------------------------------------------------------------
-    // CÁC HÀM KIỂM TRA (FUNCTIONS)
+    // HELPER FUNCTIONS
     // ----------------------------------------------------------------------
 
     function isAuthorizedUser() {
@@ -986,7 +979,7 @@ service cloud.firestore {
     }
 
     // ----------------------------------------------------------------------
-    // PHÂN QUYỀN TRUY CẬP &amp; XÁC THỰC DỮ LIỆU (ACCESS &amp; VALIDATION RULES)
+    // ACCESS &amp; VALIDATION RULES
     // ----------------------------------------------------------------------
 
     match /users_list/{email} {
@@ -1000,7 +993,7 @@ service cloud.firestore {
       allow update, delete: if isAdmin();
     }
 
-    // --- CHỐNG BRUTE-FORCE &amp; CHỐNG GIẢ MẠO TRẠNG THÁI KHÓA ---
+    // --- BRUTE-FORCE &amp; LOCKOUT STATE INTEGRITY ---
     match /auth_security/{userId} {
       allow read: if isAuthorizedUser() &amp;&amp; request.auth.uid == userId;
       allow write: if isAuthorizedUser() &amp;&amp; request.auth.uid == userId
@@ -1015,7 +1008,7 @@ service cloud.firestore {
                    );
     }
 
-    // --- KIỂM TRA ĐỘ DÀI &amp; CẤU TRÚC DỮ LIỆU 2FA / TOTP ---
+    // --- 2FA / TOTP DATA SCHEMA &amp; LENGTH VALIDATION ---
     match /authenticator/{docId} {
       allow read: if isAuthorizedUser() &amp;&amp; isNotLockedEncyAuth();
 
@@ -2023,8 +2016,7 @@ const CACHE_NAME = `encyauth-${APP_VERSION}`;
   </footer>
 
   <script>
-    // 0. Quản lý chuyển đổi ngôn ngữ & đồng bộ thẻ SEO động (VI / EN)
-    const LANG_STORAGE_KEY = 'encyauth_docs_lang';
+    // 0. Quản lý chuyển đổi ngôn ngữ song ngữ (VI / EN) thuần theo URL & đồng bộ thẻ SEO động
     const I18N = {
       vi: {
         title: 'Hướng dẫn triển khai EncyAuth bằng Termux | Tài liệu kỹ thuật',
@@ -2070,10 +2062,6 @@ const CACHE_NAME = `encyauth-${APP_VERSION}`;
       }
     };
 
-    function normalizeLang(raw) {
-      return raw === 'vi' ? 'vi' : 'en';
-    }
-
     function getCurrentLang() {
       return document.documentElement.lang === 'en' ? 'en' : 'vi';
     }
@@ -2113,7 +2101,7 @@ const CACHE_NAME = `encyauth-${APP_VERSION}`;
     }
 
     function applyLanguage(lang, updateHistory = false) {
-      const normalized = normalizeLang(lang);
+      const normalized = lang === 'en' ? 'en' : 'vi';
       const dict = I18N[normalized];
       document.documentElement.lang = normalized;
       document.title = dict.title;
@@ -2198,9 +2186,8 @@ const CACHE_NAME = `encyauth-${APP_VERSION}`;
         backTop.setAttribute('title', dict.backTop);
       }
 
-      try {
-        localStorage.setItem(LANG_STORAGE_KEY, normalized);
-        if (updateHistory) {
+      if (updateHistory) {
+        try {
           const url = new URL(window.location.href);
           if (normalized === 'en') {
             url.searchParams.set('lang', 'en');
@@ -2208,8 +2195,8 @@ const CACHE_NAME = `encyauth-${APP_VERSION}`;
             url.searchParams.delete('lang');
           }
           window.history.replaceState({}, '', url.toString());
-        }
-      } catch {}
+        } catch {}
+      }
     }
 
     document.querySelectorAll('[data-set-lang]').forEach(btn => {

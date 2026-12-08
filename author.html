@@ -7,7 +7,7 @@
   <title>Tác giả Hoàng Đợi | Nhà phát triển EncyAuth</title>
   <meta name="description" content="Hồ sơ tác giả Hoàng Đợi — Nhà phát triển phần mềm độc lập của EncyAuth (mã nguồn mở MIT), EncyPass, EncyPix và USB HDD BOOT.">
 
-  <!-- 2. Canonical, Hreflang & Manifest -->
+  <!-- 2. Canonical, Hreflang & Manifest (Song ngữ Việt - Anh) -->
   <link id="canonical-link" rel="canonical" href="https://encyauth.github.io/author.html">
   <link rel="alternate" hreflang="vi" href="https://encyauth.github.io/author.html">
   <link rel="alternate" hreflang="en" href="https://encyauth.github.io/author.html?lang=en">
@@ -42,7 +42,7 @@
   <meta name="twitter:image" content="https://encyauth.github.io/images/author-thumbnail.webp">
   <meta id="twitter-image-alt" name="twitter:image:alt" content="Hoàng Đợi — Nhà phát triển EncyAuth">
 
-  <!-- 6. Khởi tạo ngôn ngữ & Đồng bộ Canonical trong <head> -->
+  <!-- 6. Khởi tạo ngôn ngữ (chỉ nhận ?lang=en, đường dẫn sạch mặc định tiếng Việt) & Đồng bộ Canonical trong <head> -->
   <script>
     (function () {
       var BASE_URL = 'https://encyauth.github.io/author.html';
@@ -51,19 +51,22 @@
         var params = new URLSearchParams(window.location.search);
         if (params.has('lang')) {
           var qLang = (params.get('lang') || '').trim().toLowerCase();
-          lang = qLang === 'vi' ? 'vi' : 'en';
-          if (lang === 'en' && qLang !== 'en') {
-            params.set('lang', 'en');
-            window.history.replaceState({}, '', window.location.pathname + '?' + params.toString() + window.location.hash);
+          if (qLang === 'en') {
+            lang = 'en';
+          } else {
+            params.delete('lang');
+            var cleanSearch = params.toString();
+            window.history.replaceState({}, '', window.location.pathname + (cleanSearch ? '?' + cleanSearch : '') + window.location.hash);
           }
         }
       } catch (e) {}
 
       document.documentElement.lang = lang;
+      var targetUrl = lang === 'en' ? BASE_URL + '?lang=en' : BASE_URL;
       var canonicalEl = document.getElementById('canonical-link');
-      if (canonicalEl) {
-        canonicalEl.href = lang === 'en' ? BASE_URL + '?lang=en' : BASE_URL;
-      }
+      if (canonicalEl) canonicalEl.href = targetUrl;
+      var ogUrlEl = document.getElementById('og-url');
+      if (ogUrlEl) ogUrlEl.setAttribute('content', targetUrl);
     })();
   </script>
 
@@ -537,8 +540,7 @@
   </footer>
 
   <script>
-    // 0. Quản lý chuyển đổi ngôn ngữ & đồng bộ thẻ SEO động (VI / EN)
-    const LANG_STORAGE_KEY = 'encyauth_docs_lang';
+    // 0. Quản lý chuyển đổi ngôn ngữ song ngữ (VI / EN) thuần theo URL & đồng bộ thẻ SEO động
     const I18N = {
       vi: {
         title: 'Tác giả Hoàng Đợi | Nhà phát triển EncyAuth',
@@ -708,9 +710,8 @@
         backTop.setAttribute('title', dict.backTop);
       }
 
-      try {
-        localStorage.setItem(LANG_STORAGE_KEY, normalized);
-        if (updateHistory) {
+      if (updateHistory) {
+        try {
           const url = new URL(window.location.href);
           if (normalized === 'en') {
             url.searchParams.set('lang', 'en');
@@ -718,8 +719,8 @@
             url.searchParams.delete('lang');
           }
           window.history.replaceState({}, '', url.toString());
-        }
-      } catch {}
+        } catch {}
+      }
     }
 
     document.querySelectorAll('[data-set-lang]').forEach(btn => {

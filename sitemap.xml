@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <!-- ===================================================================== -->
+  <!-- 1. TRANG CHỦ / ỨNG DỤNG ENCYAUTH (12 NGÔN NGỮ)                        -->
+  <!-- ===================================================================== -->
+
+  <url>
+    <loc>https://encyauth.github.io/</loc>
+    <lastmod>2026-12-08T00:00:00+07:00</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://encyauth.github.io/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://encyauth.github.io/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://encyauth.github.io/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://encyauth.github.io/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://encyauth.github.io/?lang=ko" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://encyauth.github.io/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://encyauth.github.io/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://encyauth.github.io/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://encyauth.github.io/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://encyauth.github.io/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://encyauth.github.io/?lang=id" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://encyauth.github.io/?lang=th" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://encyauth.github.io/" />
+  </url>
+
+  <url>
+    <loc>https://encyauth.github.io/?lang=en</loc>
+    <lastmod>2026-12-08T00:00:00+07:00</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://encyauth.github.io/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://encyauth.github.io/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://encyauth.github.io/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://encyauth.github.io/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://encyauth.github.io/?lang=ko" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://encyauth.github.io/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://encyauth.github.io/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://encyauth.github.io/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://encyauth.github.io/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://encyauth.github.io/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://encyauth.github.io/?lang=id" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://encyauth.github.io/?lang=th" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://encyauth.github.io/" />
+  </url>
+
+  <url>
+    <loc>https://encyauth.github.io/?lang=zh</loc>
+    <lastmod>2026-12-08T00:00:00+07:00</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://encyauth.github.io/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://encyauth.github.io/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://encyauth.github.io/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://encyauth.github.io/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://encyauth.github.io/?lang=ko" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://encyauth.github.io/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://encyauth.github.io/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://encyauth.github.io/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://encyauth.github.io/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://encyauth.github.io/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://encyauth.github.io/?lang=id" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://encyauth.github.io/?lang=th" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://encyauth.github.io/" />
+  </url>
+
+  <url>
+    <loc>https://encyauth.github.io/?lang=ja</loc>
+    <lastmod>2026-12-08T00:00:00+07:00</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://encyauth.github.io/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://encyauth.github.io/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://encyauth.github.io/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://encyauth.github.io/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://encyauth.github.io/?lang=ko" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://encyauth.github.io/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://encyauth.github.io/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://encyauth.github.io/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://encyauth.github.io/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://encyauth.github.io/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://encyauth.github.io/?lang=id" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://encyauth.github.io/?lang=th" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://encyauth.github.io/" />
+  </url>
+
+  <url>
+    <loc>https://encyauth.github.io/?lang=ko</loc>
+    <lastmod>2026-12-08T00:00:00+07:00</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://encyauth.github.io/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://encyauth.github.io/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://encyauth.github.io/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://encyauth.github.io/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://encyauth.github.io/?lang=ko" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://encyauth.github.io/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://encyauth.github.io/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://encyauth.github.io/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://encyauth.github.io/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://encyauth.github.io/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://encyauth.github.io/?lang=id" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://encyauth.github.io/?lang=th" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://encyauth.github.io/" />
+  </url>
+
+  <url>
+    <loc>https://encyauth.github.io/?lang=fr</loc>
+    <lastmod>2026-12-08T00:00:00+07:00</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://encyauth.github.io/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://encyauth.github.io/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://encyauth.github.io/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://encyauth.github.io/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://encyauth.github.io/?lang=ko" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://encyauth.github.io/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://encyauth.github.io/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://encyauth.github.io/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://encyauth.github.io/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://encyauth.github.io/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://encyauth.github.io/?lang=id" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://encyauth.github.io/?lang=th" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://encyauth.github.io/" />
+  </url>
+
+  <url>
+    <loc>https://encyauth.github.io/?lang=de</loc>
+    <lastmod>2026-12-08T00:00:00+07:00</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://encyauth.github.io/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://encyauth.github.io/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://encyauth.github.io/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://encyauth.github.io/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://encyauth.github.io/?lang=ko" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://encyauth.github.io/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://encyauth.github.io/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://encyauth.github.io/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://encyauth.github.io/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://encyauth.github.io/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://encyauth.github.io/?lang=id" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://encyauth.github.io/?lang=th" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://encyauth.github.io/" />
+  </url>
+
+  <url>
+    <loc>https://encyauth.github.io/?lang=es</loc>
+    <lastmod>2026-12-08T00:00:00+07:00</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://encyauth.github.io/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://encyauth.github.io/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://encyauth.github.io/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://encyauth.github.io/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://encyauth.github.io/?lang=ko" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://encyauth.github.io/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://encyauth.github.io/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://encyauth.github.io/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://encyauth.github.io/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://encyauth.github.io/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://encyauth.github.io/?lang=id" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://encyauth.github.io/?lang=th" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://encyauth.github.io/" />
+  </url>
+
+  <url>
+    <loc>https://encyauth.github.io/?lang=pt</loc>
+    <lastmod>2026-12-08T00:00:00+07:00</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://encyauth.github.io/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://encyauth.github.io/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://encyauth.github.io/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://encyauth.github.io/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://encyauth.github.io/?lang=ko" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://encyauth.github.io/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://encyauth.github.io/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://encyauth.github.io/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://encyauth.github.io/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://encyauth.github.io/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://encyauth.github.io/?lang=id" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://encyauth.github.io/?lang=th" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://encyauth.github.io/" />
+  </url>
+
+  <url>
+    <loc>https://encyauth.github.io/?lang=ru</loc>
+    <lastmod>2026-12-08T00:00:00+07:00</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://encyauth.github.io/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://encyauth.github.io/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://encyauth.github.io/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://encyauth.github.io/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://encyauth.github.io/?lang=ko" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://encyauth.github.io/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://encyauth.github.io/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://encyauth.github.io/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://encyauth.github.io/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://encyauth.github.io/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://encyauth.github.io/?lang=id" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://encyauth.github.io/?lang=th" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://encyauth.github.io/" />
+  </url>
+
+  <url>
+    <loc>https://encyauth.github.io/?lang=id</loc>
+    <lastmod>2026-12-08T00:00:00+07:00</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://encyauth.github.io/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://encyauth.github.io/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://encyauth.github.io/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://encyauth.github.io/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://encyauth.github.io/?lang=ko" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://encyauth.github.io/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://encyauth.github.io/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://encyauth.github.io/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://encyauth.github.io/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://encyauth.github.io/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://encyauth.github.io/?lang=id" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://encyauth.github.io/?lang=th" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://encyauth.github.io/" />
+  </url>
+
+  <url>
+    <loc>https://encyauth.github.io/?lang=th</loc>
+    <lastmod>2026-12-08T00:00:00+07:00</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://encyauth.github.io/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://encyauth.github.io/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://encyauth.github.io/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://encyauth.github.io/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://encyauth.github.io/?lang=ko" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://encyauth.github.io/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://encyauth.github.io/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://encyauth.github.io/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://encyauth.github.io/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://encyauth.github.io/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://encyauth.github.io/?lang=id" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://encyauth.github.io/?lang=th" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://encyauth.github.io/" />
+  </url>
+
+  <!-- ===================================================================== -->
+  <!-- 2. CÁC TRANG TÀI LIỆU & THÔNG TIN (SONG NGỮ VI / EN)                 -->
+  <!-- ===================================================================== -->
+
+  <!-- Giới thiệu EncyAuth -->
+  <url>
+    <loc>https://encyauth.github.io/about.html</loc>
+    <lastmod>2026-12-08T00:00:00+07:00</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://encyauth.github.io/about.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://encyauth.github.io/about.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://encyauth.github.io/about.html" />
+  </url>
+  <url>
+    <loc>https://encyauth.github.io/about.html?lang=en</loc>
+    <lastmod>2026-12-08T00:00:00+07:00</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://encyauth.github.io/about.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://encyauth.github.io/about.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://encyauth.github.io/about.html" />
+  </url>
+
+  <!-- Hướng dẫn triển khai (Máy tính) -->
+  <url>
+    <loc>https://encyauth.github.io/deployment-guide.html</loc>
+    <lastmod>2026-12-08T00:00:00+07:00</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://encyauth.github.io/deployment-guide.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://encyauth.github.io/deployment-guide.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://encyauth.github.io/deployment-guide.html" />
+  </url>
+  <url>
+    <loc>https://encyauth.github.io/deployment-guide.html?lang=en</loc>
+    <lastmod>2026-12-08T00:00:00+07:00</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://encyauth.github.io/deployment-guide.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://encyauth.github.io/deployment-guide.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://encyauth.github.io/deployment-guide.html" />
+  </url>
+
+  <!-- Hướng dẫn triển khai bằng Termux (Android) -->
+  <url>
+    <loc>https://encyauth.github.io/deploy-termux.html</loc>
+    <lastmod>2026-12-08T00:00:00+07:00</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://encyauth.github.io/deploy-termux.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://encyauth.github.io/deploy-termux.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://encyauth.github.io/deploy-termux.html" />
+  </url>
+  <url>
+    <loc>https://encyauth.github.io/deploy-termux.html?lang=en</loc>
+    <lastmod>2026-12-08T00:00:00+07:00</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://encyauth.github.io/deploy-termux.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://encyauth.github.io/deploy-termux.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://encyauth.github.io/deploy-termux.html" />
+  </url>
+
+  <!-- Lịch sử phát triển (Changelog) -->
+  <url>
+    <loc>https://encyauth.github.io/changelog.html</loc>
+    <lastmod>2026-12-08T00:00:00+07:00</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://encyauth.github.io/changelog.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://encyauth.github.io/changelog.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://encyauth.github.io/changelog.html" />
+  </url>
+  <url>
+    <loc>https://encyauth.github.io/changelog.html?lang=en</loc>
+    <lastmod>2026-12-08T00:00:00+07:00</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://encyauth.github.io/changelog.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://encyauth.github.io/changelog.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://encyauth.github.io/changelog.html" />
+  </url>
+
+  <!-- Câu hỏi thường gặp (FAQ) -->
+  <url>
+    <loc>https://encyauth.github.io/faq.html</loc>
+    <lastmod>2026-12-08T00:00:00+07:00</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://encyauth.github.io/faq.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://encyauth.github.io/faq.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://encyauth.github.io/faq.html" />
+  </url>
+  <url>
+    <loc>https://encyauth.github.io/faq.html?lang=en</loc>
+    <lastmod>2026-12-08T00:00:00+07:00</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://encyauth.github.io/faq.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://encyauth.github.io/faq.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://encyauth.github.io/faq.html" />
+  </url>
+
+  <!-- Chính sách Bảo mật & Điều khoản -->
+  <url>
+    <loc>https://encyauth.github.io/policy.html</loc>
+    <lastmod>2026-12-08T00:00:00+07:00</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://encyauth.github.io/policy.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://encyauth.github.io/policy.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://encyauth.github.io/policy.html" />
+  </url>
+  <url>
+    <loc>https://encyauth.github.io/policy.html?lang=en</loc>
+    <lastmod>2026-12-08T00:00:00+07:00</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://encyauth.github.io/policy.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://encyauth.github.io/policy.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://encyauth.github.io/policy.html" />
+  </url>
+
+  <!-- Tác giả Hoàng Đợi -->
+  <url>
+    <loc>https://encyauth.github.io/author.html</loc>
+    <lastmod>2026-12-08T00:00:00+07:00</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://encyauth.github.io/author.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://encyauth.github.io/author.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://encyauth.github.io/author.html" />
+  </url>
+  <url>
+    <loc>https://encyauth.github.io/author.html?lang=en</loc>
+    <lastmod>2026-12-08T00:00:00+07:00</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://encyauth.github.io/author.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://encyauth.github.io/author.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://encyauth.github.io/author.html" />
+  </url>
+
+</urlset>
