@@ -1,8 +1,7 @@
 {
   "meta": {
-    "title": "EncyAuth - Trình xác thực 2 bước",
+    "title": "EncyAuth – Trình xác thực 2 bước (2FA/TOTP)",
     "description": "Ứng dụng lưu trữ và quản lý mã xác thực 2 bước (2FA) an toàn. Dữ liệu được mã hóa chuẩn Zero-Knowledge, tự động đồng bộ và hoạt động mượt mà ngay cả khi ngoại tuyến.",
-    "keywords": "2fa, authenticator, otp, encyauth, bảo mật, mã xác thực, xác thực 2 bước, Khóa bảo mật, không cần mạng",
     "ogTitle": "EncyAuth – Trình xác thực 2 bước an toàn",
     "ogDescription": "Lưu trữ và tạo mã xác thực 2 bước (2FA/TOTP) an toàn tuyệt đối. Mọi thông tin của bạn đều được khóa chặt ngay trên thiết bị.",
     "ogSiteName": "Trình xác thực 2 bước • EncyAuth",
@@ -70,6 +69,14 @@
     "pendingApproval": "Tài khoản đang chờ Quản trị viên phê duyệt. Vui lòng thử lại sau.",
     "logoutConfirm": "Bạn có muốn đăng xuất khỏi tài khoản:\n{email}?",
     "loggingOut": "Đang xóa dữ liệu và đăng xuất..."
+  },
+  "loginFooter": {
+    "navAriaLabel": "Tài liệu & Thông tin",
+    "about": "Giới thiệu",
+    "changelog": "Lịch sử",
+    "deployment": "Triển khai",
+    "faq": "Hỏi đáp",
+    "tagline": "EncyAuth - Trình xác thực 2 bước - Phát triển bởi"
   },
   "header": {
     "installTitle": "Cài đặt ứng dụng",
@@ -205,6 +212,7 @@
     "checking": "Đang kiểm tra…",
     "unknownVersion": "Không xác định",
     "developedBy": "Phát triển bởi",
+    "developerName": "Hoàng Đợi",
     "checkUpdate": "Kiểm tra cập nhật"
   },
   "updater": {
